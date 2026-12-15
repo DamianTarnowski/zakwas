@@ -24,6 +24,10 @@ import hashlib
 import json
 import random
 
+# Wersja szablonów. 2: stan z E00b–E1. 3 (od E02): szersza przestrzeń szablonu petle-3-zagniezdzone
+# (w wersji 2 ma on tylko 81 różnych programów). Domyślna zostaje 2, żeby dawne pliki dało się odtworzyć.
+WERSJA = 2
+
 RODZINY = ["arytm", "petle", "napisy", "kolekcje", "warunki"]
 POZIOMY = [1, 2, 3]
 
@@ -272,6 +276,22 @@ def _(r):
 
 @szablon("petle", 3, "zagniezdzone")
 def _(r):
+    if WERSJA >= 3:
+        # Granica wewnętrzna nie jest mniejsza od zewnętrznej, więc nie ma obiegów zewnętrznych bez pracy.
+        a = r.randint(3, 5)
+        b = r.randint(a, 5)
+        m = r.randint(2, 4)
+        return [
+            f"int c = {r.randint(0, 9)};",
+            f"for (int i = 1; i <= {a}; i++)",
+            "{",
+            f"    for (int j = i; j <= {b}; j++)",
+            "    {",
+            f"        if ((i + j) % {m} == {r.randint(0, m - 1)}) c += {r.choice(['1', 'i', 'j'])};",
+            "    }",
+            "}",
+            wypisz("c"),
+        ]
     return [
         "int c = 0;",
         f"for (int i = 1; i <= {r.randint(3, 5)}; i++)",
@@ -732,10 +752,13 @@ PODZIALY = {
 }
 
 
-def generuj(ziarno, na_komorke, podzial, wyklucz=frozenset()):
-    """Lista zadań; `wyklucz` to skróty programów, których nie wolno powtórzyć."""
+def generuj(ziarno, na_komorke, podzial, wyklucz=frozenset(), rodziny=None):
+    """Lista zadań; `wyklucz` to skróty programów, których nie wolno powtórzyć.
+
+    `rodziny` ogranicza wynik do wybranych rodzin. Losowanie jest osobne dla każdej komórki, więc
+    zadania wybranej rodziny są takie same jak przy generowaniu wszystkich rodzin naraz."""
     zadania, widziane = [], set(wyklucz)
-    for rodzina in RODZINY:
+    for rodzina in rodziny or RODZINY:
         for poziom in POZIOMY:
             dostepne = [(n, f) for n, tt, f in SZABLONY[(rodzina, poziom)] if PODZIALY[podzial](tt)]
             if not dostepne:
@@ -771,8 +794,12 @@ def main():
     ap.add_argument("--na-komorke", type=int, help="liczba zadań na parę (rodzina, poziom)")
     ap.add_argument("--podzial", choices=sorted(PODZIALY))
     ap.add_argument("--wyklucz", action="append", default=[], help="plik .jsonl z zadaniami, których nie wolno powtórzyć")
+    ap.add_argument("--rodziny", nargs="+", choices=RODZINY, help="tylko te rodziny (domyślnie wszystkie)")
+    ap.add_argument("--wersja", type=int, choices=[2, 3], default=2, help="wersja szablonów (3 od E02)")
     ap.add_argument("--out")
     args = ap.parse_args()
+    global WERSJA
+    WERSJA = args.wersja
 
     if args.lista:
         for (rodzina, poziom), lista in sorted(SZABLONY.items()):
@@ -786,7 +813,7 @@ def main():
     for sciezka in args.wyklucz:
         with open(sciezka, encoding="utf-8") as f:
             wyklucz.update(json.loads(linia)["skrot"] for linia in f if linia.strip())
-    zadania = generuj(args.ziarno, args.na_komorke, args.podzial, frozenset(wyklucz))
+    zadania = generuj(args.ziarno, args.na_komorke, args.podzial, frozenset(wyklucz), args.rodziny)
     with open(args.out, "w", encoding="utf-8", newline="\n") as f:
         for z in zadania:
             f.write(json.dumps(z, ensure_ascii=False) + "\n")

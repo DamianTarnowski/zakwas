@@ -5,15 +5,24 @@ Bierze plik zadań z generator.py, składa z nich jeden projekt C# (każde zadan
 kompiluje, uruchamia i dopisuje pole „wzorzec”. Zadanie odpada, gdy rzuci wyjątek, nic nie wypisze
 albo wypisze więcej niż jedną linię.
 
+Z --slad (zadania z pętlą, od E02) kompiluje też wersję programu z dopisanym wypisywaniem stanu
+zmiennych (slad.py) i dopisuje pola „zmienne” (nazwy) i „slad” (linie stanu po każdym obiegu pętli).
+Zadanie odpada, gdy ślad ma mniej niż 1 albo więcej niż MAX_SLAD linii albo gdy ostatnia linia
+programu ze śladem różni się od wzorca.
+
 Użycie:
     python3 wzorzec.py --zadania zadania.jsonl --out zadania-wzorce.jsonl --roboczy /mnt/ssd/zakwas/tmp/wz \\
-        [--bez-wzorca zadania-dla-maca.jsonl]
+        [--bez-wzorca zadania-dla-maca.jsonl] [--slad]
 """
 import argparse
 import json
 import pathlib
 import shutil
 import subprocess
+
+from slad import zmienne_i_kod
+
+MAX_SLAD = 16  # najdłuższy ślad w liniach
 
 CSPROJ = """<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
@@ -58,7 +67,8 @@ def main():
     ap.add_argument("--zadania", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--roboczy", required=True, help="katalog roboczy na projekt C# (zostanie usunięty)")
-    ap.add_argument("--bez-wzorca", help="zapisz też te same zadania bez pola „wzorzec” (plik dla Maca)")
+    ap.add_argument("--bez-wzorca", help="zapisz też te same zadania bez pól „wzorzec” i „slad” (plik dla Maca)")
+    ap.add_argument("--slad", action="store_true", help="dopisz ślad pętli liczony przez kompilator")
     args = ap.parse_args()
 
     with open(args.zadania, encoding="utf-8") as f:
@@ -69,11 +79,18 @@ def main():
         shutil.rmtree(roboczy)
     roboczy.mkdir(parents=True)
 
-    wpisy, metody = [], []
+    wpisy, metody, zmienne = [], [], {}
+
+    def metoda(nazwa, klucz, kod):
+        wpisy.append(f"    ({json.dumps(klucz)}, Z.{nazwa}),")
+        cialo = "\n".join("        " + linia for linia in kod.split("\n"))
+        metody.append(f"    public static void {nazwa}(TextWriter Console)\n    {{\n{cialo}\n    }}")
+
     for i, z in enumerate(zadania):
-        wpisy.append(f"    ({json.dumps(z['id'])}, Z.T{i}),")
-        cialo = "\n".join("        " + linia for linia in z["kod"].split("\n"))
-        metody.append(f"    public static void T{i}(TextWriter Console)\n    {{\n{cialo}\n    }}")
+        metoda(f"T{i}", z["id"], z["kod"])
+        if args.slad:
+            zmienne[z["id"]], kod_slad = zmienne_i_kod(z["kod"])
+            metoda(f"S{i}", z["id"] + "#slad", kod_slad)
     (roboczy / "Wzorzec.csproj").write_text(CSPROJ, encoding="utf-8")
     (roboczy / "Program.cs").write_text(PROGRAM % {"wpisy": "\n".join(wpisy), "metody": "\n\n".join(metody)}, encoding="utf-8")
 
@@ -109,10 +126,23 @@ def main():
                 powod = "więcej niż jedna linia"
             elif linie[0] != linie[0].strip():
                 powod = "białe znaki na brzegu"
+        dodatki = {}
+        if not powod and args.slad:
+            ze_sladem = wyjscia.get(z["id"] + "#slad")
+            if ze_sladem is None or ze_sladem["blad"]:
+                powod = "program ze śladem nie zadziałał"
+            else:
+                linie_s = ze_sladem["wyjscie"].rstrip("\n").split("\n")
+                if linie_s[-1] != linie[0]:
+                    powod = "ślad niezgodny z wynikiem"
+                elif not 1 <= len(linie_s) - 1 <= MAX_SLAD:
+                    powod = "ślad poza zakresem długości"
+                else:
+                    dodatki = {"zmienne": zmienne[z["id"]], "slad": linie_s[:-1]}
         if powod:
             odrzucone[powod] = odrzucone.get(powod, 0) + 1
             continue
-        dobre.append({**z, "wzorzec": linie[0]})
+        dobre.append({**z, "wzorzec": linie[0], **dodatki})
 
     with open(args.out, "w", encoding="utf-8", newline="\n") as f:
         for z in dobre:
@@ -120,7 +150,7 @@ def main():
     if args.bez_wzorca:
         with open(args.bez_wzorca, "w", encoding="utf-8", newline="\n") as f:
             for z in dobre:
-                f.write(json.dumps({k: v for k, v in z.items() if k != "wzorzec"}, ensure_ascii=False) + "\n")
+                f.write(json.dumps({k: v for k, v in z.items() if k not in ("wzorzec", "slad")}, ensure_ascii=False) + "\n")
     shutil.rmtree(roboczy)
     print(f"{len(dobre)} zadań ze wzorcem -> {args.out}; odrzucone: {odrzucone or 'brak'}")
 

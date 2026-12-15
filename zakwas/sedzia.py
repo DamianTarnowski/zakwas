@@ -17,6 +17,11 @@ nie dłuższą niż 40 znaków (czyli wyglądają jak wynik programu, a nie jak 
 Tryb „rozumowanie” (--tryb rozumowanie): model może zapisać tok liczenia, ale ostatnia niepusta linia
 odpowiedzi musi mieć postać „OUTPUT: <wynik>”. Oceniamy tylko to, co stoi po „OUTPUT:”, tą samą zasadą
 co wyżej. Odpowiedź bez takiej ostatniej linii (także ucięta limitem tokenów) jest błędna.
+
+Tryb „kroki” (od E02): wynik oceniamy jak w trybie „rozumowanie”. Osobno, funkcją kroki_dobre, sprawdzamy
+ślad: linie przed „OUTPUT:” muszą być linia w linię równe śladowi wzorcowemu z kompilatora (pole „slad”).
+W tym trybie linie będące samym ogrodzeniem bloku kodu (```), którym model czasem owija odpowiedź,
+pomijamy przy wyniku i przy śladzie. Tryb „rozumowanie” zostaje taki, jak w E00b.
 """
 import argparse
 import collections
@@ -36,17 +41,28 @@ def oczysc(tekst):
     return t
 
 
+from slad import linie_odpowiedzi, slad_zgodny
+
 ZNACZNIK = "OUTPUT:"
+TRYBY = ["wynik", "rozumowanie", "kroki"]
 
 
 def wynik_z_odpowiedzi(tekst, tryb):
     """Napis, który porównujemy ze wzorcem, albo None, gdy odpowiedź nie ma wymaganej postaci."""
     if tryb == "wynik":
         return oczysc(tekst)
-    linie = [linia for linia in tekst.strip().split("\n") if linia.strip()]
+    if tryb == "kroki":
+        linie = linie_odpowiedzi(tekst)
+    else:
+        linie = [linia for linia in tekst.strip().split("\n") if linia.strip()]
     if not linie or not linie[-1].strip().startswith(ZNACZNIK):
         return None
     return oczysc(linie[-1].strip()[len(ZNACZNIK):])
+
+
+def kroki_dobre(tekst, zadanie):
+    """Tryb „kroki”: poprawny wynik i ślad równy wzorcowemu."""
+    return wynik_z_odpowiedzi(tekst, "kroki") == zadanie["wzorzec"] and slad_zgodny(tekst, zadanie["slad"])
 
 
 def w_formacie(tekst, tryb="wynik"):
@@ -65,7 +81,7 @@ def main():
     ap.add_argument("--odp", required=True)
     ap.add_argument("--out")
     ap.add_argument("--json", help="zapisz podsumowanie do pliku JSON")
-    ap.add_argument("--tryb", choices=["wynik", "rozumowanie"], default="wynik")
+    ap.add_argument("--tryb", choices=TRYBY, default="wynik")
     args = ap.parse_args()
 
     zadania = {z["id"]: z for z in wczytaj(args.wzorce)}

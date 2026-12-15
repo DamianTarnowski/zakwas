@@ -2,11 +2,13 @@
 """Mały model na Macu (MLX): odpowiadanie na zadania i trening LoRA na modelu 4-bitowym.
 
     model.py odpowiadaj --model M [--adapter KATALOG] --zadania Z.jsonl --out ODP.jsonl
-                        [--proby 1] [--temp 0.0] [--ziarno 0] [--polecenie wynik|rozumowanie]
+                        [--proby 1] [--temp 0.0] [--ziarno 0] [--polecenie wynik|rozumowanie|kroki]
     model.py trenuj     --model M --dane D.jsonl --adapter KATALOG --kroki 300 --wsad 8 [--ziarno 0]
-                        [--polecenie wynik|rozumowanie]
+                        [--polecenie wynik|rozumowanie|kroki]
+    model.py dlugosci   --model M --dane D.jsonl --polecenie kroki [--max-tokenow N]   (sam tokenizer)
 
 Zadania: {"id", "kod"}. Dane treningowe: {"id", "kod", "odpowiedz"}. Odpowiedzi: {"id", "proba", "tekst"}.
+W trybie „kroki” zadania i dane mają też pole „zmienne” (nazwy zmiennych śladu, z wzorzec.py --slad).
 Tekst, na którym model się uczy, to dokładnie tekst promptu z odpowiadania + odpowiedź + znacznik końca,
 więc format treningu i odpowiadania jest ten sam z konstrukcji.
 """
@@ -42,8 +44,17 @@ POLECENIA = {
         "Then finish with one last line in exactly this form:\nOUTPUT: <the exact output>"
         "\n\n```csharp\n{kod}\n```"
     ),
+    # tryb od E02: ślad pętli w postaci sprawdzalnej programem, a na końcu linia OUTPUT
+    "kroki": (
+        "What does this C# program print?\n\n"
+        "Trace the loop. After each completed pass through the body of the innermost loop, write one line "
+        "with the values of these variables at that moment: {zmienne}. "
+        "Use exactly this form, one pass per line, and write nothing else:\n{wzor}\n"
+        "Then finish with one last line in exactly this form:\nOUTPUT: <the exact output>"
+        "\n\n```csharp\n{kod}\n```"
+    ),
 }
-MAX_TOKENOW = {"wynik": 32, "rozumowanie": 320}
+MAX_TOKENOW = {"wynik": 32, "rozumowanie": 320, "kroki": 200}
 MAX_DLUGOSC = 1024  # najdłuższy przykład treningowy w tokenach (prompt + odpowiedź)
 LORA = {"rank": 8, "dropout": 0.0, "scale": 20.0}
 
@@ -53,9 +64,16 @@ def wczytaj(sciezka):
         return [json.loads(linia) for linia in f if linia.strip()]
 
 
-def tekst_promptu(tokenizer, kod, tryb):
+def polecenie(zadanie, tryb):
+    if tryb == "kroki":
+        zm = zadanie["zmienne"]
+        return POLECENIA[tryb].format(kod=zadanie["kod"], zmienne=", ".join(zm), wzor=" ".join(f"{z}=<value>" for z in zm))
+    return POLECENIA[tryb].format(kod=zadanie["kod"])
+
+
+def tekst_promptu(tokenizer, zadanie, tryb):
     return tokenizer.apply_chat_template(
-        [{"role": "user", "content": POLECENIA[tryb].format(kod=kod)}],
+        [{"role": "user", "content": polecenie(zadanie, tryb)}],
         add_generation_prompt=True,
         tokenize=False,
         enable_thinking=False,
@@ -71,7 +89,7 @@ def odpowiadaj(args):
     model, tokenizer = load(args.model, adapter_path=args.adapter)
     t_wczytanie = time.perf_counter() - t0
     zadania = wczytaj(args.zadania)
-    prompty = [tokeny(tokenizer, tekst_promptu(tokenizer, z["kod"], args.tryb_odp)) for z in zadania]
+    prompty = [tokeny(tokenizer, tekst_promptu(tokenizer, z, args.tryb_odp)) for z in zadania]
     max_tokenow = args.max_tokenow or MAX_TOKENOW[args.tryb_odp]
     sampler = make_sampler(temp=args.temp) if args.temp > 0 else None
     mx.random.seed(args.ziarno)
@@ -136,7 +154,7 @@ class Zbior:
         assert len(self.koniec) == 1 and self.koniec[0] in tokenizer.eos_token_ids, self.koniec
 
     def process(self, d):
-        prompt = tokeny(self.tokenizer, tekst_promptu(self.tokenizer, d["kod"], self.tryb))
+        prompt = tokeny(self.tokenizer, tekst_promptu(self.tokenizer, d, self.tryb))
         odpowiedz = tokeny(self.tokenizer, d["odpowiedz"])
         return (prompt + odpowiedz + self.koniec, len(prompt))
 
@@ -224,9 +242,33 @@ def trenuj(args):
     zapisz_stat(str(katalog / "stat.json"), stat)
 
 
+def dlugosci(args):
+    """Długości przykładów w tokenach, bez wczytywania wag (sprawdzenie limitu przed przebiegiem)."""
+    from mlx_lm.utils import load_tokenizer
+    tokenizer = load_tokenizer(args.model)
+    dane = wczytaj(args.dane)
+    odp = sorted(len(tokeny(tokenizer, d["odpowiedz"])) + 1 for d in dane)
+    prompt = sorted(len(tokeny(tokenizer, tekst_promptu(tokenizer, d, args.tryb_odp))) for d in dane)
+    limit = args.max_tokenow or MAX_TOKENOW[args.tryb_odp]
+    print(json.dumps({
+        "przykladow": len(dane), "limit_odpowiedzi": limit,
+        "odpowiedz_max": odp[-1], "odpowiedz_srednio": round(sum(odp) / len(odp), 1),
+        "prompt_max": prompt[-1], "prompt_srednio": round(sum(prompt) / len(prompt), 1),
+    }))
+    if odp[-1] >= limit:
+        raise SystemExit("najdłuższa odpowiedź wzorcowa nie mieści się w limicie odpowiedzi")
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="tryb", required=True)
+
+    d = sub.add_parser("dlugosci")
+    d.add_argument("--model", required=True)
+    d.add_argument("--dane", required=True)
+    d.add_argument("--polecenie", dest="tryb_odp", choices=sorted(POLECENIA), default="kroki")
+    d.add_argument("--max-tokenow", type=int, default=0, help="0 = wartość domyślna dla trybu")
+    d.set_defaults(f=dlugosci)
 
     o = sub.add_parser("odpowiadaj")
     o.add_argument("--model", required=True)

@@ -12,6 +12,10 @@ z-prob:    do danych idzie każde zadanie z puli, które nauczyciel rozwiązał 
 z-wzorcow: wszystkie zadania puli z odpowiedzią wzorcową (w trybie „rozumowanie” sama linia OUTPUT,
            bez toku liczenia).
 
+Tryb „kroki” (od E02): odpowiedź to ślad pętli i linia OUTPUT. W z-prob filtr wybiera, co uznajemy za
+poprawną próbę: --filtr wynik (wystarczy poprawna linia OUTPUT) albo --filtr kroki (także cały ślad
+równy wzorcowemu). W z-wzorcow odpowiedzią jest ślad wzorcowy z kompilatora i linia OUTPUT.
+
 Kontrola przecieku (konstytucja 3.3): żaden program z puli nie może mieć skrótu z listy testowej
 ani pochodzić z szablonu zarezerwowanego dla testu. Sprawdzamy całą pulę, a nie tylko zadania
 rozwiązane, i liczymy skrót z kodu, zamiast ufać polu w pliku. Przy naruszeniu skrypt kończy się
@@ -23,7 +27,7 @@ import hashlib
 import json
 import sys
 
-from sedzia import ZNACZNIK, wczytaj, wynik_z_odpowiedzi
+from sedzia import TRYBY, ZNACZNIK, kroki_dobre, wczytaj, wynik_z_odpowiedzi
 
 
 def kontrola_przecieku(zadania, test_skroty, test_szablony):
@@ -45,7 +49,10 @@ def kontrola_przecieku(zadania, test_skroty, test_szablony):
 def zapisz(zadania, odpowiedzi, sciezka):
     with open(sciezka, "w", encoding="utf-8", newline="\n") as f:
         for z in zadania:
-            f.write(json.dumps({"id": z["id"], "kod": z["kod"], "odpowiedz": odpowiedzi[z["id"]]}, ensure_ascii=False) + "\n")
+            rekord = {"id": z["id"], "kod": z["kod"], "odpowiedz": odpowiedzi[z["id"]]}
+            if "zmienne" in z:
+                rekord["zmienne"] = z["zmienne"]
+            f.write(json.dumps(rekord, ensure_ascii=False) + "\n")
 
 
 def main():
@@ -58,15 +65,22 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--trafienia")
     ap.add_argument("--oczekiwane-proby", type=int, help="wymagana liczba prób na zadanie (budżet nauczyciela)")
-    ap.add_argument("--tryb", dest="tryb_odp", choices=["wynik", "rozumowanie"], default="wynik")
+    ap.add_argument("--tryb", dest="tryb_odp", choices=TRYBY, default="wynik")
+    ap.add_argument("--filtr", choices=["wynik", "kroki"], default="wynik",
+                    help="z-prob w trybie „kroki”: czy poprawna próba musi mieć też poprawny ślad")
     args = ap.parse_args()
+    if args.filtr == "kroki" and args.tryb_odp != "kroki":
+        sys.exit("--filtr kroki ma sens tylko z --tryb kroki")
 
     pula = wczytaj(args.wzorce)
     kontrola_przecieku(pula, args.test_skroty, args.test_szablony)
-    przedrostek = ZNACZNIK + " " if args.tryb_odp == "rozumowanie" else ""
+    przedrostek = ZNACZNIK + " " if args.tryb_odp in ("rozumowanie", "kroki") else ""
     if args.tryb == "z-wzorcow":
         wybrane = pula
-        odpowiedzi = {z["id"]: przedrostek + z["wzorzec"] for z in pula}
+        if args.tryb_odp == "kroki":
+            odpowiedzi = {z["id"]: "\n".join([*z["slad"], przedrostek + z["wzorzec"]]) for z in pula}
+        else:
+            odpowiedzi = {z["id"]: przedrostek + z["wzorzec"] for z in pula}
     else:
         po_id = {z["id"]: z for z in pula}
         trafienia = collections.Counter({z["id"]: 0 for z in pula})
@@ -79,10 +93,14 @@ def main():
                 sys.exit(f"powtórzona próba {o['proba']} zadania {o['id']}")
             widziane.add((o["id"], o["proba"]))
             proby[o["id"]] += 1
-            if wynik_z_odpowiedzi(o["tekst"], args.tryb_odp) == z["wzorzec"]:
+            if args.filtr == "kroki":
+                dobrze = kroki_dobre(o["tekst"], z)
+            else:
+                dobrze = wynik_z_odpowiedzi(o["tekst"], args.tryb_odp) == z["wzorzec"]
+            if dobrze:
                 trafienia[o["id"]] += 1
                 # pierwsza poprawna próba; w trybie „wynik” jej treść to po prostu wzorzec
-                odpowiedzi.setdefault(z["id"], o["tekst"].strip() if args.tryb_odp == "rozumowanie" else z["wzorzec"])
+                odpowiedzi.setdefault(z["id"], z["wzorzec"] if args.tryb_odp == "wynik" else o["tekst"].strip())
         if set(proby) != set(po_id) or len(set(proby.values())) != 1:
             sys.exit("liczba prób nie jest równa dla wszystkich zadań puli")
         k = next(iter(proby.values()))

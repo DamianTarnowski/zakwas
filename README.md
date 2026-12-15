@@ -38,6 +38,9 @@ tego budżetu, a nie samouczenia w ogóle. Kod, karty i dane zostają, więc pro
 - **E1** (czy uczeń jest lepszym nauczycielem) nie odbył się. Zrecenzowany szkic karty i skryptów
   zostaje w `eksperymenty/E01-uczen-nauczyciel/` na wypadek wznowienia.
 - Pomysły na dalsze kierunki: `recenzje/2026-12-15-codex-kierunki-po-e1.md` z odpowiedzią prowadzącego.
+- **E02 (sprawdzalne kroki) w toku**, wybrany przez Damiana jako następny pomysł po zamknięciu: model
+  zapisuje stan zmiennych po każdym obiegu pętli, a zapis wzorcowy liczy kompilator. Sprawdzamy, czy
+  model w ogóle umie się tego nauczyć z bezbłędnych danych. Karta: `eksperymenty/E02-sprawdzalne-kroki/karta.md`.
 
 ## Jak to działa
 
