@@ -1,6 +1,6 @@
 # Konstytucja projektu Zakwas
 
-Wersja 1 z 15.12.2026. Zmiany tylko za zgodą Damiana, z datą i powodem w sekcji „Historia zmian”.
+Wersja 2 z 15.12.2026. Zmiany tylko za zgodą Damiana, z datą i powodem w sekcji „Historia zmian”.
 
 ## 1. Po co to jest
 
@@ -89,13 +89,15 @@ na dysku, uczenie w czasie wykonywania zadania.
 - `zakwas/` — wspólny kod (generator zadań, weryfikator, pętla treningu), gdy powtórzy się w dwóch
   eksperymentach. Wcześniej kod żyje w katalogu eksperymentu.
 - `dziennik.md` — jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane.
+- `recenzje/` — oceny od innych modeli razem z odpowiedzią prowadzącego (sekcja 9).
+- `zlecenia/` — zakres i odbiór pracy zleconej innemu modelowi (sekcja 9).
 - Wagi, adaptery i surowe wyniki nie trafiają do gita. Leżą na Macu i R620, a w repozytorium zostaje
   ścieżka i suma kontrolna.
 
 ## 8. Skąd pomysły i co jest niesprawdzone
 
 Punkt wyjścia: rozmowa Damiana z GPT z 15.12.2026 oraz krytyczna ocena tej rozmowy przez Claude.
-Opinia Gemini jest do dopisania.
+Opinie Gemini i Codexa z 15.12.2026 leżą w `recenzje/`.
 
 Niesprawdzone u źródła (nie wolno się na nie powoływać, dopóki ktoś nie otworzy pracy): metaanaliza
 samodoskonalenia z 9.12.2026, SELFWRITE, CoRed, SPROUT, tabela NanoGPT z karty GPT-6.3 Astra, MAI Base 2,
@@ -104,6 +106,42 @@ architektury Qwen4 i DeepSeek V4.1, praca o spójności między językami z EMNL
 Paczka `WalkonRSI.zip` od GPT nie jest częścią projektu. Można z niej wziąć pomysł na układ wariantów,
 ale pętla z modelem była tam sprawdzona tylko na atrapach.
 
+## 9. Recenzje i praca innych modeli
+
+Nad projektem pracuje kilka modeli (Claude, Codex, Gemini i kolejne). Żeby nie robić bałaganu:
+
+1. **Jeden prowadzący.** W danej chwili jeden agent prowadzi projekt: zmienia karty, kod i dziennik,
+   uruchamia przebiegi i zajmuje maszyny. Kto prowadzi, zapisuje `AGENTS.md`. Zmienia to Damian.
+2. **Recenzent tylko czyta.** Model w roli recenzenta nie zmienia żadnego pliku poza własną recenzją
+   i niczego nie uruchamia na Macu ani na R620.
+3. **Jedno miejsce i jeden kształt.** Recenzja to jeden plik `recenzje/RRRR-MM-DD-model-temat.md`.
+   Na górze: kto (model i wersja), data, co oceniał (commit albo lista plików, jeśli stan nie był
+   zapisany) i czy znał już wyniki. Uwagi są ponumerowane; każda mówi, czego dotyczy i co proponuje.
+4. **Każda recenzja dostaje odpowiedź.** Prowadzący sprawdza każdą uwagę w kodzie albo w danych
+   i dopisuje na końcu tego samego pliku sekcję „Odpowiedź prowadzącego”: przyjęta, odrzucona albo
+   odłożona, z powodem i miejscem, w które trafiła. Uwag nie przepisujemy na ślepo. Spór rozstrzyga
+   Damian.
+5. **Recenzja nie zmienia karty po starcie.** Uwagi do karty zbieramy przed pierwszym przebiegiem.
+   Późniejsze idą do następnej karty albo do „Odstępstw” w wyniku. Punkt 3.1 obowiązuje bez wyjątków.
+6. **Opinia to nie dowód.** Ocena innego modelu nie jest wynikiem ani powtórzeniem eksperymentu.
+   Liczby pochodzą wyłącznie od sędziego-programu (3.6). Ocen w rodzaju „9/10” nie przenosimy
+   do wyników.
+7. **Literatura z recenzji jest wskazówką.** Praca podana przez recenzenta jest „wskazana,
+   niesprawdzona”, dopóki prowadzący albo Damian jej nie otworzy i nie zapisze w sekcji 8, co w niej
+   znalazł (3.8).
+8. **Inny model jako wykonawca.** Damian albo prowadzący może zlecić innemu modelowi kawałek pracy.
+   Zlecenie to plik `zlecenia/RRRR-MM-DD-model-temat.md` z zakresem i kryterium odbioru. Wykonawca
+   pracuje na gałęzi `praca/model-temat`, nie zmienia kart, konstytucji ani dziennika, a na końcu
+   dopisuje do zlecenia, co zrobił i jak to sprawdził. Na `main` scala prowadzący po przejrzeniu.
+   Przebieg na maszynach wykonawca uruchamia tylko wtedy, gdy zlecenie mówi to wprost, i z tą samą
+   blokadą maszyn co wszyscy.
+9. **Uczciwe nazwy dotyczą też ról.** Karta mówi, kto zaprojektował eksperyment. Jeśli projektował
+   go model z chmury, obowiązuje nazewnictwo z punktu 2.4.
+10. **Podpis.** Każdy commit agenta ma dopisek `Co-Authored-By` z nazwą modelu.
+
 ## Historia zmian
 
 - 15.12.2026 — wersja 1.
+- 15.12.2026 — wersja 2, na polecenie Damiana: sekcja 9 o recenzjach i pracy innych modeli oraz
+  katalogi `recenzje/` i `zlecenia/` w sekcji 7. Powód: opinie Gemini i Codexa trafiły do repozytorium
+  bez ustalonego miejsca, kształtu i trybu odpowiedzi.
