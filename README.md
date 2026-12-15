@@ -19,9 +19,13 @@ kwaśnieje, i właśnie to chcemy mierzyć.
 - **E00 (rozruch) zakończony.** Tor działa na prawdziwych modelach: zadania „co wypisze program” w C#,
   wzorzec z kompilatora na R620, trening i generowanie na Macu mini. Tryb „model podaje sam wynik”
   odpadł: trening na parach program–wynik niczego nie uczy. Szczegóły: `eksperymenty/E00-rozruch/karta.md`.
-- **E00b (tryb z rozumowaniem) w toku.** Model zapisuje tok liczenia i kończy linią `OUTPUT:`.
-  Karta: `eksperymenty/E00b-rozumowanie/karta.md`.
-- **E1** (czy uczeń jest lepszym nauczycielem) ruszy po E00b, jeśli spełnione będzie kryterium z jego karty.
+- **E00b (tryb z rozumowaniem) zakończony.** Model zapisuje tok liczenia i kończy linią `OUTPUT:`.
+  Model 1.5B ma wyjściowo 27,8%, ale po jednej rundzie samouczenia nie jest lepszy (25,8%).
+  Szczegóły: `eksperymenty/E00b-rozumowanie/karta.md`.
+- **E00c (krzywa uczenia)** sprawdza, czy przyczyną jest przeuczenie: `eksperymenty/E00c-krzywa/karta.md`.
+- **E1** (czy uczeń jest lepszym nauczycielem) ma gotowy szkic karty i skryptów w
+  `eksperymenty/E01-uczen-nauczyciel/`, ale nie ruszy, dopóki pierwsza generacja nie będzie lepsza
+  od modelu wyjściowego.
 
 ## Jak to działa
 

@@ -1,0 +1,35 @@
+# Sumy kontrolne SHA-256 danych E00b (same pliki nie idą do gita)
+
+## R620 /mnt/ssd/zakwas/dane
+3631da843b4ec75397d467c2bb0b3f6a131bc75f7524c05fc449d9e109c8072a  kal2-nowe.dla-maca.jsonl
+d0af4e03dfb4defc5355b519d414a30c52c8794cdb7a5c09cbb743484139fd6e  kal2-nowe.wzorce.jsonl
+a3e9a099afcde73d76532e6e6a34f9f173114ee8984dadce569f1d80ebdfaf3c  kal2-nowe.zadania.jsonl
+5f081cf793a8b2beabbc5ae0968ba48f8f8cf82017fae1088b2b7243e36e2e11  kal2-ocena.dla-maca.jsonl
+2a4602b298b1e3f1efead8d7d4b2a19a977ef21c796491617f16aed7ba2d474e  kal2-ocena.wzorce.jsonl
+5f081cf793a8b2beabbc5ae0968ba48f8f8cf82017fae1088b2b7243e36e2e11  kal2-ocena.zadania.jsonl
+8c83e6d772c2bcbed5cac27f7619207892a425a56a39c1edbcd08ac620b6357f  kal2-test.skroty.txt
+01bb8433393d29f079c41f43bd8b8a546be35d98c8ccd3b27b16dc0792ac730e  kal2-test.szablony-nowe.txt
+0b2425cb2365e9777cb529598bb44fc8122b61d5e948685d71f3a6e1513d1c51  kal2-trening.dane.jsonl
+ad6c85da46eb7a23922b25e41b8f545b795c9b2ad2831010967c95d60d6e0cc6  kal2-trening.wzorce.jsonl
+d8dea79503f8c4075eb73251ae60e459e7923d7f266d3ba8cd376533508b5da8  kal2-trening.zadania.jsonl
+
+## R620 /mnt/ssd/zakwas/wyniki/E00b
+ea4f5dab3d2d0f987a5bd441a407dc7320a2f1796cb60cc253300c1627453491  Qwen2.5-Coder-0.5B-Instruct-4bit/wyjsciowy-nowe.jsonl
+a7967972e061a291312273a798e1dab582178d299e62a16df0113efb6fab9ab5  Qwen2.5-Coder-0.5B-Instruct-4bit/wyjsciowy-znane-proby.jsonl
+3b26cd8c1d13b6951fcee5c97af2189efc3250fd5b220fe2d464660e515c3cdd  Qwen2.5-Coder-0.5B-Instruct-4bit/wyjsciowy-znane.jsonl
+890061419ceceae30bd975aa946fb0ccb9d8bd7d34b6c753642df4c108b03067  Qwen2.5-Coder-1.5B-Instruct-4bit/G1-nowe.jsonl
+c640a525c09c425e8e6ea673e2ba547755e05b41acae821b306366936473a7f2  Qwen2.5-Coder-1.5B-Instruct-4bit/G1-znane-proby.jsonl
+16e620ee8ef1826482f9337120a0deebe45fc296b4013099da80815ae845d74e  Qwen2.5-Coder-1.5B-Instruct-4bit/G1-znane.jsonl
+8523994817ff247eb7eb2983a6942b3cef7a0bd707ca9f5c6d4aa43ecdd0ce52  Qwen2.5-Coder-1.5B-Instruct-4bit/pula-M0.dane.jsonl
+4e951f1d19c017beb759881186a3d566e1f3258877b1baafdf3254c28c3b6348  Qwen2.5-Coder-1.5B-Instruct-4bit/pula-M0.proby.jsonl
+562cc6876a4f13afe0d9a25801d761cb18b598cdd9353cf5a36cadc9de305081  Qwen2.5-Coder-1.5B-Instruct-4bit/wyjsciowy-nowe.jsonl
+d7fedd8866fa1f474945521860faaeb8415b2d60b251b554cf008c7b9949f34f  Qwen2.5-Coder-1.5B-Instruct-4bit/wyjsciowy-znane-proby.jsonl
+22571298d680cee61afbba180581c32ef00361d720994a12ab9f1050f1d6cd70  Qwen2.5-Coder-1.5B-Instruct-4bit/wyjsciowy-znane.jsonl
+60d2e85f2e5ddaa5e40e3efedac3be5dcbaaa73acabdf7fb275ea7f4376c7a30  Qwen2.5-Coder-1.5B-Instruct-4bit/pula-M0.trafienia.json
+99422366ab485636dd7e3f93286c1bdf9033e6cfa125c09f54c648a7e2e5b4c6  e00b-a1.log
+0aed50328ed25ea886b91339c79858db64ac0ad7555051f2072df5886f147b08  e00b-a2.log
+e30c9e031c6ae23b62acf8230d1dd0c95c67ead0e7475525670ab25bb3fc656c  e00b-b.log
+9f48f87330d150f8bf61dbbf9fe4bf8beab652aa7b48916c2ebeec5369ef1c11  e00b-dym.log
+
+## Mac ~/zakwas/adaptery
+4165c1115e2ee77038c511862a941185e97bf1b5794a0aa80b4375ab0bbf0b91  e00b-Qwen2.5-Coder-1.5B-Instruct-4bit-G1/adapters.safetensors

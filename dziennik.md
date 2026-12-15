@@ -19,4 +19,8 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
 - 15.12.2026 — E00b, etap A, Coder-1.5B: 27,8% na szablonach znanych, 14,2% na nowych; w 4 losowanych
   próbach (300 zadań) średnio 18,8%, choć raz 38,0%; 41% odpowiedzi bez linii OUTPUT. Spełnia warunek 1,
   idzie do etapu B. Dane: R620 `/mnt/ssd/zakwas/wyniki/E00b/Qwen2.5-Coder-1.5B-Instruct-4bit`.
+- 15.12.2026 — E00b, etap B, Coder-1.5B, jedna runda samouczenia (372 przykłady z 1005 zadań, 300 kroków):
+  G1 25,8% wobec 27,8% M0 na szablonach znanych, 9,8% wobec 14,2% na nowych; zyskane 63, utracone 75
+  z 600. Warunek +5 punktów niespełniony, E1 nie rusza. Grupa kontrolna na wzorcach niezmierzona.
+  Dane: R620 `/mnt/ssd/zakwas/wyniki/E00b`, adapter: Mac `~/zakwas/adaptery/e00b-Qwen2.5-Coder-1.5B-Instruct-4bit-G1`.
 

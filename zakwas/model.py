@@ -197,7 +197,8 @@ def trenuj(args):
             batch_size=args.wsad,
             iters=args.kroki,
             steps_per_report=max(1, args.kroki // 10),
-            steps_per_save=10 ** 9,
+            # Punkty pośrednie trafiają do katalogu adaptera jako <krok>_adapters.safetensors.
+            steps_per_save=args.zapisuj_co or 10 ** 9,
             max_seq_length=MAX_DLUGOSC,
             grad_checkpoint=args.punkty_kontrolne,
             adapter_file=str(katalog / "adapters.safetensors"),
@@ -207,7 +208,7 @@ def trenuj(args):
     czas = time.perf_counter() - t1
     stat = {
         "tryb": "trenuj", "polecenie": args.tryb_odp, "model": args.model, "adapter": args.adapter, "przykladow": len(dane),
-        "kroki": args.kroki, "wsad": args.wsad, "punkty_kontrolne": args.punkty_kontrolne, "lr": args.lr, "ziarno": args.ziarno, "lora": LORA, "warstwy": warstwy,
+        "kroki": args.kroki, "wsad": args.wsad, "zapisuj_co": args.zapisuj_co, "punkty_kontrolne": args.punkty_kontrolne, "lr": args.lr, "ziarno": args.ziarno, "lora": LORA, "warstwy": warstwy,
         "najdluzszy_przyklad": najdluzszy, "sr_tokenow_przykladu": round(tokeny_wejscia, 1), "sr_tokenow_odpowiedzi": round(tokeny_odpowiedzi, 2),
         "tokeny_przetworzone": round(tokeny_wejscia * args.kroki * args.wsad),
         # Tokeny, na których liczona była strata (same odpowiedzi), zliczone przez pętlę treningu.
@@ -250,6 +251,7 @@ def main():
     t.add_argument("--lr", type=float, default=1e-4)
     t.add_argument("--ziarno", type=int, default=0)
     t.add_argument("--polecenie", dest="tryb_odp", choices=sorted(POLECENIA), default="wynik")
+    t.add_argument("--zapisuj-co", type=int, default=0, help="zapisuj adapter co tyle kroków (0 = tylko na końcu)")
     t.add_argument("--punkty-kontrolne", action="store_true",
                    help="licz gradient z punktami kontrolnymi (mniej pamięci przy długich przykładach, wolniej)")
     t.set_defaults(f=trenuj)
