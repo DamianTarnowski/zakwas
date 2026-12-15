@@ -2,8 +2,9 @@
 """Mały model na Macu (MLX): odpowiadanie na zadania i trening LoRA na modelu 4-bitowym.
 
     model.py odpowiadaj --model M [--adapter KATALOG] --zadania Z.jsonl --out ODP.jsonl
-                        [--proby 1] [--temp 0.0] [--ziarno 0]
+                        [--proby 1] [--temp 0.0] [--ziarno 0] [--polecenie wynik|rozumowanie]
     model.py trenuj     --model M --dane D.jsonl --adapter KATALOG --kroki 300 --wsad 8 [--ziarno 0]
+                        [--polecenie wynik|rozumowanie]
 
 Zadania: {"id", "kod"}. Dane treningowe: {"id", "kod", "odpowiedz"}. Odpowiedzi: {"id", "proba", "tekst"}.
 Tekst, na którym model się uczy, to dokładnie tekst promptu z odpowiadania + odpowiedź + znacznik końca,
@@ -26,11 +27,22 @@ from mlx_lm.tuner.datasets import CacheDataset
 from mlx_lm.tuner.trainer import TrainingArgs, train
 from mlx_lm.tuner.utils import linear_to_lora_layers
 
-POLECENIE = (
-    "What does this C# program print? It is a top-level program with implicit usings "
-    "(System, System.Linq, System.Collections.Generic). Reply with the exact output only, "
-    "no explanation.\n\n```csharp\n{kod}\n```"
-)
+POLECENIA = {
+    # tryb z E00: sam wynik
+    "wynik": (
+        "What does this C# program print? It is a top-level program with implicit usings "
+        "(System, System.Linq, System.Collections.Generic). Reply with the exact output only, "
+        "no explanation.\n\n```csharp\n{kod}\n```"
+    ),
+    # tryb od E00b: krótki tok liczenia, a na końcu linia OUTPUT
+    "rozumowanie": (
+        "What does this C# program print? It is a top-level program with implicit usings "
+        "(System, System.Linq, System.Collections.Generic). Work through it step by step, briefly. "
+        "Then finish with one last line in exactly this form:\nOUTPUT: <the exact output>"
+        "\n\n```csharp\n{kod}\n```"
+    ),
+}
+MAX_TOKENOW = {"wynik": 32, "rozumowanie": 320}
 LORA = {"rank": 8, "dropout": 0.0, "scale": 20.0}
 
 
@@ -39,9 +51,9 @@ def wczytaj(sciezka):
         return [json.loads(linia) for linia in f if linia.strip()]
 
 
-def tekst_promptu(tokenizer, kod):
+def tekst_promptu(tokenizer, kod, tryb):
     return tokenizer.apply_chat_template(
-        [{"role": "user", "content": POLECENIE.format(kod=kod)}],
+        [{"role": "user", "content": POLECENIA[tryb].format(kod=kod)}],
         add_generation_prompt=True,
         tokenize=False,
         enable_thinking=False,
@@ -57,7 +69,8 @@ def odpowiadaj(args):
     model, tokenizer = load(args.model, adapter_path=args.adapter)
     t_wczytanie = time.perf_counter() - t0
     zadania = wczytaj(args.zadania)
-    prompty = [tokeny(tokenizer, tekst_promptu(tokenizer, z["kod"])) for z in zadania]
+    prompty = [tokeny(tokenizer, tekst_promptu(tokenizer, z["kod"], args.tryb_odp)) for z in zadania]
+    max_tokenow = args.max_tokenow or MAX_TOKENOW[args.tryb_odp]
     sampler = make_sampler(temp=args.temp) if args.temp > 0 else None
     mx.random.seed(args.ziarno)
     mx.reset_peak_memory()
@@ -72,7 +85,7 @@ def odpowiadaj(args):
                     model,
                     tokenizer,
                     prompty[start:start + args.porcja],
-                    max_tokens=args.max_tokenow,
+                    max_tokens=max_tokenow,
                     sampler=sampler,
                     completion_batch_size=args.wsad,
                     prefill_batch_size=args.wsad,
@@ -87,7 +100,8 @@ def odpowiadaj(args):
     os.replace(args.out + ".tmp", args.out)
     czas = time.perf_counter() - t0
     stat = {
-        "tryb": "odpowiadaj", "model": args.model, "adapter": args.adapter, "zadan": len(zadania),
+        "tryb": "odpowiadaj", "polecenie": args.tryb_odp, "max_tokenow": max_tokenow,
+        "model": args.model, "adapter": args.adapter, "zadan": len(zadania),
         "proby": args.proby, "temp": args.temp, "ziarno": args.ziarno,
         "czas_wczytania_s": round(t_wczytanie, 1), "czas_s": round(czas, 1),
         "odpowiedzi_na_s": round(len(zadania) * args.proby / czas, 2),
@@ -100,15 +114,16 @@ def odpowiadaj(args):
 class Zbior:
     """Przykład = prompt + odpowiedź + znacznik końca; strata liczona od końca promptu."""
 
-    def __init__(self, dane, tokenizer):
+    def __init__(self, dane, tokenizer, tryb):
         self._dane = dane
         self.tokenizer = tokenizer
+        self.tryb = tryb
         self.koniec = tokeny(tokenizer, tokenizer.eos_token)
         # Znacznik końca musi być jednym tokenem, na którym zatrzymuje się generowanie.
         assert len(self.koniec) == 1 and self.koniec[0] in tokenizer.eos_token_ids, self.koniec
 
     def process(self, d):
-        prompt = tokeny(self.tokenizer, tekst_promptu(self.tokenizer, d["kod"]))
+        prompt = tokeny(self.tokenizer, tekst_promptu(self.tokenizer, d["kod"], self.tryb))
         odpowiedz = tokeny(self.tokenizer, d["odpowiedz"])
         return (prompt + odpowiedz + self.koniec, len(prompt))
 
@@ -144,7 +159,7 @@ def trenuj(args):
     with open(katalog / "adapter_config.json", "w", encoding="utf-8") as f:
         json.dump({"fine_tune_type": "lora", "num_layers": warstwy, "lora_parameters": LORA}, f, indent=1)
 
-    zbior = Zbior(dane, tokenizer)
+    zbior = Zbior(dane, tokenizer, args.tryb_odp)
     wszystkie = [zbior.process(d) for d in dane]
     tokeny_wejscia = sum(len(t) for t, _ in wszystkie) / len(wszystkie)
     tokeny_odpowiedzi = sum(len(t) - o for t, o in wszystkie) / len(wszystkie)
@@ -165,14 +180,15 @@ def trenuj(args):
             steps_per_report=max(1, args.kroki // 10),
             steps_per_save=10 ** 9,
             max_seq_length=1024,
+            grad_checkpoint=args.punkty_kontrolne,
             adapter_file=str(katalog / "adapters.safetensors"),
         ),
         training_callback=raport,
     )
     czas = time.perf_counter() - t1
     stat = {
-        "tryb": "trenuj", "model": args.model, "adapter": args.adapter, "przykladow": len(dane),
-        "kroki": args.kroki, "wsad": args.wsad, "lr": args.lr, "ziarno": args.ziarno, "lora": LORA, "warstwy": warstwy,
+        "tryb": "trenuj", "polecenie": args.tryb_odp, "model": args.model, "adapter": args.adapter, "przykladow": len(dane),
+        "kroki": args.kroki, "wsad": args.wsad, "punkty_kontrolne": args.punkty_kontrolne, "lr": args.lr, "ziarno": args.ziarno, "lora": LORA, "warstwy": warstwy,
         "sr_tokenow_przykladu": round(tokeny_wejscia, 1), "sr_tokenow_odpowiedzi": round(tokeny_odpowiedzi, 2),
         "tokeny_przetworzone": round(tokeny_wejscia * args.kroki * args.wsad),
         "czas_wczytania_s": round(t1 - t0, 1), "czas_s": round(czas, 1),
@@ -196,7 +212,8 @@ def main():
     o.add_argument("--proby", type=int, default=1)
     o.add_argument("--temp", type=float, default=0.0)
     o.add_argument("--ziarno", type=int, default=0)
-    o.add_argument("--max-tokenow", type=int, default=32)
+    o.add_argument("--max-tokenow", type=int, default=0, help="0 = wartość domyślna dla trybu")
+    o.add_argument("--polecenie", dest="tryb_odp", choices=sorted(POLECENIA), default="wynik")
     o.add_argument("--wsad", type=int, default=32)
     o.add_argument("--porcja", type=int, default=64)
     o.set_defaults(f=odpowiadaj)
@@ -209,6 +226,9 @@ def main():
     t.add_argument("--wsad", type=int, default=8)
     t.add_argument("--lr", type=float, default=1e-4)
     t.add_argument("--ziarno", type=int, default=0)
+    t.add_argument("--polecenie", dest="tryb_odp", choices=sorted(POLECENIA), default="wynik")
+    t.add_argument("--punkty-kontrolne", action="store_true",
+                   help="licz gradient z punktami kontrolnymi (mniej pamięci przy długich przykładach, wolniej)")
     t.set_defaults(f=trenuj)
 
     args = ap.parse_args()

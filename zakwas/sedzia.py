@@ -13,6 +13,10 @@ apostrofy, po czym napis musi być identyczny ze wzorcem. Wyjaśnienia obok wyni
 
 Obok skuteczności podajemy „format”: odsetek odpowiedzi, które po oczyszczeniu są jedną linią
 nie dłuższą niż 40 znaków (czyli wyglądają jak wynik programu, a nie jak wyjaśnienie).
+
+Tryb „rozumowanie” (--tryb rozumowanie): model może zapisać tok liczenia, ale ostatnia niepusta linia
+odpowiedzi musi mieć postać „OUTPUT: <wynik>”. Oceniamy tylko to, co stoi po „OUTPUT:”, tą samą zasadą
+co wyżej. Odpowiedź bez takiej ostatniej linii (także ucięta limitem tokenów) jest błędna.
 """
 import argparse
 import collections
@@ -32,9 +36,22 @@ def oczysc(tekst):
     return t
 
 
-def w_formacie(tekst):
-    t = oczysc(tekst)
-    return t != "" and "\n" not in t and len(t) <= 40
+ZNACZNIK = "OUTPUT:"
+
+
+def wynik_z_odpowiedzi(tekst, tryb):
+    """Napis, który porównujemy ze wzorcem, albo None, gdy odpowiedź nie ma wymaganej postaci."""
+    if tryb == "wynik":
+        return oczysc(tekst)
+    linie = [linia for linia in tekst.strip().split("\n") if linia.strip()]
+    if not linie or not linie[-1].strip().startswith(ZNACZNIK):
+        return None
+    return oczysc(linie[-1].strip()[len(ZNACZNIK):])
+
+
+def w_formacie(tekst, tryb="wynik"):
+    t = wynik_z_odpowiedzi(tekst, tryb)
+    return t is not None and t != "" and "\n" not in t and len(t) <= 40
 
 
 def wczytaj(sciezka):
@@ -48,6 +65,7 @@ def main():
     ap.add_argument("--odp", required=True)
     ap.add_argument("--out")
     ap.add_argument("--json", help="zapisz podsumowanie do pliku JSON")
+    ap.add_argument("--tryb", choices=["wynik", "rozumowanie"], default="wynik")
     args = ap.parse_args()
 
     zadania = {z["id"]: z for z in wczytaj(args.wzorce)}
@@ -56,11 +74,11 @@ def main():
     proby = collections.defaultdict(list)  # id -> [dobrze, ...]
     format_ok = 0
     for o in odpowiedzi:
-        format_ok += w_formacie(o["tekst"])
+        format_ok += w_formacie(o["tekst"], args.tryb)
         z = zadania.get(o["id"])
         if z is None:
             raise SystemExit(f"odpowiedź do nieznanego zadania: {o['id']}")
-        o["dobrze"] = oczysc(o["tekst"]) == z["wzorzec"]
+        o["dobrze"] = wynik_z_odpowiedzi(o["tekst"], args.tryb) == z["wzorzec"]
         proby[o["id"]].append(o["dobrze"])
     brak = [i for i in zadania if i not in proby]
     if brak:
