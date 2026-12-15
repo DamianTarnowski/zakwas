@@ -172,4 +172,80 @@ Czego wynik będzie dotyczył: jednej rodziny zadań, jednego modelu i tego bud�
 
 ## Wynik
 
-(dopisujemy po przebiegach)
+Dopisane 15.12.2026. Kod przebiegu: commit `db29665`. Surowe odpowiedzi, dane treningowe i logi: R620
+`/mnt/ssd/zakwas/wyniki/E02`, adaptery: Mac `~/zakwas/adaptery/e02-z{1,2,3}`, sumy kontrolne w
+`sumy.txt`. Zestawienie liczy `analiza.py` (`wyniki/E02/zestawienie.json`).
+
+### Rozstrzygnięcie
+
+**Pytanie 1: brak efektu w rozumieniu karty.** Nauka ze śladów wzorcowych daje średnio +6,1 punktu
+ponad punkt odniesienia przy progu 10. Przyrost jest dodatni w każdym ziarnie i odróżnialny od zera,
+ale za mały. Przeniesienie na nowe szablony niepotwierdzone.
+
+**Pytanie 2: nie.** Runda samouczenia w zapisie śladu pogarsza model średnio o 6,3 punktu.
+
+**Pytanie 3: bez porównania.** SK nie był trenowany w żadnym ziarnie, bo M0 dał 3, 0 i 2 przykłady
+z dobrym śladem. Odpowiedzią jest sam odsetek: filtr kroków usuwa albo zamienia 92,5%, 100% i 95,2%
+przykładów SW, czyli prawie każda próba M0 z dobrym wynikiem ma błędny ślad.
+
+| Wariant | Wynik (450 zadań) | Znane (300) | Nowe (150) | Dobry ślad i wynik | Bez `OUTPUT:` | Poziom 1 | Poziom 2 | Poziom 3 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| M0, zapis śladu | 1,1% | 0,3% | 2,7% | 0,0% | 97,8% | 2,7% | 0,7% | 0,0% |
+| M0, rozumowanie (punkt odniesienia) | 15,8% | 21,7% | 4,0% | | 64,4% | 46,0% | 1,3% | 0,0% |
+| UG, ziarno 1 | 21,1% | 28,0% | 7,3% | 18,9% | 2,7% | 38,7% | 4,0% | 20,7% |
+| UG, ziarno 2 | 20,2% | 28,7% | 3,3% | 15,6% | 2,2% | 34,0% | 5,3% | 21,3% |
+| UG, ziarno 3 | 24,4% | 32,0% | 9,3% | 20,4% | 3,3% | 47,3% | 5,3% | 20,7% |
+| SW, ziarno 1 | 6,4% | 8,3% | 2,7% | 0,2% | 34,0% | 14,7% | 2,0% | 2,7% |
+| SW, ziarno 2 | 11,3% | 16,0% | 2,0% | 0,0% | 14,9% | 17,3% | 8,7% | 8,0% |
+| SW, ziarno 3 | 10,7% | 13,3% | 5,3% | 0,2% | 19,8% | 19,3% | 5,3% | 7,3% |
+
+| Pytanie | Różnice po ziarnach | Średnia | Próg | Odchylenie między ziarnami | 95% przedział | Nowe szablony |
+|---|---|---:|---:|---:|---|---|
+| 1: UG − odniesienie | +5,3 / +4,4 / +8,7 | +6,1 | 10 | 2,2 | [+2,9; +9,3] | +2,7, przedział [−1,6; +6,7] |
+| 2: SW − odniesienie | −9,3 / −4,4 / −5,1 | −6,3 | 5 | 2,7 | [−9,4; −3,3] | −0,7, przedział [−4,0; +2,2] |
+
+Dane i treningi: UG 450 przykładów, 120 kroków, 2,13 przejścia przez dane, strata ok. 0,5 → 0,10–0,15,
+17 minut. SW 40, 48 i 42 przykłady (próg 40), 120 kroków to 20–24 przejścia, strata → 0,00–0,02,
+24–25 minut. Próby M0 na puli (450 zadań × 4): zadania z choć jednym dobrym wynikiem 8,9%, 10,7%, 9,3%.
+
+### Co z tego widać
+
+Liczby po szablonach i przykłady błędów w tej części są opisem, liczonym pomocniczym skryptem z tych
+samych plików, poza `analiza.py`. Niczego nie rozstrzygają.
+
+- Zysk UG siedzi w zadaniach poziomu 3, których M0 nie rozwiązywał wcale: 0% → 21% we wszystkich
+  ziarnach (Collatz średnio 44%, maksimum tablicy 47%, odwracanie cyfr 49%). Na poziomie 1 UG jest
+  średnio słabszy od swobodnego rozumowania M0 (40% wobec 46%), na poziomie 2 prawie nic nie umie (5%).
+- Model nauczył się zapisu (97% odpowiedzi kończy się linią `OUTPUT:`, średnio 60–72 tokeny zamiast
+  293) i prowadzenia licznika pętli, ale nie rachunku: myli się w dodawaniu i mnożeniu, pomija `if`
+  i `break`. W 31–40% zadań błędna jest już pierwsza linia śladu.
+- Wynik idzie za śladem. Dobry wynik przy złym śladzie to 10–21 zadań z 450, dobry ślad przy złym
+  wyniku 9–19 (głównie odwracanie cyfr: ślad dobry w 92–100%, wynik w 23–77%, bo zostaje wyrażenie
+  z ostatniej linii, jak przewidziała karta).
+- Szablony nowe z poziomu 2 i 3 (`break`, Fibonacci) mają 0–4%. Przyrost na nowych (+2,7 punktu)
+  pochodzi z jednego szablonu poziomu 1 (pętla `while` z licznikiem: 10% → średnio 18%).
+- SW uczy się na pamięć 40–48 przykładów prozy M0 z dobrym wynikiem (strata do zera) i wychodzi
+  z tego model gorszy od M0 w trybie rozumowania (lepszy tylko od M0 w zapisie śladu, który ma 1,1%).
+  To ten sam kierunek co w E00b i E00c, tylko wyraźniejszy, bo danych jest kilka razy mniej (tam 372
+  przykłady). Dobry ślad z dobrym wynikiem ma 0–1 zadanie z 450.
+- Ziarno 1 przeszło regułę stopu o 0,3 punktu. Ziarno 2 samo by jej nie przeszło (+4,4).
+
+### Odstępstwa od karty
+
+1. Ok. 16:50–16:56 Mac mini i R620 zrestartowały się jednocześnie (zanik zasilania). Ziarno 2 było
+   skończone 16 minut wcześniej, ziarno 3 zostało przerwane w trakcie prób M0. Usunąłem niepełny plik
+   prób i osieroconą blokadę `bez-gemmy.lock` i policzyłem ziarno 3 od początku tym samym skryptem
+   i z tymi samymi ziarnami losowania; nic z przerwanego przebiegu nie weszło do wyniku. Logi:
+   `e02-z23.log` (przerwany) i `e02-z3b.log`.
+2. Po restarcie dysk `/mnt/ssd` na R620 wymagał naprawy systemu plików (wykonana poza tym projektem).
+   Po naprawie sumy zamrożonych zadań i wzorców zgadzają się z `sumy.txt`, a pliki wyników na R620,
+   laptopie i Macu są identyczne (62 pliki).
+3. Czas Maca ze zdjętą gemmą: ok. 3 godziny 50 minut (próba dymna 3 minuty, M0 9, ziarna 67, 65 i 67,
+   przerwane ziarno 3 ok. 20). W budżecie 5 godzin; Damianowi przy wyborze pomysłu podałem 2–3 godziny.
+4. SW w ziarnie 1 miał dokładnie 40 przykładów, czyli równo próg. Trenowany zgodnie z regułą.
+5. Rozkład po szablonach i analiza błędów śladu nie były zapowiedziane w karcie (patrz wyżej).
+
+### Co dalej
+
+E02 nie daje podstawy do powrotu do pytania głównego: karta wiązała go z przyrostem SW albo SK,
+a SW szkodzi. Wybór kierunku należy do Damiana.

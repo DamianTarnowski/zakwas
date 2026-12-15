@@ -43,3 +43,15 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   i 18,9% śladu, czyli +5,3 punktu nad odniesieniem; SW 6,4% (−9,3 punktu). Reguła stopu niespełniona
   (UG ≥ +5), liczymy ziarna 2 i 3. Dane: R620 `/mnt/ssd/zakwas/wyniki/E02/z1`, adaptery: Mac
   `~/zakwas/adaptery/e02-z1`.
+- 15.12.2026 — E02, ziarno 2 (65 minut): SW 48 przykładów, SK 0. UG 20,2% (+4,4 punktu nad
+  odniesieniem), SW 11,3% (−4,4). Dane: R620 `/mnt/ssd/zakwas/wyniki/E02/z2`, adaptery: Mac
+  `~/zakwas/adaptery/e02-z2`.
+- 15.12.2026 — E02, ziarno 3, pierwsze podejście: przerwane po ok. 20 minutach restartem Maca i R620
+  (zanik zasilania ok. 16:50), w trakcie prób M0. Nic z niego nie weszło do wyniku. Log: R620
+  `/mnt/ssd/zakwas/wyniki/E02/e02-z23.log`.
+- 15.12.2026 — E02, ziarno 3 od początku (67 minut): SW 42 przykłady, SK 2. UG 24,4% (+8,7), SW 10,7%
+  (−5,1). Dane: R620 `/mnt/ssd/zakwas/wyniki/E02/z3`, adaptery: Mac `~/zakwas/adaptery/e02-z3`.
+- 15.12.2026 — E02, zestawienie z trzech ziaren: nauka ze śladów wzorcowych +6,1 punktu (próg 10,
+  przedział [+2,9; +9,3]) — brak efektu w rozumieniu karty; runda samouczenia w zapisie śladu −6,3
+  punktu; wariant z filtrem kroków nietrenowany (0–3 przykłady). Zestawienie: R620
+  `/mnt/ssd/zakwas/wyniki/E02/zestawienie.json`, sumy w `eksperymenty/E02-sprawdzalne-kroki/sumy.txt`.

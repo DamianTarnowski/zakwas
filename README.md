@@ -38,9 +38,12 @@ tego budżetu, a nie samouczenia w ogóle. Kod, karty i dane zostają, więc pro
 - **E1** (czy uczeń jest lepszym nauczycielem) nie odbył się. Zrecenzowany szkic karty i skryptów
   zostaje w `eksperymenty/E01-uczen-nauczyciel/` na wypadek wznowienia.
 - Pomysły na dalsze kierunki: `recenzje/2026-12-15-codex-kierunki-po-e1.md` z odpowiedzią prowadzącego.
-- **E02 (sprawdzalne kroki) w toku**, wybrany przez Damiana jako następny pomysł po zamknięciu: model
-  zapisuje stan zmiennych po każdym obiegu pętli, a zapis wzorcowy liczy kompilator. Sprawdzamy, czy
-  model w ogóle umie się tego nauczyć z bezbłędnych danych. Karta: `eksperymenty/E02-sprawdzalne-kroki/karta.md`.
+- **E02 (sprawdzalne kroki) zakończony**, wybrany przez Damiana jako następny pomysł po zamknięciu: model
+  zapisuje stan zmiennych po każdym obiegu pętli, a zapis wzorcowy liczy kompilator. Z bezbłędnych
+  śladów model 1.5B uczy się mało: +6,1 punktu ponad model wyjściowy (21,9% wobec 15,8%, próg 10),
+  prawie cały zysk na zadaniach najtrudniejszych, bez potwierdzonego przeniesienia na nowe szablony.
+  Runda samouczenia w tym zapisie pogarsza model o 6,3 punktu, a wariantu ze sprawdzaniem kroków nie
+  było z czego trenować (0–3 przykłady na 450 zadań). Karta: `eksperymenty/E02-sprawdzalne-kroki/karta.md`.
 
 ## Jak to działa
 
