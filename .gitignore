@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Wagi, adaptery i surowe wyniki nie idą do gita (konstytucja, punkt 7)
+*.safetensors
+*.gguf
+*.npz
+*.bin
+*.pt
+adapters/
+runs/
+wyniki-surowe/
+
+# Lokalne
+.env
+*.local.json
+.DS_Store
