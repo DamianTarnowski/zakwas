@@ -29,3 +29,9 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   Mac `~/zakwas/adaptery/e00c-G1`.
 - 15.12.2026 — Decyzja Damiana: projekt zamknięty wynikiem negatywnym po E00b i E00c. E1 się nie odbył.
   Na Macu zostają modele, adaptery i dane w `~/zakwas`, na R620 `/mnt/ssd/zakwas/{kod,dane,wyniki}`.
+- 15.12.2026 — E02, przygotowanie zadań na R620 (test 300 + 150, trzy pule po 450, ślady z kompilatora,
+  nic nie odrzucone) i próba dymna na Macu (24 zadania, 3 minuty): tor przeszedł. M0 w zapisie śladu
+  prawie nie trzyma formatu (1 trafienie na 48 prób, 37 uciętych limitem), więc SW i SK mogą nie mieć
+  danych. Trening 0,11 kroku/s, czyli 120 kroków w ok. 18 minut; krótszy trening niepotrzebny.
+  Dane: R620 `/mnt/ssd/zakwas/dane/e02` (sumy w `sumy.txt` tamże), Mac `~/zakwas/dane/e02/dym`.
+
