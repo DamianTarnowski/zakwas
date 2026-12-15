@@ -98,6 +98,8 @@ class Zbior:
         self._dane = dane
         self.tokenizer = tokenizer
         self.koniec = tokeny(tokenizer, tokenizer.eos_token)
+        # Znacznik końca musi być jednym tokenem, na którym zatrzymuje się generowanie.
+        assert len(self.koniec) == 1 and self.koniec[0] in tokenizer.eos_token_ids, self.koniec
 
     def process(self, d):
         prompt = tokeny(self.tokenizer, tekst_promptu(self.tokenizer, d["kod"]))

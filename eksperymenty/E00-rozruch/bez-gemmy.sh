@@ -13,6 +13,7 @@ DOMENA="gui/$(id -u)"
 OLLAMA=http://127.0.0.1:11434
 BLOKADA="$HOME/zakwas/bez-gemmy.lock"
 
+mkdir -p "$HOME/zakwas"
 if ! mkdir "$BLOKADA" 2>/dev/null; then
   echo "[bez-gemmy] inny przebieg Zakwasu już trwa ($BLOKADA)"; exit 3
 fi
