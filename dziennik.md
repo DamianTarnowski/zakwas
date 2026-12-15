@@ -35,3 +35,11 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   danych. Trening 0,11 kroku/s, czyli 120 kroków w ok. 18 minut; krótszy trening niepotrzebny.
   Dane: R620 `/mnt/ssd/zakwas/dane/e02` (sumy w `sumy.txt` tamże), Mac `~/zakwas/dane/e02/dym`.
 
+- 15.12.2026 — E02, M0 na teście (450 zadań, 9 minut): w zapisie śladu 1,1% (98% odpowiedzi uciętych
+  limitem 240 tokenów, model pisze prozę zamiast śladu), w trybie rozumowania 15,8% (21,7% znane, 4,0%
+  nowe). Punkt odniesienia: tryb rozumowania. Dane: R620 `/mnt/ssd/zakwas/wyniki/E02/{m0,m0r}`.
+- 15.12.2026 — E02, ziarno 1 (67 minut): próby M0 na puli 450 zadań dają 40 przykładów z dobrym wynikiem
+  i 3 z dobrym śladem, więc SW trenowany (równo na progu 40), SK nie. UG (ślady wzorcowe) 21,1% wyniku
+  i 18,9% śladu, czyli +5,3 punktu nad odniesieniem; SW 6,4% (−9,3 punktu). Reguła stopu niespełniona
+  (UG ≥ +5), liczymy ziarna 2 i 3. Dane: R620 `/mnt/ssd/zakwas/wyniki/E02/z1`, adaptery: Mac
+  `~/zakwas/adaptery/e02-z1`.
