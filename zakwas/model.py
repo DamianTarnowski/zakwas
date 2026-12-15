@@ -11,6 +11,7 @@ więc format treningu i odpowiadania jest ten sam z konstrukcji.
 """
 import argparse
 import json
+import os
 import pathlib
 import time
 
@@ -63,7 +64,8 @@ def odpowiadaj(args):
 
     t0 = time.perf_counter()
     tok_prompt = tok_gen = 0
-    with open(args.out, "w", encoding="utf-8", newline="\n") as f:
+    # Piszemy do pliku tymczasowego, żeby przerwany przebieg nie zostawił niepełnego wyniku.
+    with open(args.out + ".tmp", "w", encoding="utf-8", newline="\n") as f:
         for proba in range(args.proby):
             for start in range(0, len(zadania), args.porcja):
                 wynik = batch_generate(
@@ -75,10 +77,14 @@ def odpowiadaj(args):
                     completion_batch_size=args.wsad,
                     prefill_batch_size=args.wsad,
                 )
+                # Pamięć podręczna promptów rośnie z rozmiarem porcji (u modeli z szerokim KV do kilku GB),
+                # więc porcje są małe, a bufor zwalniamy po każdej.
+                mx.clear_cache()
                 tok_prompt += wynik.stats.prompt_tokens
                 tok_gen += wynik.stats.generation_tokens
                 for z, tekst in zip(zadania[start:start + args.porcja], wynik.texts):
                     f.write(json.dumps({"id": z["id"], "proba": proba, "tekst": tekst}, ensure_ascii=False) + "\n")
+    os.replace(args.out + ".tmp", args.out)
     czas = time.perf_counter() - t0
     stat = {
         "tryb": "odpowiadaj", "model": args.model, "adapter": args.adapter, "zadan": len(zadania),
@@ -192,7 +198,7 @@ def main():
     o.add_argument("--ziarno", type=int, default=0)
     o.add_argument("--max-tokenow", type=int, default=32)
     o.add_argument("--wsad", type=int, default=32)
-    o.add_argument("--porcja", type=int, default=256)
+    o.add_argument("--porcja", type=int, default=64)
     o.set_defaults(f=odpowiadaj)
 
     t = sub.add_parser("trenuj")

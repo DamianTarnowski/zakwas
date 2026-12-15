@@ -1,0 +1,26 @@
+# Sumy kontrolne SHA-256 danych E00 (same pliki nie idą do gita)
+
+## R620 /mnt/ssd/zakwas/dane
+bf71c392caa88e2ef10c51110f7a10ebdec210d80a57fb692eeeac86c059f3d4  kal-ocena.wzorce.jsonl
+dfe237bce1cfc086c0ee25e9b9593a242a36e3e992b9f6d106f5ce0394b9ade4  kal-ocena.zadania.jsonl
+80ac773823f92390373fd10acead652ee4a7ea84b5c9add358d8a070cf00fd68  kal-trening.dane.jsonl
+5e3c1ad91291c7b1461bd1fd18233041428835c29b9f18a929f929dc9469d708  kal-trening.wzorce.jsonl
+ea4d00eedbeb26b5fa111eb9dddc274c134f6afbebc6774dc922b502c73cee25  kal-trening.zadania.jsonl
+
+## R620 /mnt/ssd/zakwas/wyniki/E00
+3dab8eaf3612507ada0ec9862f5d81dabeabe5525d22f6446152c1c12281bde9  Qwen2.5-Coder-0.5B-Instruct-4bit/po-wzorcach.jsonl
+36704ebb628f70a408af596f8d21d2b2f94d5ecabb4b0e86be17859e5d8ef5d0  Qwen2.5-Coder-0.5B-Instruct-4bit/wyjsciowy-4proby.jsonl
+a19de7e862ce54ed0bc8f6cac58aae27a31de1476742d84114114b2519ba41e7  Qwen2.5-Coder-0.5B-Instruct-4bit/wyjsciowy.jsonl
+6db09922c5d733a2378374af0fe04aa8ac807de25dcb976861fcb0544304e2c2  Qwen2.5-Coder-1.5B-Instruct-4bit/po-wzorcach.jsonl
+ccbebe105dd0a3a274df4b063685682de5122acc7981c112aeb06911c1ef0376  Qwen2.5-Coder-1.5B-Instruct-4bit/wyjsciowy-4proby.jsonl
+037477afc5c374cffbe856683ee754a4bbc20a0b8e6d789c175a937b4aa57cfe  Qwen2.5-Coder-1.5B-Instruct-4bit/wyjsciowy.jsonl
+af3a54afaf0ff04ccdebc5d6d3db74e0252a644f20abab7044d5d9faaef9b3e1  Qwen3-0.6B-4bit/po-wzorcach.jsonl
+5a69e572729114d62ca87b33bfa1c98b6a171e66082bc3557a9b3179d2c417ba  Qwen3-0.6B-4bit/wyjsciowy.jsonl
+3b1d487f4d17943dc1c32479ce4495eb0aadcf257af1e7377691e67348bf806a  Qwen3-1.7B-4bit/wyjsciowy.jsonl
+8b2a058650d968ede6a884a396ec52efbc2554cee391971f90fa036311fcca8c  dym.log
+8f7d8f89457e25f4014964a998f26f873a9d8ac33f4e90e63a13cd224f6c3198  e00.log
+
+## Mac ~/zakwas/adaptery
+beb17ae4a0183c825e82f1b11ada88d05c36b04eef9f1f2199c8f1edb065f838  e00-Qwen2.5-Coder-0.5B-Instruct-4bit-wzorce/adapters.safetensors
+c2bd20b6cd55a41d4ca2f5d9bc988d6e290bc2906ede4f8c32252919d32f8c6f  e00-Qwen2.5-Coder-1.5B-Instruct-4bit-wzorce/adapters.safetensors
+6af0cee3d561ddd364f0a68cc25954e8325723aa08c7e2eb4a76d379b8d3cbd6  e00-Qwen3-0.6B-4bit-wzorce/adapters.safetensors

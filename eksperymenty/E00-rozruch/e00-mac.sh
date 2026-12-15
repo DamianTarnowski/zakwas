@@ -20,12 +20,19 @@ for M in "$@"; do
   A="adaptery/$(basename "$WYNIKI")-$S-wzorce"
   mkdir -p "$K"
   echo "=== $M $(date '+%F %T')"
-  (
-    set -e
-    $PY kod/model.py odpowiadaj --model "$M" --zadania "$OCENA" --out "$K/wyjsciowy.jsonl"
-    $PY kod/model.py odpowiadaj --model "$M" --zadania "$OCENA" --out "$K/wyjsciowy-4proby.jsonl" --proby 4 --temp 0.8 --ziarno 1
-    $PY kod/model.py trenuj --model "$M" --dane "$TRENING" --adapter "$A" --kroki "$KROKI" --wsad 8
-    $PY kod/model.py odpowiadaj --model "$M" --adapter "$A" --zadania "$OCENA" --out "$K/po-wzorcach.jsonl"
-  ) || echo "=== NIEUDANE: $M"
+  # Uwaga: w pierwszym przebiegu (15.12.2026) kroki były w podpowłoce z „set -e” po lewej stronie „||”,
+  # gdzie „set -e” nie działa, więc błąd jednego kroku nie przerywał następnych. Teraz każdy krok
+  # jest sprawdzany osobno i pomijany, gdy jego wynik już istnieje (KROK=nazwa ogranicza do jednego).
+  krok() { # <nazwa> <plik wyniku> <polecenie...>
+    nazwa=$1; wynik=$2; shift 2
+    if [ -n "$KROK" ] && [ "$KROK" != "$nazwa" ]; then return 0; fi
+    if [ -s "$wynik" ] && [ -z "$KROK" ]; then echo "jest: $wynik"; return 0; fi
+    "$@" || { echo "=== NIEUDANE: $M krok $nazwa"; return 1; }
+  }
+  krok wyjsciowy "$K/wyjsciowy.jsonl" $PY kod/model.py odpowiadaj --model "$M" --zadania "$OCENA" --out "$K/wyjsciowy.jsonl" &&
+  krok proby "$K/wyjsciowy-4proby.jsonl" $PY kod/model.py odpowiadaj --model "$M" --zadania "$OCENA" --out "$K/wyjsciowy-4proby.jsonl" --proby 4 --temp 0.8 --ziarno 1 &&
+  krok trening "$A/adapters.safetensors" $PY kod/model.py trenuj --model "$M" --dane "$TRENING" --adapter "$A" --kroki "$KROKI" --wsad 8 &&
+  krok po "$K/po-wzorcach.jsonl" $PY kod/model.py odpowiadaj --model "$M" --adapter "$A" --zadania "$OCENA" --out "$K/po-wzorcach.jsonl" &&
+  krok po-proby "$K/po-wzorcach-4proby.jsonl" $PY kod/model.py odpowiadaj --model "$M" --adapter "$A" --zadania "$OCENA" --out "$K/po-wzorcach-4proby.jsonl" --proby 4 --temp 0.8 --ziarno 2
 done
 echo "=== koniec $(date '+%F %T')"

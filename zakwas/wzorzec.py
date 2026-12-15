@@ -6,7 +6,8 @@ kompiluje, uruchamia i dopisuje pole „wzorzec”. Zadanie odpada, gdy rzuci wy
 albo wypisze więcej niż jedną linię.
 
 Użycie:
-    python3 wzorzec.py --zadania zadania.jsonl --out zadania-wzorce.jsonl --roboczy /mnt/ssd/zakwas/tmp/wz
+    python3 wzorzec.py --zadania zadania.jsonl --out zadania-wzorce.jsonl --roboczy /mnt/ssd/zakwas/tmp/wz \\
+        [--bez-wzorca zadania-dla-maca.jsonl]
 """
 import argparse
 import json
@@ -57,6 +58,7 @@ def main():
     ap.add_argument("--zadania", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--roboczy", required=True, help="katalog roboczy na projekt C# (zostanie usunięty)")
+    ap.add_argument("--bez-wzorca", help="zapisz też te same zadania bez pola „wzorzec” (plik dla Maca)")
     args = ap.parse_args()
 
     with open(args.zadania, encoding="utf-8") as f:
@@ -115,6 +117,10 @@ def main():
     with open(args.out, "w", encoding="utf-8", newline="\n") as f:
         for z in dobre:
             f.write(json.dumps(z, ensure_ascii=False) + "\n")
+    if args.bez_wzorca:
+        with open(args.bez_wzorca, "w", encoding="utf-8", newline="\n") as f:
+            for z in dobre:
+                f.write(json.dumps({k: v for k, v in z.items() if k != "wzorzec"}, ensure_ascii=False) + "\n")
     shutil.rmtree(roboczy)
     print(f"{len(dobre)} zadań ze wzorcem -> {args.out}; odrzucone: {odrzucone or 'brak'}")
 

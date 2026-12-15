@@ -10,6 +10,9 @@ Wyjście:
 
 Zasada oceny: z odpowiedzi zdejmujemy białe znaki z brzegów i ewentualny blok kodu albo odwrócone
 apostrofy, po czym napis musi być identyczny ze wzorcem. Wyjaśnienia obok wyniku to błąd.
+
+Obok skuteczności podajemy „format”: odsetek odpowiedzi, które po oczyszczeniu są jedną linią
+nie dłuższą niż 40 znaków (czyli wyglądają jak wynik programu, a nie jak wyjaśnienie).
 """
 import argparse
 import collections
@@ -29,6 +32,11 @@ def oczysc(tekst):
     return t
 
 
+def w_formacie(tekst):
+    t = oczysc(tekst)
+    return t != "" and "\n" not in t and len(t) <= 40
+
+
 def wczytaj(sciezka):
     with open(sciezka, encoding="utf-8") as f:
         return [json.loads(linia) for linia in f if linia.strip()]
@@ -46,7 +54,9 @@ def main():
     odpowiedzi = wczytaj(args.odp)
 
     proby = collections.defaultdict(list)  # id -> [dobrze, ...]
+    format_ok = 0
     for o in odpowiedzi:
+        format_ok += w_formacie(o["tekst"])
         z = zadania.get(o["id"])
         if z is None:
             raise SystemExit(f"odpowiedź do nieznanego zadania: {o['id']}")
@@ -72,7 +82,7 @@ def main():
 
     rodziny = sorted({k[0] for k in komorki if k[0] != "razem"}) + ["razem"]
     ile_prob = max(len(w) for w in proby.values())
-    print(f"zadań: {len(proby)}, prób na zadanie: {ile_prob}")
+    print(f"zadań: {len(proby)}, prób na zadanie: {ile_prob}, w formacie: {100 * format_ok / len(odpowiedzi):.1f}%")
     print(f"{'rodzina':10s} {'poz.1':>7s} {'poz.2':>7s} {'poz.3':>7s} {'razem':>7s}" + ("   choć raz (razem)" if ile_prob > 1 else ""))
     podsumowanie = {}
     for rodzina in rodziny:
@@ -86,6 +96,14 @@ def main():
             n, _, raz = komorki[(rodzina, 0)]
             wiersz += f"   {100 * raz / n:6.1f}%"
         print(wiersz)
+    szablony = collections.defaultdict(lambda: [0, 0.0, 0])
+    for i, wyniki in proby.items():
+        k = szablony[zadania[i].get("szablon", "-")]
+        k[0] += 1
+        k[1] += sum(wyniki) / len(wyniki)
+        k[2] += any(wyniki)
+    podsumowanie["format"] = format_ok / len(odpowiedzi)
+    podsumowanie["szablony"] = {n: {"n": k[0], "skutecznosc": k[1] / k[0], "choc_raz": k[2] / k[0]} for n, k in sorted(szablony.items())}
     if args.json:
         with open(args.json, "w", encoding="utf-8") as f:
             json.dump(podsumowanie, f, ensure_ascii=False, indent=1)

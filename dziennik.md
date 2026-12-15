@@ -3,3 +3,12 @@
 Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieudane też.
 
 - 15.12.2026 — założenie repozytorium i konstytucji; przebiegów jeszcze nie było.
+- 15.12.2026 — E00, próba dymna (3 modele, 20 zadań, 10 kroków): tor przeszedł na Qwen2.5-Coder-1.5B;
+  Qwen3.5-0.8B i Qwen3.5-2B kończą trening brakiem pamięci GPU. Log: R620 `/mnt/ssd/zakwas/wyniki/E00/dym.log`.
+- 15.12.2026 — E00, sonda Qwen3.5-0.8B (wsad 1, 2, 4): 1 krok/s i 4,7 GB; 0,33 kroku/s i 9 GB; brak
+  pamięci. Model odpada. Wynik tylko w karcie E00.
+- 15.12.2026 — E00, przebieg główny (4 modele, 600 zadań, trening próbny 300 kroków): żaden kandydat nie
+  spełnia kryterium; Coder-1.5B 18,5% → 15,0% po treningu na wzorcach. Niepełne: 4 próby Qwen3-0.6B (brak
+  pamięci), Qwen3-1.7B zatrzymany po ocenie wyjściowej. E1 w trybie „sam wynik” nie rusza. Dane: R620
+  `/mnt/ssd/zakwas/wyniki/E00` (odpowiedzi, `e00.log`), adaptery: Mac `~/zakwas/adaptery/e00-*`.
+
