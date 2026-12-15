@@ -11,4 +11,12 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   spełnia kryterium; Coder-1.5B 18,5% → 15,0% po treningu na wzorcach. Niepełne: 4 próby Qwen3-0.6B (brak
   pamięci), Qwen3-1.7B zatrzymany po ocenie wyjściowej. E1 w trybie „sam wynik” nie rusza. Dane: R620
   `/mnt/ssd/zakwas/wyniki/E00` (odpowiedzi, `e00.log`), adaptery: Mac `~/zakwas/adaptery/e00-*`.
+- 15.12.2026 — E00b, próba dymna (Coder-1.5B, 120 zadań puli, 10 kroków): tor w trybie z rozumowaniem
+  przeszedł w całości; 46% prób nie dochodzi do linii OUTPUT w limicie 320 tokenów; trening na długich
+  przykładach 0,07 kroku/s. Dane próby usunięte, log: Mac `~/zakwas/log/e00b-dym.log`.
+- 15.12.2026 — E00b, etap A, Coder-0.5B: 0,0% na szablonach znanych i nowych, bo model nie kończy linią
+  OUTPUT (przy łagodnym odczycie 1,7%). Odpada. Dane: R620 `/mnt/ssd/zakwas/wyniki/E00b/Qwen2.5-Coder-0.5B-Instruct-4bit`.
+- 15.12.2026 — E00b, etap A, Coder-1.5B: 27,8% na szablonach znanych, 14,2% na nowych; w 4 losowanych
+  próbach (300 zadań) średnio 18,8%, choć raz 38,0%; 41% odpowiedzi bez linii OUTPUT. Spełnia warunek 1,
+  idzie do etapu B. Dane: R620 `/mnt/ssd/zakwas/wyniki/E00b/Qwen2.5-Coder-1.5B-Instruct-4bit`.
 
