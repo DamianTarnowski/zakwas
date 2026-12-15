@@ -2,7 +2,10 @@
 # E00b na Macu mini (tryb z rozumowaniem). Uruchamiać przez bez-gemmy.sh.
 #
 #   kod/e00b-mac.sh a <model> [<model> ...]   etap A: ocena wyjściowa kandydatów
-#   kod/e00b-mac.sh b <model>                 etap B: runda samouczenia i grupa kontrolna na wzorcach
+#   kod/e00b-mac.sh b <model>                 etap B: runda samouczenia
+#   kod/e00b-mac.sh uw <model>                grupa kontrolna: trening na odpowiedziach wzorcowych
+#
+# ZNANE_PROBY wskazuje zadania do losowanych prób (domyślnie te same co ZNANE; mniejszy plik skraca przebieg).
 #
 # Każdy krok pomija pracę, której wynik już istnieje, więc przerwany przebieg można wznowić.
 
@@ -17,6 +20,7 @@ E=${E:-e00b}
 ZNANE=${ZNANE:-dane/kal2-ocena.dla-maca.jsonl}
 NOWE=${NOWE:-dane/kal2-nowe.dla-maca.jsonl}
 PULA=${PULA:-dane/kal2-trening.wzorce.jsonl}
+ZNANE_PROBY=${ZNANE_PROBY:-$ZNANE}
 set -e
 
 # odp <model> <adapter albo -> <zadania> <out> <proby> <temp> <ziarno>
@@ -30,7 +34,7 @@ odp() {
 ocena() {
   odp "$1" "$2" "$ZNANE" "$3-znane.jsonl" 1 0.0 0
   odp "$1" "$2" "$NOWE" "$3-nowe.jsonl" 1 0.0 0
-  odp "$1" "$2" "$ZNANE" "$3-znane-proby.jsonl" "$PROBY" "$TEMP" 1
+  odp "$1" "$2" "$ZNANE_PROBY" "$3-znane-proby.jsonl" "$PROBY" "$TEMP" 1
 }
 
 # trenuj <model> <dane> <adapter>
@@ -60,6 +64,12 @@ b)
     --out "$K/pula-M0.dane.jsonl" --trafienia "$K/pula-M0.trafienia.json"
   trenuj "$M" "$K/pula-M0.dane.jsonl" "$A-G1"
   ocena "$M" "$A-G1" "$K/G1"
+  ;;
+uw)
+  M=$1
+  S=$(basename "$M"); K="dane/$E/$S"; A="adaptery/$E-$S"
+  mkdir -p "$K"
+  echo "=== grupa kontrolna na wzorcach: $M $(date '+%F %T')"
   $PY kod/dane.py z-wzorcow --tryb rozumowanie --wzorce "$PULA" \
     --test-skroty dane/kal2-test.skroty.txt --test-szablony dane/kal2-test.szablony-nowe.txt \
     --out "$K/pula-wzorce.dane.jsonl"
@@ -68,7 +78,7 @@ b)
   odp "$M" "$A-UW" "$NOWE" "$K/UW-nowe.jsonl" 1 0.0 0
   ;;
 *)
-  echo "użycie: e00b-mac.sh a <model>... | b <model>"; exit 2
+  echo "użycie: e00b-mac.sh a <model>... | b <model> | uw <model>"; exit 2
   ;;
 esac
 echo "=== koniec etapu $ETAP $(date '+%F %T')"
