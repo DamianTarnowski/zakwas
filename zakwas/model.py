@@ -13,6 +13,7 @@ więc format treningu i odpowiadania jest ten sam z konstrukcji.
 import argparse
 import json
 import os
+import random
 import pathlib
 import time
 
@@ -43,6 +44,7 @@ POLECENIA = {
     ),
 }
 MAX_TOKENOW = {"wynik": 32, "rozumowanie": 320}
+MAX_DLUGOSC = 1024  # najdłuższy przykład treningowy w tokenach (prompt + odpowiedź)
 LORA = {"rank": 8, "dropout": 0.0, "scale": 20.0}
 
 
@@ -76,7 +78,7 @@ def odpowiadaj(args):
     mx.reset_peak_memory()
 
     t0 = time.perf_counter()
-    tok_prompt = tok_gen = 0
+    tok_prompt = tok_gen = uciete = 0
     # Piszemy do pliku tymczasowego, żeby przerwany przebieg nie zostawił niepełnego wyniku.
     with open(args.out + ".tmp", "w", encoding="utf-8", newline="\n") as f:
         for proba in range(args.proby):
@@ -89,14 +91,18 @@ def odpowiadaj(args):
                     sampler=sampler,
                     completion_batch_size=args.wsad,
                     prefill_batch_size=args.wsad,
+                    return_token_ids=True,
                 )
                 # Pamięć podręczna promptów rośnie z rozmiarem porcji (u modeli z szerokim KV do kilku GB),
                 # więc porcje są małe, a bufor zwalniamy po każdej.
                 mx.clear_cache()
                 tok_prompt += wynik.stats.prompt_tokens
                 tok_gen += wynik.stats.generation_tokens
-                for z, tekst in zip(zadania[start:start + args.porcja], wynik.texts):
-                    f.write(json.dumps({"id": z["id"], "proba": proba, "tekst": tekst}, ensure_ascii=False) + "\n")
+                # Lista tokenów nie zawiera znacznika końca, więc pełna długość oznacza ucięcie limitem.
+                for z, tekst, ids in zip(zadania[start:start + args.porcja], wynik.texts, wynik.token_ids):
+                    uciete += len(ids) >= max_tokenow
+                    f.write(json.dumps({"id": z["id"], "proba": proba, "tekst": tekst, "tokeny": len(ids),
+                                        "uciete": len(ids) >= max_tokenow}, ensure_ascii=False) + "\n")
     os.replace(args.out + ".tmp", args.out)
     czas = time.perf_counter() - t0
     stat = {
@@ -105,10 +111,17 @@ def odpowiadaj(args):
         "proby": args.proby, "temp": args.temp, "ziarno": args.ziarno,
         "czas_wczytania_s": round(t_wczytanie, 1), "czas_s": round(czas, 1),
         "odpowiedzi_na_s": round(len(zadania) * args.proby / czas, 2),
-        "tokeny_promptu": tok_prompt, "tokeny_wygenerowane": tok_gen,
+        "tokeny_promptu": tok_prompt, "tokeny_wygenerowane": tok_gen, "uciete_limitem": uciete,
         "szczyt_pamieci_gb": round(mx.get_peak_memory() / 1e9, 2),
     }
+    zapisz_stat(args.out + ".stat.json", stat)
+
+
+def zapisz_stat(sciezka, stat):
+    """Pomiar idzie na wyjście (log) i do pliku obok wyniku, żeby budżet dało się sprawdzić po przebiegu."""
     print("STAT " + json.dumps(stat, ensure_ascii=False))
+    with open(sciezka, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(stat, f, ensure_ascii=False, indent=1)
 
 
 class Zbior:
@@ -150,6 +163,10 @@ def trenuj(args):
     dane = wczytaj(args.dane)
     if len(dane) < args.wsad:
         raise SystemExit(f"za mało danych treningowych: {len(dane)}")
+    # Ziarno przed utworzeniem warstw LoRA: ich początkowe wagi są losowane.
+    random.seed(args.ziarno)
+    np.random.seed(args.ziarno)
+    mx.random.seed(args.ziarno)
     model.freeze()
     warstwy = len(model.layers)
     linear_to_lora_layers(model, warstwy, LORA)
@@ -161,11 +178,13 @@ def trenuj(args):
 
     zbior = Zbior(dane, tokenizer, args.tryb_odp)
     wszystkie = [zbior.process(d) for d in dane]
+    # Pętla treningu po cichu ucina dłuższe przykłady, więc wolimy stanąć niż uczyć na uciętych.
+    najdluzszy = max(len(t) for t, _ in wszystkie)
+    if najdluzszy > MAX_DLUGOSC:
+        raise SystemExit(f"przykład ma {najdluzszy} tokenów, limit treningu to {MAX_DLUGOSC}")
     tokeny_wejscia = sum(len(t) for t, _ in wszystkie) / len(wszystkie)
     tokeny_odpowiedzi = sum(len(t) - o for t, o in wszystkie) / len(wszystkie)
 
-    np.random.seed(args.ziarno)
-    mx.random.seed(args.ziarno)
     mx.reset_peak_memory()
     raport = Raport()
     t1 = time.perf_counter()
@@ -179,7 +198,7 @@ def trenuj(args):
             iters=args.kroki,
             steps_per_report=max(1, args.kroki // 10),
             steps_per_save=10 ** 9,
-            max_seq_length=1024,
+            max_seq_length=MAX_DLUGOSC,
             grad_checkpoint=args.punkty_kontrolne,
             adapter_file=str(katalog / "adapters.safetensors"),
         ),
@@ -189,15 +208,19 @@ def trenuj(args):
     stat = {
         "tryb": "trenuj", "polecenie": args.tryb_odp, "model": args.model, "adapter": args.adapter, "przykladow": len(dane),
         "kroki": args.kroki, "wsad": args.wsad, "punkty_kontrolne": args.punkty_kontrolne, "lr": args.lr, "ziarno": args.ziarno, "lora": LORA, "warstwy": warstwy,
-        "sr_tokenow_przykladu": round(tokeny_wejscia, 1), "sr_tokenow_odpowiedzi": round(tokeny_odpowiedzi, 2),
+        "najdluzszy_przyklad": najdluzszy, "sr_tokenow_przykladu": round(tokeny_wejscia, 1), "sr_tokenow_odpowiedzi": round(tokeny_odpowiedzi, 2),
         "tokeny_przetworzone": round(tokeny_wejscia * args.kroki * args.wsad),
+        # Tokeny, na których liczona była strata (same odpowiedzi), zliczone przez pętlę treningu.
+        "tokeny_straty": raport.wpisy[-1].get("trained_tokens") if raport.wpisy else None,
+        "epoki": round(args.kroki * args.wsad / len(dane), 2),
         "czas_wczytania_s": round(t1 - t0, 1), "czas_s": round(czas, 1),
         "kroki_na_s": round(args.kroki / czas, 2),
         "strata_pierwsza": raport.wpisy[0]["train_loss"] if raport.wpisy else None,
         "strata_ostatnia": raport.wpisy[-1]["train_loss"] if raport.wpisy else None,
         "szczyt_pamieci_gb": round(mx.get_peak_memory() / 1e9, 2),
+        "krzywa_straty": [[w["iteration"], round(w["train_loss"], 4)] for w in raport.wpisy],
     }
-    print("STAT " + json.dumps(stat, ensure_ascii=False))
+    zapisz_stat(str(katalog / "stat.json"), stat)
 
 
 def main():

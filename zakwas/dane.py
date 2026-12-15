@@ -2,7 +2,7 @@
 """Składa dane treningowe i przed każdym treningiem sprawdza, czy nie pokrywają się z testem.
 
     dane.py z-prob    --wzorce PULA.jsonl --odp PROBY.jsonl --test-skroty T.txt --test-szablony S.txt
-                      --out DANE.jsonl --trafienia TRAFIENIA.json
+                      --out DANE.jsonl --trafienia TRAFIENIA.json [--oczekiwane-proby 4]
     dane.py z-wzorcow --wzorce PULA.jsonl --test-skroty T.txt --test-szablony S.txt --out DANE.jsonl
 
 z-prob:    do danych idzie każde zadanie z puli, które nauczyciel rozwiązał choć raz. Jedno zadanie to
@@ -12,12 +12,14 @@ z-prob:    do danych idzie każde zadanie z puli, które nauczyciel rozwiązał 
 z-wzorcow: wszystkie zadania puli z odpowiedzią wzorcową (w trybie „rozumowanie” sama linia OUTPUT,
            bez toku liczenia).
 
-Kontrola przecieku (konstytucja 3.3): żaden program z danych nie może mieć skrótu z listy testowej
-ani pochodzić z szablonu zarezerwowanego dla testu. Przy naruszeniu skrypt kończy się błędem
-i nie zapisuje danych.
+Kontrola przecieku (konstytucja 3.3): żaden program z puli nie może mieć skrótu z listy testowej
+ani pochodzić z szablonu zarezerwowanego dla testu. Sprawdzamy całą pulę, a nie tylko zadania
+rozwiązane, i liczymy skrót z kodu, zamiast ufać polu w pliku. Przy naruszeniu skrypt kończy się
+błędem i nie zapisuje danych.
 """
 import argparse
 import collections
+import hashlib
 import json
 import sys
 
@@ -29,9 +31,12 @@ def kontrola_przecieku(zadania, test_skroty, test_szablony):
         skroty = {linia.strip() for linia in f if linia.strip()}
     with open(test_szablony, encoding="utf-8") as f:
         szablony = {linia.strip() for linia in f if linia.strip()}
-    if not skroty:
-        sys.exit("lista skrótów testu jest pusta — kontrola przecieku nie ma sensu")
-    zle = [z["id"] for z in zadania if z["skrot"] in skroty or z.get("szablon") in szablony]
+    if not skroty or not szablony:
+        sys.exit("lista skrótów albo szablonów testu jest pusta — kontrola przecieku nie ma sensu")
+    for z in zadania:
+        if hashlib.sha256(z["kod"].encode()).hexdigest() != z["skrot"]:
+            sys.exit(f"zadanie {z['id']}: pole „skrot” nie zgadza się z kodem")
+    zle = [z["id"] for z in zadania if z["skrot"] in skroty or z["szablon"] in szablony]
     if zle:
         sys.exit(f"PRZECIEK: {len(zle)} zadań treningowych pokrywa się z testem, np. {zle[:5]}")
     print(f"kontrola przecieku: {len(zadania)} zadań, 0 wspólnych z testem ({len(skroty)} skrótów, {len(szablony)} szablonów testowych)")
@@ -52,10 +57,12 @@ def main():
     ap.add_argument("--test-szablony", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--trafienia")
+    ap.add_argument("--oczekiwane-proby", type=int, help="wymagana liczba prób na zadanie (budżet nauczyciela)")
     ap.add_argument("--tryb", dest="tryb_odp", choices=["wynik", "rozumowanie"], default="wynik")
     args = ap.parse_args()
 
     pula = wczytaj(args.wzorce)
+    kontrola_przecieku(pula, args.test_skroty, args.test_szablony)
     przedrostek = ZNACZNIK + " " if args.tryb_odp == "rozumowanie" else ""
     if args.tryb == "z-wzorcow":
         wybrane = pula
@@ -65,8 +72,12 @@ def main():
         trafienia = collections.Counter({z["id"]: 0 for z in pula})
         proby = collections.Counter()
         odpowiedzi = {}
+        widziane = set()
         for o in sorted(wczytaj(args.odp), key=lambda o: o["proba"]):
             z = po_id[o["id"]]
+            if (o["id"], o["proba"]) in widziane:
+                sys.exit(f"powtórzona próba {o['proba']} zadania {o['id']}")
+            widziane.add((o["id"], o["proba"]))
             proby[o["id"]] += 1
             if wynik_z_odpowiedzi(o["tekst"], args.tryb_odp) == z["wzorzec"]:
                 trafienia[o["id"]] += 1
@@ -74,14 +85,15 @@ def main():
                 odpowiedzi.setdefault(z["id"], o["tekst"].strip() if args.tryb_odp == "rozumowanie" else z["wzorzec"])
         if set(proby) != set(po_id) or len(set(proby.values())) != 1:
             sys.exit("liczba prób nie jest równa dla wszystkich zadań puli")
+        k = next(iter(proby.values()))
+        if args.oczekiwane_proby and k != args.oczekiwane_proby:
+            sys.exit(f"plik ma {k} prób na zadanie, a budżet to {args.oczekiwane_proby}")
         wybrane = [z for z in pula if trafienia[z["id"]] > 0]
         if args.trafienia:
             with open(args.trafienia, "w", encoding="utf-8") as f:
                 json.dump(dict(trafienia), f)
-        k = next(iter(proby.values()))
         print(f"pula {len(pula)} zadań, {k} prób na zadanie, rozwiązane choć raz: {len(wybrane)} ({100 * len(wybrane) / len(pula):.1f}%)")
 
-    kontrola_przecieku(wybrane, args.test_skroty, args.test_szablony)
     zapisz(wybrane, odpowiedzi, args.out)
     print(f"{len(wybrane)} przykładów -> {args.out}")
 
