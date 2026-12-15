@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+"""Mały model na Macu (MLX): odpowiadanie na zadania i trening LoRA na modelu 4-bitowym.
+
+    model.py odpowiadaj --model M [--adapter KATALOG] --zadania Z.jsonl --out ODP.jsonl
+                        [--proby 1] [--temp 0.0] [--ziarno 0]
+    model.py trenuj     --model M --dane D.jsonl --adapter KATALOG --kroki 300 --wsad 8 [--ziarno 0]
+
+Zadania: {"id", "kod"}. Dane treningowe: {"id", "kod", "odpowiedz"}. Odpowiedzi: {"id", "proba", "tekst"}.
+Tekst, na którym model się uczy, to dokładnie tekst promptu z odpowiadania + odpowiedź + znacznik końca,
+więc format treningu i odpowiadania jest ten sam z konstrukcji.
+"""
+import argparse
+import json
+import pathlib
+import time
+
+import mlx.core as mx
+import mlx.optimizers as optim
+import numpy as np
+from mlx_lm import load
+from mlx_lm.generate import batch_generate
+from mlx_lm.sample_utils import make_sampler
+from mlx_lm.tuner.callbacks import TrainingCallback
+from mlx_lm.tuner.datasets import CacheDataset
+from mlx_lm.tuner.trainer import TrainingArgs, train
+from mlx_lm.tuner.utils import linear_to_lora_layers
+
+POLECENIE = (
+    "What does this C# program print? It is a top-level program with implicit usings "
+    "(System, System.Linq, System.Collections.Generic). Reply with the exact output only, "
+    "no explanation.\n\n```csharp\n{kod}\n```"
+)
+LORA = {"rank": 8, "dropout": 0.0, "scale": 20.0}
+
+
+def wczytaj(sciezka):
+    with open(sciezka, encoding="utf-8") as f:
+        return [json.loads(linia) for linia in f if linia.strip()]
+
+
+def tekst_promptu(tokenizer, kod):
+    return tokenizer.apply_chat_template(
+        [{"role": "user", "content": POLECENIE.format(kod=kod)}],
+        add_generation_prompt=True,
+        tokenize=False,
+        enable_thinking=False,
+    )
+
+
+def tokeny(tokenizer, tekst):
+    return tokenizer.encode(tekst, add_special_tokens=False)
+
+
+def odpowiadaj(args):
+    t0 = time.perf_counter()
+    model, tokenizer = load(args.model, adapter_path=args.adapter)
+    t_wczytanie = time.perf_counter() - t0
+    zadania = wczytaj(args.zadania)
+    prompty = [tokeny(tokenizer, tekst_promptu(tokenizer, z["kod"])) for z in zadania]
+    sampler = make_sampler(temp=args.temp) if args.temp > 0 else None
+    mx.random.seed(args.ziarno)
+    mx.reset_peak_memory()
+
+    t0 = time.perf_counter()
+    tok_prompt = tok_gen = 0
+    with open(args.out, "w", encoding="utf-8", newline="\n") as f:
+        for proba in range(args.proby):
+            for start in range(0, len(zadania), args.porcja):
+                wynik = batch_generate(
+                    model,
+                    tokenizer,
+                    prompty[start:start + args.porcja],
+                    max_tokens=args.max_tokenow,
+                    sampler=sampler,
+                    completion_batch_size=args.wsad,
+                    prefill_batch_size=args.wsad,
+                )
+                tok_prompt += wynik.stats.prompt_tokens
+                tok_gen += wynik.stats.generation_tokens
+                for z, tekst in zip(zadania[start:start + args.porcja], wynik.texts):
+                    f.write(json.dumps({"id": z["id"], "proba": proba, "tekst": tekst}, ensure_ascii=False) + "\n")
+    czas = time.perf_counter() - t0
+    stat = {
+        "tryb": "odpowiadaj", "model": args.model, "adapter": args.adapter, "zadan": len(zadania),
+        "proby": args.proby, "temp": args.temp, "ziarno": args.ziarno,
+        "czas_wczytania_s": round(t_wczytanie, 1), "czas_s": round(czas, 1),
+        "odpowiedzi_na_s": round(len(zadania) * args.proby / czas, 2),
+        "tokeny_promptu": tok_prompt, "tokeny_wygenerowane": tok_gen,
+        "szczyt_pamieci_gb": round(mx.get_peak_memory() / 1e9, 2),
+    }
+    print("STAT " + json.dumps(stat, ensure_ascii=False))
+
+
+class Zbior:
+    """Przykład = prompt + odpowiedź + znacznik końca; strata liczona od końca promptu."""
+
+    def __init__(self, dane, tokenizer):
+        self._dane = dane
+        self.tokenizer = tokenizer
+        self.koniec = tokeny(tokenizer, tokenizer.eos_token)
+
+    def process(self, d):
+        prompt = tokeny(self.tokenizer, tekst_promptu(self.tokenizer, d["kod"]))
+        odpowiedz = tokeny(self.tokenizer, d["odpowiedz"])
+        return (prompt + odpowiedz + self.koniec, len(prompt))
+
+    def __getitem__(self, i):
+        return self._dane[i]
+
+    def __len__(self):
+        return len(self._dane)
+
+
+class Raport(TrainingCallback):
+    def __init__(self):
+        self.wpisy = []
+
+    def on_train_loss_report(self, info):
+        self.wpisy.append({k: (v.item() if hasattr(v, "item") else v) for k, v in info.items()})
+        w = self.wpisy[-1]
+        print(f"krok {w['iteration']}: strata {w['train_loss']:.4f}, {w['iterations_per_second']:.2f} kroku/s", flush=True)
+
+
+def trenuj(args):
+    t0 = time.perf_counter()
+    model, tokenizer = load(args.model)
+    dane = wczytaj(args.dane)
+    if len(dane) < args.wsad:
+        raise SystemExit(f"za mało danych treningowych: {len(dane)}")
+    model.freeze()
+    warstwy = len(model.layers)
+    linear_to_lora_layers(model, warstwy, LORA)
+
+    katalog = pathlib.Path(args.adapter)
+    katalog.mkdir(parents=True, exist_ok=True)
+    with open(katalog / "adapter_config.json", "w", encoding="utf-8") as f:
+        json.dump({"fine_tune_type": "lora", "num_layers": warstwy, "lora_parameters": LORA}, f, indent=1)
+
+    zbior = Zbior(dane, tokenizer)
+    wszystkie = [zbior.process(d) for d in dane]
+    tokeny_wejscia = sum(len(t) for t, _ in wszystkie) / len(wszystkie)
+    tokeny_odpowiedzi = sum(len(t) - o for t, o in wszystkie) / len(wszystkie)
+
+    np.random.seed(args.ziarno)
+    mx.random.seed(args.ziarno)
+    mx.reset_peak_memory()
+    raport = Raport()
+    t1 = time.perf_counter()
+    train(
+        model,
+        optim.Adam(learning_rate=args.lr),
+        CacheDataset(zbior),
+        val_dataset=None,
+        args=TrainingArgs(
+            batch_size=args.wsad,
+            iters=args.kroki,
+            steps_per_report=max(1, args.kroki // 10),
+            steps_per_save=10 ** 9,
+            max_seq_length=1024,
+            adapter_file=str(katalog / "adapters.safetensors"),
+        ),
+        training_callback=raport,
+    )
+    czas = time.perf_counter() - t1
+    stat = {
+        "tryb": "trenuj", "model": args.model, "adapter": args.adapter, "przykladow": len(dane),
+        "kroki": args.kroki, "wsad": args.wsad, "lr": args.lr, "ziarno": args.ziarno, "lora": LORA, "warstwy": warstwy,
+        "sr_tokenow_przykladu": round(tokeny_wejscia, 1), "sr_tokenow_odpowiedzi": round(tokeny_odpowiedzi, 2),
+        "tokeny_przetworzone": round(tokeny_wejscia * args.kroki * args.wsad),
+        "czas_wczytania_s": round(t1 - t0, 1), "czas_s": round(czas, 1),
+        "kroki_na_s": round(args.kroki / czas, 2),
+        "strata_pierwsza": raport.wpisy[0]["train_loss"] if raport.wpisy else None,
+        "strata_ostatnia": raport.wpisy[-1]["train_loss"] if raport.wpisy else None,
+        "szczyt_pamieci_gb": round(mx.get_peak_memory() / 1e9, 2),
+    }
+    print("STAT " + json.dumps(stat, ensure_ascii=False))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="tryb", required=True)
+
+    o = sub.add_parser("odpowiadaj")
+    o.add_argument("--model", required=True)
+    o.add_argument("--adapter")
+    o.add_argument("--zadania", required=True)
+    o.add_argument("--out", required=True)
+    o.add_argument("--proby", type=int, default=1)
+    o.add_argument("--temp", type=float, default=0.0)
+    o.add_argument("--ziarno", type=int, default=0)
+    o.add_argument("--max-tokenow", type=int, default=32)
+    o.add_argument("--wsad", type=int, default=32)
+    o.add_argument("--porcja", type=int, default=256)
+    o.set_defaults(f=odpowiadaj)
+
+    t = sub.add_parser("trenuj")
+    t.add_argument("--model", required=True)
+    t.add_argument("--dane", required=True)
+    t.add_argument("--adapter", required=True)
+    t.add_argument("--kroki", type=int, required=True)
+    t.add_argument("--wsad", type=int, default=8)
+    t.add_argument("--lr", type=float, default=1e-4)
+    t.add_argument("--ziarno", type=int, default=0)
+    t.set_defaults(f=trenuj)
+
+    args = ap.parse_args()
+    args.f(args)
+
+
+if __name__ == "__main__":
+    main()
