@@ -1,9 +1,10 @@
 # E1 — czy uczeń jest lepszym nauczycielem
 
-> **Stan na 15.12.2026: szkic, wstrzymany.** E00b pokazał, że pierwsza generacja nie jest lepsza od
-> modelu wyjściowego, więc porównanie nauczycieli nie ma jeszcze sensu. Karta i skrypty są gotowe
-> i zrecenzowane, ale żaden przebieg E1 się nie odbył. Przed startem liczby (kroki, pula) trzeba
-> ustalić na nowo według wyniku E00c, a ten akapit usunąć.
+> **Stan na 15.12.2026: szkic, nieuruchomiony.** E00b i E00c pokazały, że pierwsza generacja nie jest
+> lepsza od modelu wyjściowego przy żadnej badanej liczbie kroków, więc porównanie nauczycieli nie ma
+> sensu. Damian zamknął projekt wynikiem negatywnym. Karta i skrypty są zrecenzowane, ale żaden przebieg
+> E1 się nie odbył, a zamrożony test E1 nie został utworzony. Przy wznowieniu liczby (kroki, pula)
+> trzeba ustalić na nowo, a ten akapit usunąć.
 
 Karta z 15.12.2026, zapisana przed pierwszym przebiegiem. Po przebiegach dopisujemy tylko sekcję „Wynik”.
 Szkic recenzował Gemini 4 Neon; uwagi i odpowiedzi są w `recenzje/2026-12-15-gemini-karta-e1.md`.

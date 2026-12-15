@@ -27,4 +27,5 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   18,3% / 26,2% / 23,8% / 28,8% wobec 27,8% M0; żaden punkt nie daje +5 punktów, przeuczenie nie tłumaczy
   braku przyrostu. E1 nie rusza. Dane: R620 `/mnt/ssd/zakwas/wyniki/E00c`, adapter z punktami pośrednimi:
   Mac `~/zakwas/adaptery/e00c-G1`.
-
+- 15.12.2026 — Decyzja Damiana: projekt zamknięty wynikiem negatywnym po E00b i E00c. E1 się nie odbył.
+  Na Macu zostają modele, adaptery i dane w `~/zakwas`, na R620 `/mnt/ssd/zakwas/{kod,dane,wyniki}`.

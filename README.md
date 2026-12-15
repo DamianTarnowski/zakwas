@@ -14,7 +14,17 @@ kwaśnieje, i właśnie to chcemy mierzyć.
 - Wspólny kod: katalog `zakwas/` (generator zadań, wzorce z kompilatora, sędzia, skrypt modelu)
 - Recenzje innych modeli: katalog `recenzje/`
 
-## Stan na 15.12.2026
+## Stan na 15.12.2026: zamknięte wynikiem negatywnym
+
+Decyzja Damiana z 15.12.2026. W badanym ustawieniu (Qwen2.5-Coder-1.5B w 4 bitach, LoRA, 372 własne
+poprawne rozumowania z puli 1005 zadań, do 300 kroków treningu) jedna runda samouczenia nie poprawia
+modelu: 27,8% przed, 18–29% po, zależnie od liczby kroków. Skoro pierwsza generacja nie jest lepsza
+od modelu wyjściowego, pytania głównego (czy uczeń jest lepszym nauczycielem) nie dało się tu zbadać
+i E1 się nie odbył.
+
+Czego ten wynik nie mówi: nie sprawdziliśmy większej puli danych, większego modelu, innego formatu
+odpowiedzi ani tego, czy uczeń uczy się z rozumowań mocniejszego nauczyciela. Brak przyrostu dotyczy
+tego budżetu, a nie samouczenia w ogóle. Kod, karty i dane zostają, więc projekt można wznowić nową kartą.
 
 - **E00 (rozruch) zakończony.** Tor działa na prawdziwych modelach: zadania „co wypisze program” w C#,
   wzorzec z kompilatora na R620, trening i generowanie na Macu mini. Tryb „model podaje sam wynik”
@@ -25,11 +35,9 @@ kwaśnieje, i właśnie to chcemy mierzyć.
 - **E00c (krzywa uczenia) zakończony.** Przy 25, 50, 100 i 200 krokach treningu wynik zostaje w pasie
   18–29%, więc to nie przeuczenie. W tym ustawieniu (model 1.5B, 372 własne poprawne rozumowania, LoRA)
   runda samouczenia nie daje przyrostu. Szczegóły: `eksperymenty/E00c-krzywa/karta.md`.
-- **Dalszy kierunek czeka na decyzję Damiana** (większa pula danych, inny model, inny format odpowiedzi
-  albo zamknięcie pytania wynikiem negatywnym).
-- **E1** (czy uczeń jest lepszym nauczycielem) ma gotowy szkic karty i skryptów w
-  `eksperymenty/E01-uczen-nauczyciel/`, ale nie ruszy, dopóki pierwsza generacja nie będzie lepsza
-  od modelu wyjściowego.
+- **E1** (czy uczeń jest lepszym nauczycielem) nie odbył się. Zrecenzowany szkic karty i skryptów
+  zostaje w `eksperymenty/E01-uczen-nauczyciel/` na wypadek wznowienia.
+- Pomysły na dalsze kierunki: `recenzje/2026-12-15-codex-kierunki-po-e1.md` z odpowiedzią prowadzącego.
 
 ## Jak to działa
 
