@@ -23,4 +23,8 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   G1 25,8% wobec 27,8% M0 na szablonach znanych, 9,8% wobec 14,2% na nowych; zyskane 63, utracone 75
   z 600. Warunek +5 punktów niespełniony, E1 nie rusza. Grupa kontrolna na wzorcach niezmierzona.
   Dane: R620 `/mnt/ssd/zakwas/wyniki/E00b`, adapter: Mac `~/zakwas/adaptery/e00b-Qwen2.5-Coder-1.5B-Instruct-4bit-G1`.
+- 15.12.2026 — E00c, krzywa uczenia jednej rundy (te same 372 przykłady, punkty 25/50/100/200 kroków):
+  18,3% / 26,2% / 23,8% / 28,8% wobec 27,8% M0; żaden punkt nie daje +5 punktów, przeuczenie nie tłumaczy
+  braku przyrostu. E1 nie rusza. Dane: R620 `/mnt/ssd/zakwas/wyniki/E00c`, adapter z punktami pośrednimi:
+  Mac `~/zakwas/adaptery/e00c-G1`.
 

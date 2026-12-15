@@ -22,7 +22,11 @@ kwaśnieje, i właśnie to chcemy mierzyć.
 - **E00b (tryb z rozumowaniem) zakończony.** Model zapisuje tok liczenia i kończy linią `OUTPUT:`.
   Model 1.5B ma wyjściowo 27,8%, ale po jednej rundzie samouczenia nie jest lepszy (25,8%).
   Szczegóły: `eksperymenty/E00b-rozumowanie/karta.md`.
-- **E00c (krzywa uczenia)** sprawdza, czy przyczyną jest przeuczenie: `eksperymenty/E00c-krzywa/karta.md`.
+- **E00c (krzywa uczenia) zakończony.** Przy 25, 50, 100 i 200 krokach treningu wynik zostaje w pasie
+  18–29%, więc to nie przeuczenie. W tym ustawieniu (model 1.5B, 372 własne poprawne rozumowania, LoRA)
+  runda samouczenia nie daje przyrostu. Szczegóły: `eksperymenty/E00c-krzywa/karta.md`.
+- **Dalszy kierunek czeka na decyzję Damiana** (większa pula danych, inny model, inny format odpowiedzi
+  albo zamknięcie pytania wynikiem negatywnym).
 - **E1** (czy uczeń jest lepszym nauczycielem) ma gotowy szkic karty i skryptów w
   `eksperymenty/E01-uczen-nauczyciel/`, ale nie ruszy, dopóki pierwsza generacja nie będzie lepsza
   od modelu wyjściowego.

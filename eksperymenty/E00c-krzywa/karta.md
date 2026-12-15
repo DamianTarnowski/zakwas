@@ -53,4 +53,46 @@ w ogóle, tylko że nie działa w tym budżecie.
 
 ## Wynik
 
-(dopisujemy po przebiegu)
+Dopisane 15.12.2026. Kod przebiegu: commit `42ddb75`. Surowe odpowiedzi i log: R620
+`/mnt/ssd/zakwas/wyniki/E00c`, sumy kontrolne w `sumy.txt`. Zestawienie liczy `analiza.py`.
+
+### Rozstrzygnięcie
+
+**Żaden punkt nie spełnia kryterium. Liczba kroków nie tłumaczy braku przyrostu z E00b. E1 nie rusza.**
+
+| Punkt | Skuteczność (600 zadań) | Zmiana wobec M0 | Bez linii `OUTPUT:` | Trafne wśród odpowiedzi z `OUTPUT:` | Zyskane | Utracone | p (test znaków) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| M0, 0 kroków | 27,8% | | 40,7% | 46,9% | | | |
+| 25 kroków | 18,3% | −9,5 | 45,0% | 33,3% | 39 | 96 | < 0,001 |
+| 50 kroków | 26,2% | −1,7 | 38,3% | 42,4% | 58 | 68 | 0,42 |
+| 100 kroków | 23,8% | −4,0 | 14,5% | 27,9% | 57 | 81 | 0,050 |
+| 200 kroków | 28,8% | +1,0 | 24,3% | 38,1% | 72 | 66 | 0,67 |
+| 300 kroków (G1 z E00b) | 25,8% | −2,0 | 29,0% | 36,4% | 63 | 75 | 0,35 |
+
+Strata treningowa: 0,42 po 20 krokach, 0,26 po 100, 0,11 po 200.
+
+### Co z tego widać
+
+- Najlepszy punkt (200 kroków) ma +1,0 punktu przy wymaganych 5; zyskane i utracone zadania się
+  równoważą. Krzywa nie ma maksimum przy małej liczbie kroków, więc to nie przeuczenie zjadło przyrost.
+- Trening zmienia zachowanie, ale nie umiejętność: po 100 krokach model kończy linią `OUTPUT:` w 85%
+  odpowiedzi (wyjściowo 59%), tylko że w dodatkowych odpowiedziach się myli. Odsetek trafnych wśród
+  odpowiedzi z wynikiem spada z 47% do 28–38%.
+- Odpowiedzi tego modelu są bardzo niestabilne. Między sąsiednimi punktami krzywej wynik zmienia się
+  (trafione ↔ nietrafione) na 115–138 zadaniach z 600, choć skuteczność zostaje w pasie 24–29%.
+  Którykolwiek z sześciu punktów rozwiązuje 315 zadań (52,5%), a wszystkie sześć naraz tylko 29 (4,8%).
+  Model „czasem umie” połowę zadań i prawie żadnego nie umie pewnie.
+- Wczesny dołek (25 kroków, −9,5 punktu) pokazuje, że sam początek dostrajania psuje model, zanim
+  cokolwiek poprawi.
+
+### Odstępstwa od karty
+
+1. Czas Maca: 75 minut, w budżecie (trening 45 minut, cztery oceny po 7–8 minut).
+2. Do tabeli dopisane dwie kolumny, których karta nie wymieniała (trafne wśród odpowiedzi z wynikiem,
+   liczba zmian między punktami). Liczone z tych samych plików, poza `analiza.py`.
+3. Po przebiegu sprawdziłem wczytywanie dwóch modeli po sprzątaniu plików bez `bez-gemmy.sh`
+   (kilka sekund, bez generowania). Nie powinienem był; nic się nie stało, gemma została w pamięci.
+
+### Co dalej
+
+Zgodnie z kartą wybór kierunku należy do Damiana. Opcje są w raporcie z 15.12.2026 i w README.
