@@ -1,4 +1,4 @@
-"""Controller-only preparation. No test programs, test answers or test inputs in the GPU upload."""
+"""R620 only. Generate the same clean training bundle beside the verification data."""
 import argparse
 import hashlib
 import json
@@ -7,8 +7,8 @@ import sys
 import tarfile
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parent.parent
-sys.path.insert(0,str(REPO/"zakwas"))
+SOURCE=Path("/mnt/ssd/zakwas")
+sys.path.insert(0,str(SOURCE/"kod"))
 import dane_kod
 import sprawdz
 
@@ -18,20 +18,20 @@ def sha(path):
 
 
 def stage(root):
-    rp2 = root.parent/"rp02"
+    assert (SOURCE/'kod/sprawdz.py').is_file()
     folder = root/"transfer"
     data = folder/"rp03/data"
     data.mkdir(exist_ok=True,parents=True)
-    ref = HERE.parent/"E05-powtorka-uczen-nauczyciel/sumy.txt"
+    ref = HERE/"sumy.txt"
     known = {s[66:]:s[:64] for s in ref.read_text(encoding="utf-8").splitlines() if s[64:66]=="  "}
-    def read(rel,base=root):
-        path=base/rel
+    def read(rel):
+        path=SOURCE/rel
         assert sha(path)==known[rel], rel
         return dane_kod.wczytaj(path)
     for name in ("test.skroty.txt","test.szablony-nowe.txt"):
         rel = "dane/e05/"+name
-        assert sha(root/rel)==known[rel]
-        (data/name).write_bytes((root/rel).read_bytes())
+        assert sha(SOURCE/rel)==known[rel]
+        (data/name).write_bytes((SOURCE/rel).read_bytes())
     for name,n in (("test.skroty.txt",540),("test.szablony-nowe.txt",9)):
         assert len(set((data/name).read_text(encoding="utf-8").splitlines()))==n
     files=[data/"test.skroty.txt",data/"test.szablony-nowe.txt"]
@@ -55,11 +55,13 @@ def stage(root):
         def code(text):return fence+"csharp\n"+text+"\n"+fence
         for arm,teacher,name in (("U0","M0","B"),("U1","G1","S")):
             prefix=f"wyniki/E05/z{z}/pulaB-{teacher}.proby"
-            trials=read(prefix+".jsonl",rp2)
-            verdicts=read(prefix+".oceny.jsonl",rp2)
+            trials=read(prefix+".jsonl")
+            verdicts=read(prefix+".oceny.jsonl")
             answers={(r["id"],r["proba"]):r["tekst"] for r in trials}
             ok={(v["id"],v["proba"]) for v in verdicts if v["dobrze"]}
-            assert len(answers)==len(verdicts)==1800
+            expected={(key,i) for key in byid for i in range(4)}
+            assert set(answers)==expected=={(v["id"],v["proba"]) for v in verdicts}
+            assert len(answers)==len(verdicts)==len(trials)==1800
             picked={key:min(i for i in range(4) if (key,i) in ok) for key in {k for k,_ in ok}}
             rows=read(f"wyniki/E05/z{z}/{arm}.dane.jsonl")
             assert set(picked)=={r["id"] for r in rows}
