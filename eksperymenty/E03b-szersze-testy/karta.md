@@ -58,4 +58,55 @@ R620, kilka minut. Mac: 0. Chmura: 0 zł.
 
 ## Wynik
 
-(dopisujemy po przebiegu)
+Dopisane 16.12.2026. Kod: commit `cdafb9d` (`zakwas/szersze.py`, `sprawdz.py szerzej`); zestawienie
+liczy `zestawienie.py` z tego katalogu, napisany po części 1 (`wyniki/E03b/zestawienie.json`). Pliki:
+R620 `/mnt/ssd/zakwas/wyniki/E03b`, sumy w `sumy.txt`. Czas: R620, kilka minut łącznie.
+
+**Odczyt według progów karty: 12 testów wystarcza na potrzeby projektu.** Wśród przykładów SW błędnie
+przyjętych jest 1,4%, 0,8% i 1,1% (próg 2%).
+
+Część 1, próby M0 na pulach (29–600 wejść na zadanie zamiast 12):
+
+| Ziarno | Przyjęte próby | Błędnie przyjęte | Przykłady SW | Błędnie przyjęte wśród przykładów SW |
+|---|---:|---:|---:|---:|
+| 1 | 982 | 8 (0,8%) | 354 | 5 (1,4%) |
+| 2 | 991 | 11 (1,1%) | 362 | 3 (0,8%) |
+| 3 | 971 | 6 (0,6%) | 357 | 4 (1,1%) |
+
+Część 2, odpowiedzi na teście (540 zadań):
+
+| Wariant | Wynik według karty | Przy ostrzejszym sędzim | Błędnie przyjęte | Na szablonach znanych | Na zarezerwowanych |
+|---|---:|---:|---:|---:|---:|
+| M0 | 63,1% | 62,6% | 3 z 341 | 1 z 244 | 2 z 97 |
+| SW, ziarno 1 | 79,3% | 78,9% | 2 z 428 | 0 z 314 | 2 z 114 |
+| SW, ziarno 2 | 79,1% | 78,1% | 5 z 427 | 1 z 317 | 4 z 110 |
+| SW, ziarno 3 | 78,7% | 78,0% | 4 z 425 | 0 z 297 | 4 z 128 |
+| BW, ziarno 1 | 65,9% | 65,7% | 1 z 356 | 0 z 254 | 1 z 102 |
+| BW, ziarno 2 | 53,1% | 52,8% | 2 z 287 | 1 z 203 | 1 z 84 |
+| BW, ziarno 3 | 59,6% | 59,4% | 1 z 322 | 0 z 227 | 1 z 95 |
+| UG, ziarno 1 | 79,8% | 77,4% | 13 z 431 | 0 z 354 | 13 z 77 |
+| UG, ziarno 2 | 81,9% | 79,4% | 13 z 442 | 0 z 351 | 13 z 91 |
+| UG, ziarno 3 | 82,8% | 81,3% | 8 z 447 | 0 z 342 | 8 z 105 |
+
+Różnice z kryterium E03 przy obu sędziach (średnia z trzech ziaren, w nawiasie szablony zarezerwowane):
+
+| Porównanie | Sędzia z karty | Ostrzejszy sędzia | Rozstrzygnięcie |
+|---|---|---|---|
+| SW − M0 | +15,9 (+11,3) | +15,7 (+10,6) | bez zmian: efekt z przeniesieniem |
+| SW − BW | +19,4 (+13,1) | +19,0 (+11,9) | bez zmian: efekt |
+| UG − M0 | +18,3 (−3,3) | +16,8 (−8,5) | bez zmian: efekt bez przeniesienia |
+
+Co widać poza progami:
+
+- Wszystkie błędnie przyjęte odpowiedzi dają inny wynik niż wzorzec; żadna nie odpadła na czasie ani
+  na wyjątku, więc zastrzeżenie o powolnych, ale poprawnych rozwiązaniach nie miało zastosowania.
+- Uczeń na rozwiązaniach wzorcowych ma na szablonach zarezerwowanych 8–17% odpowiedzi przyjętych
+  błędnie (13 z 77, 13 z 91, 8 z 105), a na znanych żadnej. Obejrzane przykłady to prawdziwe błędy
+  (zero jako wartownik „nie znaleziono”, dzielnik będący pierwiastkiem liczony dwa razy), które
+  12 wejść akurat ominęło. Sędzia z karty zawyża więc wynik UG na nowych szablonach o 4–7 punktów,
+  a wyniku SW o 1–2 punkty.
+- Na szablonach znanych 12 testów myli się w 3 odpowiedziach na 2903 przyjęte.
+
+Odstępstwo: skrypt `zestawienie.py` powstał po części 1 i po ziarnie 2 E03, żeby różnice przy
+ostrzejszym sędzim liczył ten sam kod co kryterium E03 (`zakwas/porownanie.py`). Progi odczytu
+i sposób liczenia błędnie przyjętych są z karty.

@@ -100,3 +100,22 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   dla ziarna 2 (R620): błędnie przyjętych SW 5 z 427, BW 2 z 287, UG 13 z 442 (wszystkie 13 na
   szablonach zarezerwowanych). Dane: R620 `/mnt/ssd/zakwas/wyniki/E03/z2` i `wyniki/E03b`, adaptery:
   Mac `~/zakwas/adaptery/e03-z2`.
+- 16.12.2026 — E03, ziarno 3 (59 minut na Macu w dwóch podejściach; 5:07–5:58 i 6:03–6:10): SW 78,7%
+  (425 z 540), BW 59,6% (322), UG 82,8% (447) wobec M0 63,1%. O 5:57 żądanie z R620 znów wczytało gemmę
+  i przebieg padł na braku pamięci, już po trzech treningach, w trakcie odpowiedzi SW na szablony
+  zarezerwowane; `z-ponawianiem.sh` odczekał i dokończył same odpowiedzi na test. Treningi: SW 186 tys.
+  tokenów, BW 186 tys., UG 193 tys.; po 16 minut. Dane: R620 `/mnt/ssd/zakwas/wyniki/E03/z3`,
+  adaptery: Mac `~/zakwas/adaptery/e03-z3`.
+- 16.12.2026 — E03, zestawienie z trzech ziaren: samouczenie z weryfikatorem +15,9 punktu ponad model
+  wyjściowy (próg 5; na szablonach zarezerwowanych +11,3) — efekt z przeniesieniem. Weryfikator wobec
+  braku weryfikatora +19,4 (próg 3) — efekt. Rozwiązania wzorcowe +18,3 (próg 5) — efekt, bez
+  przeniesienia (na zarezerwowanych −3,3). Czas Maca łącznie ok. 3 godzin 40 minut. Zestawienie: R620
+  `/mnt/ssd/zakwas/wyniki/E03/zestawienie.json`, sumy w `eksperymenty/E03-pisanie-kodu/sumy.txt`.
+- 16.12.2026 — E03b, część 2 i zestawienie (R620, kilka minut): przy sędzim z szerszymi wejściami
+  M0 62,6% zamiast 63,1%, SW 78,0–78,9%, BW 52,8–65,7%, UG 77,4–81,3%; różnice SW − M0 +15,7, SW − BW
+  +19,0, UG − M0 +16,8, rozstrzygnięcia E03 bez zmian. UG ma na szablonach zarezerwowanych 8–13 odpowiedzi
+  przyjętych błędnie na ziarno. Zestawienie: R620 `/mnt/ssd/zakwas/wyniki/E03b/zestawienie.json`, sumy
+  w `eksperymenty/E03b-szersze-testy/sumy.txt`.
+- 16.12.2026 — E04, przygotowanie na R620 (ok. minuty): trzy pule B po 450 zadań (ziarna generatora
+  6101, 6201, 6301), rozłączne z testem, pulami A, zestawem dymnym i kalibracyjnym. Dane: R620
+  `/mnt/ssd/zakwas/dane/e04`, sumy w `dane/e04/sumy.txt`.

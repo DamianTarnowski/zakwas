@@ -26,7 +26,10 @@ Co zrobiliśmy i co wyszło (szczegóły i liczby w kartach, przebiegi w `dzienn
 | E00c, krzywa uczenia | Czy to wina liczby kroków treningu | Nie: 18–29% przy 25–200 krokach. |
 | E1, uczeń jako nauczyciel | Pytanie główne projektu | Nie odbył się, bo pierwsza runda nie dawała przyrostu. |
 | E02, sprawdzalne kroki | Czy model uczy się liczenia pętli z bezbłędnych śladów; czy pomaga filtr kroków | Z bezbłędnych śladów +6,1 punktu (próg 10). Samouczenie −6,3 punktu. Filtra kroków nie było na czym sprawdzić. |
-| E03, pisanie kodu | Jedna runda samouczenia, gdy model pisze metodę, a sprawdzają ją ukryte testy | W toku. |
+| E03a, tempo uczenia | Które tempo uczenia wybrać przed E03 (zadania spoza testu) | 1e-5 zamiast 1e-4: 89 z 90 zadań wobec 61 z 90. |
+| E03, pisanie kodu | Jedna runda samouczenia, gdy model pisze metodę, a sprawdzają ją ukryte testy | **Efekt:** 79,0% wobec 63,1% modelu wyjściowego (+15,9 punktu, próg 5), na nowych szablonach +11,3. Bez weryfikatora 59,5%. Na rozwiązaniach wzorcowych 81,5%, ale na nowych szablonach gorzej niż model wyjściowy. |
+| E03b, szersze testy | Ile błędnych rozwiązań przepuszcza 12 ukrytych testów | 0,8–1,4% przykładów samouczenia (próg 2%). Rozstrzygnięcia E03 bez zmian. |
+| E04, uczeń jako nauczyciel w pisaniu kodu | Pytanie główne projektu: czy uczeń z E03 jest lepszym nauczycielem niż model wyjściowy | W toku od 16.12.2026. |
 
 15.12.2026, po E00b i E00c, Damian zamknął projekt wynikiem negatywnym: w badanym ustawieniu
 (Qwen2.5-Coder-1.5B w 4 bitach, LoRA, zadania „co wypisze program”) jedna runda samouczenia nie
@@ -38,8 +41,14 @@ przykładów się tego nie uczy. Jego poprawne odpowiedzi to przypadki, w który
 wyszedł, więc uczenie na nich niczego nie wzmacnia. E03 zmienia zadanie na takie, do którego model
 był szkolony (pisanie krótkich metod), i weryfikator, który tylko sprawdza, a nie podaje odpowiedzi.
 
+E03 (16.12.2026) dał pierwszy dodatni wynik samouczenia w projekcie, na trzech ziarnach i z kontrolą
+bez weryfikatora. Wszystkie wcześniejsze treningi miały tempo uczenia 1e-4, które dla tego modelu
+okazało się za wysokie (E03a), więc tamte wyniki negatywne dotyczą tylko tamtego ustawienia. E04 wraca
+do pytania głównego w środowisku E03.
+
 - Karty: `eksperymenty/E00-rozruch`, `E00b-rozumowanie`, `E00c-krzywa`, `E02-sprawdzalne-kroki`,
-  `E03-pisanie-kodu`. Zrecenzowany, nieuruchomiony szkic E1: `eksperymenty/E01-uczen-nauczyciel`.
+  `E03-pisanie-kodu`, `E03a-tempo-uczenia`, `E03b-szersze-testy`, `E04-uczen-nauczyciel-kod`.
+  Zrecenzowany, nieuruchomiony szkic E1 na starych zadaniach: `eksperymenty/E01-uczen-nauczyciel`.
 - Pomysły na dalsze kierunki: `recenzje/2026-12-15-codex-kierunki-po-e1.md` z odpowiedzią prowadzącego.
 
 ## Jak to działa
@@ -58,3 +67,5 @@ Od E03 jest drugi tor, w którym model pisze kod:
 2. `zakwas/sprawdz.py` na R620 kompiluje odpowiedzi i uruchamia je na ukrytych testach w piaskownicy
    (`bwrap`, bez sieci i bez dostępu do danych); sprawdzacz w C# jest w `zakwas/sprawdzacz`.
 3. `zakwas/dane_kod.py` składa dane treningowe z prób, które przeszły testy, i pilnuje przecieku.
+4. `zakwas/szersze.py` i `sprawdz.py szerzej` sprawdzają przyjęte odpowiedzi na szerszym zestawie wejść
+   (kontrola sędziego). `zakwas/z-ponawianiem.sh` ponawia etap na Macu, gdy ktoś wczyta gemmę w trakcie.

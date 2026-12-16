@@ -33,6 +33,30 @@ Stan na 16.12.2026.
    treningi miały tempo uczenia z punktu 1, więc ten wniosek dotyczy tylko tamtego ustawienia.
 5. **Trening na samych parach „program → wynik” niczego nie uczy.** (zmierzone, E00) 18,5% → 15,0%.
    To samo zastrzeżenie o tempie uczenia.
+6. **Jedna runda samouczenia z weryfikatorem poprawia model w pisaniu kodu.** (zmierzone, E03, trzy
+   ziarna, 540 zadań testu) Model losuje po 4 próby na 450 zadań, ukryte testy wybierają pierwszą
+   poprawną, uczeń trenuje na 354–362 takich przykładach: 79,0% wobec 63,1%, czyli +15,9 punktu
+   (ziarna: +16,1, +15,9, +15,6), a na szablonach, których w danych treningowych nie było, +11,3.
+   To pierwszy dodatni wynik samouczenia w projekcie. Dotyczy jednego modelu, trzech rodzin krótkich
+   zadań i jednej rundy.
+7. **Przyrost bierze się ze sprawdzania.** (zmierzone, E03) Uczeń na tych samych zadaniach z próbami
+   niesprawdzonymi (poprawnych 52–57%) ma 59,5%: o 19,4 punktu mniej niż uczeń z weryfikatorem
+   i o 3,6 mniej niż model wyjściowy. Utrwala błędy nauczyciela: 25–55 odpowiedzi się nie kompiluje
+   (model wyjściowy 21, uczeń z weryfikatorem 1–8).
+8. **Samouczenie wzmacnia to, co model czasem umie, a nowej umiejętności nie daje.** (zmierzone, E03,
+   opis po szablonach) Największy zysk jest tam, gdzie model wyjściowy trafiał rzadko (7% → 81–88%).
+   Szablon, którego nie rozwiązał w czterech próbach prawie nigdy, zostaje na 0–8%, choć uczeń na
+   rozwiązaniach wzorcowych ma w nim 100%.
+9. **Uczeń na cudzych rozwiązaniach wkuwa szablony i gorzej się przenosi.** (zmierzone, E03) Na 450
+   rozwiązaniach wzorcowych: 95–98% na szablonach znanych, ale 43–58% na zarezerwowanych wobec 53,9%
+   modelu wyjściowego; uczeń z samouczenia jest tam o 14,6 punktu lepszy (przedział bez zera).
+   „Górna granica” jest górna tylko na zadaniach podobnych do treningowych. Dlaczego tak jest
+   (styl rozwiązań czy dobór zadań), nie sprawdzaliśmy.
+10. **Dwanaście ukrytych testów wystarcza do oceny odpowiedzi w stylu modelu, a zawodzi na odpowiedziach
+    wyuczonych z cudzych wzorców.** (zmierzone, E03b) Na wejściach szerszych (29–600 na zadanie)
+    odpada 0,8–1,4% przykładów samouczenia i najwyżej 1,2% przyjętych odpowiedzi modelu wyjściowego
+    i uczniów z samouczenia, ale 8–17% przyjętych
+    odpowiedzi ucznia na rozwiązaniach wzorcowych na nowych szablonach. Rozstrzygnięć E03 to nie zmienia.
 
 ## Hipotezy
 
@@ -42,9 +66,14 @@ Stan na 16.12.2026.
    teście (tamte testy były już oglądane).
 2. **Zamknięcie projektu z 15.12.2026 opierało się na wynikach z tym samym tempem uczenia.**
    Jeśli hipoteza 1 się potwierdzi, pytanie główne projektu (czy uczeń jest lepszym nauczycielem)
-   jest znowu otwarte.
-3. **Samouczenie ma sens tam, gdzie weryfikator tylko sprawdza, a model już coś umie.** To jest
-   założenie, z którym ruszył E03; odpowiedź będzie w jego wyniku.
+   jest znowu otwarte także dla tamtych zadań. Dla pisania kodu otworzył je wynik E03.
+3. **Samouczenie ma sens tam, gdzie weryfikator tylko sprawdza, a model już coś umie.** Z tym
+   założeniem ruszył E03 i wynik je potwierdza dla pisania kodu (punkty 6–8 wyżej). Nie wiemy, jak
+   wysoka musi być trafność modelu wyjściowego: tu pojedyncza próba trafiała w 54–55%.
+4. **Uczeń z samouczenia przenosi się lepiej niż uczeń z wzorców, bo uczy się na rozwiązaniach we
+   własnym stylu.** Pasuje do E03 (punkt 9), ale równie dobrze może chodzić o to, że w jego danych
+   nie ma zadań, których model nie umie. Do rozdzielenia: uczeń na rozwiązaniach wzorcowych
+   ograniczonych do zadań, które model wyjściowy rozwiązał.
 
 ## Zasady pracy
 
@@ -80,11 +109,27 @@ Stan na 16.12.2026.
     Losowe wejścia mogą ominąć wąską gałąź warunku, więc błędna metoda przejdzie testy. Kontrola
     przecieku po skrócie opisu nie widzi zadania, które ma inny opis, a to samo rozwiązanie
     (w E03 to 1–3 zadania testu z 540 na ziarno). Obie uwagi z opinii Codexa z 16.12.2026.
+11. **Sędziego mierzymy drugim, ostrzejszym sędzią i podajemy wynik przy obu.** W E03b kosztowało to
+    kilka minut R620 i pokazało, gdzie sędzia się myli: nie tam, gdzie się spodziewaliśmy (dane
+    samouczenia), tylko w odpowiedziach jednego wariantu na nowych szablonach.
+12. **Obok grupy „bez weryfikatora” i „górnej granicy” liczymy, ile zadań uczeń naprawia, a ile psuje.**
+    Sama różnica odsetków ukrywa, że uczeń bez weryfikatora w jednym ziarnie naprawił 30 zadań
+    i zepsuł 84, a uczeń na wzorcach na nowych szablonach naprawia i psuje po 40–60.
+13. **Mac mini jest współdzielony także w nocy.** `bez-gemmy.sh` zdejmuje gemmę i wyłącza jej
+    odświeżanie, ale nie broni przed cudzym żądaniem do Ollamy: 16.12.2026 żądania z R620 (ok. 3:55
+    i 5:57) i z laptopa wczytały gemmę w trakcie treningu i trzy razy zabiły przebieg błędem braku
+    pamięci. Etapy na Macu puszczamy przez `zakwas/z-ponawianiem.sh` (czeka na ciszę w logu Ollamy,
+    ponawia) i piszemy je tak, żeby pomijały zrobioną pracę. Nasze zdjęcie gemmy też komuś przerywa
+    żądanie, więc dłuższe przebiegi trzeba z Damianem umawiać na konkretne godziny.
+14. **Po starcie etapu sprawdzamy log po kilku minutach, a czujka pilnuje także błędu.** Awaria ziaren
+    2 i 3 leżała 10 minut niezauważona, bo czujka czekała tylko na linię „koniec”.
 
 ## Otwarte pytania
 
-- Czy runda samouczenia z weryfikatorem poprawia model w pisaniu kodu (E03, w toku).
-- Czy przyrost, jeśli będzie, bierze się z weryfikatora, czy z samego dostrojenia do postaci zadań.
-- Czy wyniki E00b i E02 zmienią się przy tempie 1e-5.
 - Pytanie główne projektu: czy uczeń po rundzie samouczenia jest lepszym nauczycielem następnej
-  generacji niż model wyjściowy przy równym budżecie.
+  generacji niż model wyjściowy przy równym budżecie (E04, w toku od 16.12.2026).
+- Czy przyrost z E03 utrzyma się w drugiej rundzie i czy dwie rundy są lepsze niż jedna większa.
+- Czy wyniki E00b i E02 zmienią się przy tempie 1e-5.
+- Dlaczego uczeń na rozwiązaniach wzorcowych przenosi się na nowe szablony gorzej niż uczeń
+  z samouczenia (hipoteza 4).
+- Czy wynik E03 zachodzi dla innego modelu i dla zadań dłuższych niż jedna metoda.

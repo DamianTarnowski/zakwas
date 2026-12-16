@@ -214,4 +214,127 @@ Czego wynik będzie dotyczył: jednego modelu, tych trzech rodzin zadań i tego 
 
 ## Wynik
 
-(dopisujemy po przebiegach)
+Dopisane 16.12.2026. Kod przebiegu: commit `e6456f8` (tor i analiza) oraz `f962242` (ponawianie etapu
+na Macu). Surowe odpowiedzi, dane treningowe, oceny i logi: R620 `/mnt/ssd/zakwas/wyniki/E03`,
+adaptery: Mac `~/zakwas/adaptery/e03-z{1,2,3}`, sumy kontrolne w `sumy.txt`. Zestawienie liczy
+`analiza.py` (`wyniki/E03/zestawienie.json`).
+
+### Rozstrzygnięcie
+
+**Pytanie 1: efekt, z przeniesieniem na nowe szablony.** Uczeń po jednej rundzie samouczenia
+z weryfikatorem rozwiązuje średnio 79,0% testu wobec 63,1% modelu wyjściowego: +15,9 punktu przy progu 5.
+Na szablonach zarezerwowanych dla testu +11,3 punktu, przedział bez zera. To pierwszy dodatni wynik
+samouczenia w projekcie.
+
+**Pytanie 2: efekt.** Uczeń na tych samych zadaniach, ale z próbami niesprawdzonymi, ma średnio 59,5%:
+o 19,4 punktu mniej niż uczeń z weryfikatorem i o 3,6 punktu mniej niż model wyjściowy. Przyrost bierze
+się więc ze sprawdzania, a nie z samego dostrojenia do postaci zadań.
+
+**Pytanie 3: efekt, bez potwierdzonego przeniesienia.** Uczeń na rozwiązaniach wzorcowych ma średnio
+81,5% (+18,3 punktu), ale cały przyrost jest na szablonach znanych. Na zarezerwowanych wypada średnio
+o 3,3 punktu gorzej niż model wyjściowy (przedział obejmuje zero).
+
+Model wyjściowy mieści się w pasmie z karty (63,1%). Reguła stopu po ziarnie 1 nie zadziałała. Wszystkie
+ziarna miały ponad 90 przykładów SW.
+
+| Wariant | Test (540) | Znane (360) | Nowe (180) | Poziom 1 | Poziom 2 | Poziom 3 | Nie kompiluje się |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| M0 | 63,1% | 67,8% | 53,9% | 68,3% | 67,8% | 53,3% | 21 |
+| SW, ziarno 1 | 79,3% | 87,2% | 63,3% | 78,9% | 86,1% | 72,8% | 1 |
+| SW, ziarno 2 | 79,1% | 88,1% | 61,1% | 77,8% | 82,8% | 76,7% | 3 |
+| SW, ziarno 3 | 78,7% | 82,5% | 71,1% | 82,8% | 90,6% | 62,8% | 8 |
+| BW, ziarno 1 | 65,9% | 70,6% | 56,7% | 70,6% | 61,7% | 65,6% | 25 |
+| BW, ziarno 2 | 53,1% | 56,4% | 46,7% | 61,7% | 49,4% | 48,3% | 55 |
+| BW, ziarno 3 | 59,6% | 63,1% | 52,8% | 65,0% | 65,0% | 48,9% | 34 |
+| UG, ziarno 1 | 79,8% | 98,3% | 42,8% | 82,8% | 71,1% | 85,6% | 23 |
+| UG, ziarno 2 | 81,9% | 97,5% | 50,6% | 86,1% | 81,1% | 78,3% | 7 |
+| UG, ziarno 3 | 82,8% | 95,0% | 58,3% | 84,4% | 81,7% | 82,2% | 19 |
+
+| Pytanie | Różnice po ziarnach | Średnia | Próg | Odchylenie między ziarnami | 95% przedział | Nowe szablony |
+|---|---|---:|---:|---:|---|---|
+| 1: SW − M0 | +16,1 / +15,9 / +15,6 | +15,9 | 5 | 0,3 | [+12,5; +19,3] | +11,3, przedział [+5,9; +16,9] |
+| 2: SW − BW | +13,3 / +25,9 / +19,1 | +19,4 | 3 | 6,3 | [+16,8; +22,2] | +13,1, przedział [+8,3; +18,0] |
+| 3: UG − M0 | +16,7 / +18,7 / +19,6 | +18,3 | 5 | 1,5 | [+13,8; +22,9] | −3,3, przedział [−13,1; +6,5] |
+| opisowo: UG − SW | +0,6 / +2,8 / +4,1 | +2,5 | brak | 1,8 | [−0,8; +5,8] | −14,6, przedział [−22,8; −6,5] |
+
+Dane i treningi (tempo uczenia 1e-5, 120 kroków, wsad 8):
+
+| Ziarno | Pojedyncza próba M0 na puli | Zadania rozwiązane choć raz w 4 próbach | Przykłady SW i BW | Poprawne wśród przykładów BW | Tokeny treningu SW / BW / UG (tys.) | Przejścia przez dane SW i BW / UG |
+|---|---:|---:|---:|---:|---|---|
+| 1 | 54,6% | 78,7% | 354 | 200 | 184 / 185 / 192 | 2,71 / 2,13 |
+| 2 | 55,1% | 80,4% | 362 | 194 | 184 / 187 / 192 | 2,65 / 2,13 |
+| 3 | 53,9% | 79,3% | 357 | 186 | 186 / 186 / 193 | 2,69 / 2,13 |
+
+Strata na końcu treningu: SW 0,07, BW 0,08–0,09, UG 0,00. Każdy trening trwał 16–17 minut. Budżety
+tokenów różnią się o najwyżej 5% (SW wobec UG), więc porównania są blisko równego budżetu z konstytucji.
+Odpowiedzi `niedozwolone` nie było w żadnym wariancie; `czas` i `awaria` to 0–10 odpowiedzi na wariant.
+
+### Co z tego widać
+
+Liczby po szablonach, po zadaniach i przykłady błędów w tej części są opisem. Liczby po szablonach są
+z `analiza.py`, reszta z pomocniczych skryptów na tych samych plikach. Niczego nie rozstrzygają.
+
+- **Zysk SW jest największy tam, gdzie M0 trafiał rzadko, ale nie nigdy.** `liczby-2-budowa` 7% → średnio
+  81%, `liczby-3-ciag` 7% → 88%, `napisy-2-przesun` 31% → 92%, `napisy-2-pary` 50% → 88%. W puli M0
+  rozwiązywał te zadania w jednej z kilku prób (np. `napisy-2-przesun` 7–8 zadań z 17), a weryfikator
+  wybierał właśnie te próby.
+- **Czego M0 nie rozwiąże w czterech próbach, tego SW się nie nauczy.** `tablice-3-rekordy`: 0, 2 i 2
+  przykłady SW na 17 zadań puli i wynik na teście 0, 1 i 1 z 13 (UG: 13 z 13). Samouczenie wzmacnia to,
+  co model już czasem umie; nowej umiejętności nie daje.
+- **SW potrafi też zepsuć.** `liczby-3-pary-cyfr`: M0 11 z 13, SW 11, 9 i 2. Względem M0 SW naprawia
+  102–111 zadań testu i psuje 15–27 (ziarno 1: 102 i 15, ziarno 2: 111 i 25, ziarno 3: 111 i 27).
+- **Na nowych szablonach SW zyskuje w większości, ale nie wszędzie.** Na plus średnio: `napisy-1-co-k`
+  20% → 45%, `liczby-2-nastepna` 45% → 67%, `tablice-2-rozstep` 55% → 73%, `liczby-1-dzielniki` 60% → 78%.
+  Na minus: `napisy-2-odwroc-slowa` 95% → 87%, `tablice-1-skrajny` 35% → 32%. Rozrzut między ziarnami na
+  pojedynczym szablonie jest duży (np. `liczby-2-nastepna` 10, 11 i 19 zadań z 20).
+- **Bez weryfikatora uczeń utrwala błędy nauczyciela.** W danych BW poprawnych jest 52–57% przykładów.
+  BW ma 25, 55 i 34 odpowiedzi, które się nie kompilują (M0 21, SW 1, 3 i 8): te same rodzaje błędów,
+  które M0 robi przy losowaniu z temperaturą 0,8 (np. `for (int x : a)`, pusty literał znakowy,
+  `Aggregate` z argumentami w złej kolejności). W ziarnie 2 BW naprawia 30 zadań i psuje 84.
+- **Uczeń na rozwiązaniach wzorcowych wkuwa szablony.** Na znanych ma 95–98%, na zarezerwowanych
+  43–58% wobec 53,9% M0; względem M0 naprawia tam 40–49 zadań i psuje 41–60. Przejmuje zwięzły styl
+  wzorców i przenosi go na zadania, do których nie pasuje: `napisy-2-odwroc-slowa` 19 z 20 → 1 z 20
+  we wszystkich ziarnach (gubi „in reverse order”), `liczby-1-dzielniki` 12 → 4, 3 i 9 (pętla do
+  pierwiastka liczy dzielniki podwójnie), `tablice-3-drugi` 9 → 10, 1 i 4. Kontrola na szerszych
+  wejściach (E03b) odbiera UG jeszcze 8–13 zadań na ziarno, wszystkie na szablonach zarezerwowanych.
+- **SW przenosi się na nowe szablony lepiej niż UG.** Na zarezerwowanych SW jest średnio o 14,6 punktu
+  lepszy od UG, choć na całym teście UG ma +2,5 punktu. Dane SW to 354–362 rozwiązania w stylu samego
+  modelu, po jednym na zadanie; dane UG to 450 rozwiązań jednego autora. Nie rozdzielaliśmy, czy
+  o różnicy decyduje styl, czy to, że SW nie ma przykładów z zadań, których M0 nie umie.
+- **Przy ostrzejszym sędzim nic się nie zmienia** (E03b): SW − M0 +15,7 zamiast +15,9, SW − BW +19,0
+  zamiast +19,4, UG − M0 +16,8 zamiast +18,3; znaki i rozstrzygnięcia te same.
+
+### Odstępstwa od karty
+
+1. **Tempo uczenia 1e-5 zamiast 1e-4.** Próba dymna pokazała, że przy 1e-4 uczeń psuje składnię. Przed
+   pierwszym treningiem na zadaniach E03 powstała karta E03a z regułą wyboru ustaloną z góry; wybrała
+   1e-5 (wartość domyślną mlx-lm). Wszystkie treningi E03 mają to tempo; `analiza.py` sprawdza, że jest
+   równe we wszystkich wariantach.
+2. Po zapisaniu karty zmieniły się skrypty: `e03-mac.sh` czyta tempo uczenia z pliku `dane/e03/tempo-uczenia`
+   (po E03a), a `analiza.py` wypisuje tokeny i czasy treningów i sprawdza równość tempa. Kryteria
+   i sędzia bez zmian.
+3. Ziarna 2 i 3 były uruchamiane dwa razy. Pierwsze próby (start 3:50 i 3:56) przerwał błąd braku
+   pamięci, bo inne narzędzie wysłało żądanie do Ollamy na Macu i gemma wczytała się w trakcie treningu;
+   nic z nich nie weszło do wyniku. Od 4:09 etapy szły przez nowy `zakwas/z-ponawianiem.sh`. Ziarno 3
+   zostało przerwane tak samo jeszcze raz o 5:58, już po wszystkich trzech treningach, w trakcie
+   odpowiedzi SW na szablony zarezerwowane; ponowienie dokończyło same odpowiedzi na test. Żaden trening
+   w wyniku nie był przerywany ani wznawiany.
+4. Czas Maca ze zdjętą gemmą: około 3 godzin 40 minut (próba dymna 4 minuty, M0 i próby 32, ziarna 58,
+   58 i 59, przerwane próby 8). W budżecie 5 godzin.
+5. Kontrola przecieku porównuje skróty opisów. Po przebiegu próby wyszło (uwaga z opinii Codexa), że
+   2, 3 i 1 zadanie testu ma rozwiązanie wzorcowe identyczne co do znaku z zadaniem z puli ziarna 1, 2
+   i 3, przy innym opisie. To najwyżej 0,6% testu; wyniku nie poprawiałem.
+6. W puli ziarna 2 szablon `napisy-3-czestosc` ma 9 zadań zamiast 16–17, w puli ziarna 3 ma 13
+   (generator odrzuca zadania o zbyt mało zróżnicowanych wynikach). Komórka ma mimo to 50 zadań.
+7. Rozkład po zadaniach (naprawione i zepsute), rodzaje błędów kompilacji i kontrola na szerszych
+   wejściach (E03b) nie były zapowiedziane w karcie.
+
+### Co dalej
+
+Karta wiązała efekt w pytaniu 1 z powrotem do pytania głównego projektu. Karta E04
+(`eksperymenty/E04-uczen-nauczyciel-kod`) została zapisana i zrecenzowana przed końcem E03 i ruszyła
+16.12.2026 po tym rozstrzygnięciu: uczeń SW z E03 jest w niej nauczycielem następnej generacji.
+
+Czego ten wynik nie mówi: czy przyrost utrzyma się w drugiej rundzie, czy zachodzi dla innego modelu
+i innych zadań oraz czy wyniki E00b i E02 (zadania „co wypisze program”, tempo 1e-4) zmieniłyby się
+przy tempie 1e-5.
