@@ -30,9 +30,22 @@ def timing(root):
         co+=stats["n_generated"]
         same+=sum(observed[k]["text"].strip()==v["tekst"].strip() for k,v in baseline.items())
         n+=len(baseline)
-    return dict(n=n,mac_seconds=mac,azure_seconds=cloud,azure_duration_vs_mac=cloud/mac,
+    result=dict(n=n,mac_seconds=mac,azure_seconds=cloud,azure_duration_vs_mac=cloud/mac,
                 mac_input=mi,azure_input=ci,mac_generated=mo,azure_generated=co,
                 mac_per_second=n/mac,azure_per_second=n/cloud,identical_trimmed=same)
+    adapter_stats=root/"evidence/nowe.U1-z4.stat.json"
+    if adapter_stats.exists():
+        adapter=rows(root/"evidence/nowe.U1-z4.jsonl")
+        ref=rows(root/"e05/U1-z4.test-nowe.jsonl")
+        obs=rows(root/"evidence/nowe.M0.jsonl")
+        meta=json.loads(adapter_stats.read_text())
+        assert len(adapter)==180 and set(adapter)==set(ref)==set(obs)
+        assert meta["adapters"] and meta["arm"]=="U1-z4"
+        assert all(adapter[k]["prompt_hash"]==obs[k]["prompt_hash"] for k in adapter)
+        result["adapter"]=dict(arm=meta["arm"],n=len(adapter),seconds=meta["elapsed"],
+                   identical_mac=sum(adapter[k]["text"].strip()==ref[k]["tekst"].strip() for k in ref),
+                   different_from_base=sum(adapter[k]["text"].strip()!=obs[k]["text"].strip() for k in ref))
+    return result
 
 
 def compare(a,b,keys):
