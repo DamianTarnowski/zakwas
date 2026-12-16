@@ -168,6 +168,7 @@ def main():
                 kroki.add(t["kroki"])
                 tempa.add(t["lr"])
                 linia += (f"; {u}: {t['przykladow']} prz., {t['kroki']} kroków, {t['epoki']} przejścia, "
+                          f"{t['tokeny_przetworzone'] / 1000:.0f} tys. tokenów (w tym {(t['tokeny_straty'] or 0) / 1000:.0f} tys. odpowiedzi), "
                           f"strata {t['strata_pierwsza']:.2f}→{t['strata_ostatnia']:.2f}, {t['czas_s'] / 60:.0f} min")
         print(linia)
     if len(kroki) > 1 or len(tempa) > 1:
