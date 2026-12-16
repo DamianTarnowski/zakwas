@@ -162,3 +162,7 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   Próby M0 na pulach A (4 na zadanie, temp. 0,8): pojedyncza próba 55,4 / 54,6 / 54,3%, zadania
   rozwiązane choć raz 80,7 / 78,9 / 79,6%; dane G1: 363 / 355 / 358 przykładów. Wyniki:
   `/mnt/ssd/zakwas/wyniki/E05/{m0,ug1,ug2,ug3,z4,z5,z6}`, log `wyniki/E05/log/po-starcie.log`.
+- 16.12.2026 — E05, etap `g1`, ziarno 4 (Mac 12:06–12:47, jedno podejście; trening 16 min): G1 78,5%
+  (znane 83,6%, nowe 68,3%) wobec M0 60,4%. Próby na puli B: pojedyncza próba M0 55,1%, G1 81,7%;
+  rozwiązane choć raz M0 80,2%, G1 92,2%; obaj 355, tylko M0 6, tylko G1 60. Dane: U0 361, U1 415,
+  U1w 355, D 724 przykłady. Wyniki: `/mnt/ssd/zakwas/wyniki/E05/z4`, adapter Mac `~/zakwas/adaptery/e05-z4/G1`.
