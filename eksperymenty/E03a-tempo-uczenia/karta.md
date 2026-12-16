@@ -60,4 +60,28 @@ R620: minuty. Chmura: 0 zł.
 
 ## Wynik
 
-(dopisujemy po przebiegu)
+Przebieg 16.12.2026, 50 minut Maca (trzy treningi po 16 minut, trzy oceny po pół minuty). Sumy
+kontrolne plików: `sumy.txt` obok karty; pliki na R620 w `/mnt/ssd/zakwas/wyniki/E03a`, adaptery
+na Macu w `~/zakwas/adaptery/e03a-lr*`.
+
+| Tempo uczenia | Rozwiązane z 90 | Nie kompiluje się | Zły wynik | Strata po 120 krokach |
+|---|---|---|---|---|
+| bez treningu (M0, próba dymna E03) | 50 (55,6%) | 4 | 31 | — |
+| 1e-4 (dotychczasowe) | 61 (67,8%) | 24 | 5 | 0,0097 |
+| 3e-5 | 85 (94,4%) | 0 | 5 | 0,0017 |
+| 1e-5 (domyślne w mlx-lm) | 89 (98,9%) | 0 | 1 | 0,0008 |
+
+**Rozstrzygnięcie według reguły:** najlepsze jest 1e-5 i wygrywa z 1e-4 o 28 zadań (próg 3), więc
+E03 idzie z tempem uczenia **1e-5**. Plik `dane/e03/tempo-uczenia` na Macu założony przed pierwszym
+treningiem E03.
+
+Co widać poza regułą (opisowo, jedno ziarno, 90 zadań):
+
+- Przy 1e-4 model uczy się zadań (5 złych wyników zamiast 31), ale psuje składnię: 24 odpowiedzi
+  się nie kompilują, najczęściej przez niedomknięty albo zbędny nawias w warunku
+  (`if ((x >= 2 && x <= 9) s += x;`). Przy niższych tempach takich odpowiedzi nie ma.
+- Zestaw dymny ma te same szablony co zestaw kalibracyjny, więc 98,9% to wynik na szablonach
+  znanych. Jak jest na szablonach zarezerwowanych, pokaże dopiero E03.
+- Wszystkie treningi w E00b, E00c i E02 miały tempo 1e-4. Tamte zadania były inne (model podawał
+  wynik albo ślad programu), więc nie wiemy, czy tam też szkodziło. To hipoteza do sprawdzenia
+  osobną kartą, a nie wniosek z tej kalibracji.

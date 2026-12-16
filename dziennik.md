@@ -65,3 +65,8 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   Adapter po 10 krokach na rozwiązaniach wzorcowych: 12 z 90, 67 odpowiedzi się nie kompiluje
   (składnia z Javy, dopisany `Main`, 32 odpowiedzi ucięte limitem). Stąd kalibracja tempa uczenia
   E03a przed właściwym przebiegiem. Dane: R620 `/mnt/ssd/zakwas/wyniki/E03/dym`.
+- 16.12.2026 — E03a, kalibracja tempa uczenia (50 minut na Macu): uczeń na rozwiązaniach wzorcowych
+  zestawu kalibracyjnego, ocena na zestawie dymnym E03 (90 zadań, M0 ma 50). Tempo 1e-4: 61 zadań
+  i 24 odpowiedzi, które się nie kompilują; 3e-5: 85; 1e-5: 89. Według reguły z karty E03 idzie
+  z tempem 1e-5. Dane: R620 `/mnt/ssd/zakwas/wyniki/E03a`, adaptery: Mac `~/zakwas/adaptery/e03a-lr*`,
+  sumy w `eksperymenty/E03a-tempo-uczenia/sumy.txt`.

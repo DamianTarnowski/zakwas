@@ -1,0 +1,14 @@
+# E03a: SHA-256 plików wyników. Pliki leżą na R620 w /mnt/ssd/zakwas.
+# wyniki/E03a/
+b2d2990a94abf5389cc9ef6668050d8f307ac5858864ed63cbe73cf30586a7f4  lr1e-4/dym.jsonl
+c34951001ab7e8b1e7bb567f80e9cc18d16520e4fb41fed14918146a97c95639  lr1e-5/dym.jsonl
+56ebfa8c023affcd66c89a8f6adb73bade6e7f6c143da6f1354e09dd4b8373c4  lr3e-5/dym.jsonl
+d557a6242e6886a6ee5f221a4e0d2884fa92dac85780423016c6610029592a65  lr1e-4/dym.oceny.jsonl
+16c89e423570a856a6e6e79f0c41e1dd171aadb5d07cc14b750770173861062e  lr1e-5/dym.oceny.jsonl
+e0ad814bead04343e24638d909be0e7b09e3027f069d7714ba8894060f128138  lr3e-5/dym.oceny.jsonl
+ed0d2b87d39b5625f316a87f3ba1adc346a1fa8039fe4d4e4ac4eb07f2948345  lr1e-4/trening.stat.json
+43e3e1d54e3ef229db5244b2b02ef39f2af214671a3a19658cf78a897eb7d78b  lr1e-5/trening.stat.json
+3d8d8b23ae4ac4187903dfefb670fdeca1bd30e53fc8f76405456e240acb5618  lr3e-5/trening.stat.json
+# dane/e03a/
+9afc092153394f2f2998785be787e1f637a135b00bea54c8842ba1be52e42b55  kal-UG.dane.jsonl
+3208f3887e5db2daa7274ee888c2a2a325ad87e68b6c937e7422a3628b7ed2cc  kal.wzorce.jsonl
