@@ -85,3 +85,10 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   (UG na szablonach znanych 98,3%). Reguła stopu nie zadziałała (SW − M0 > 0), ziarna 2 i 3 idą
   w całości. Treningi: SW 184 tys. tokenów, BW 185 tys., UG 192 tys.; po 16 minut. Dane: R620
   `/mnt/ssd/zakwas/wyniki/E03/z1`, adaptery: Mac `~/zakwas/adaptery/e03-z1`.
+- 16.12.2026 — E03, ziarna 2 i 3, pierwsza próba nieudana (6 i 2 minuty na Macu): oba treningi SW
+  przerwane błędem „[METAL] Insufficient Memory”. O 3:55 narzędzie z R620, a o 3:57 coś z laptopa
+  wysłało żądanie do Ollamy na Macu; Ollama wczytała gemmę (16 GB) w trakcie treningu. `bez-gemmy.sh`
+  wyłącza tylko agenta, który gemmę odświeża, a przed cudzym żądaniem nie broni. Żadnych wyników z tych
+  prób nie ma (adaptery bez znacznika `gotowe`). Od 4:09 ziarna idą przez nowy `zakwas/z-ponawianiem.sh`:
+  czeka 3 minuty ciszy w logu Ollamy i ponawia przerwany etap. Logi: Mac
+  `~/zakwas/log/e03-z{2,3}.proba1-brak-pamieci.log`.
