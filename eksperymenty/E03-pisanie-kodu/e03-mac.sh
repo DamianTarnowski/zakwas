@@ -26,6 +26,9 @@ D=dane/e03
 cmp -s kod/e03.env "$D/e03.env" || { echo "kod/e03.env różni się od tego, z którym powstały zadania — stop"; exit 1; }
 # Reguła z karty (Budżet): krótszy trening włącza plik-znacznik założony przed etapem „ucz”, nie zmiana e03.env.
 if [ -f "$D/krotszy-trening" ]; then KROKI=$KROKI_AWARYJNE; echo "krótszy trening: $KROKI kroków"; fi
+# Tempo uczenia z kalibracji E03a (eksperymenty/E03a-tempo-uczenia): plik założony przed pierwszym treningiem.
+# e03.env zostaje bez zmian, bo jest objęty sumami kontrolnymi zamrożonych zadań.
+if [ -f "$D/tempo-uczenia" ]; then LR=$(cat "$D/tempo-uczenia"); echo "tempo uczenia z kalibracji E03a: $LR"; fi
 
 # odp <zadania> <out> <adapter albo -> <proby> <temp> <ziarno>
 odp() {

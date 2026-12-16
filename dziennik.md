@@ -55,3 +55,13 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   przedział [+2,9; +9,3]) — brak efektu w rozumieniu karty; runda samouczenia w zapisie śladu −6,3
   punktu; wariant z filtrem kroków nietrenowany (0–3 przykłady). Zestawienie: R620
   `/mnt/ssd/zakwas/wyniki/E02/zestawienie.json`, sumy w `eksperymenty/E02-sprawdzalne-kroki/sumy.txt`.
+- 16.12.2026 — E03, przygotowanie zadań na R620 (40 sekund): test 360 zadań na szablonach znanych
+  i 180 na zarezerwowanych, trzy pule po 450, zestaw dymny 90. Wygenerowano dwa razy tyle; odpadały
+  zadania z mniej niż 3 różnymi wynikami (najczęściej `napisy-3-czestosc`, w puli ziarna 2 zostało
+  z niego 9 zadań zamiast 16–17). Dane: R620 `/mnt/ssd/zakwas/dane/e03`, sumy w `dane/e03/sumy.txt`.
+- 16.12.2026 — E03, próba dymna (4 minuty na Macu): M0 na zestawie dymnym 50 z 90 (55,6%), w dwóch
+  próbach z temperaturą 0,8 choć raz 61,1%. Tempo: 3 odpowiedzi na sekundę, trening 0,12 kroku na
+  sekundę (120 kroków to około 17 minut). Rozwiązania wzorcowe mają najwyżej 149 tokenów (limit 320).
+  Adapter po 10 krokach na rozwiązaniach wzorcowych: 12 z 90, 67 odpowiedzi się nie kompiluje
+  (składnia z Javy, dopisany `Main`, 32 odpowiedzi ucięte limitem). Stąd kalibracja tempa uczenia
+  E03a przed właściwym przebiegiem. Dane: R620 `/mnt/ssd/zakwas/wyniki/E03/dym`.

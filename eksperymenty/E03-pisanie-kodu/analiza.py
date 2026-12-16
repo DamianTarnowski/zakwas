@@ -153,7 +153,7 @@ def main():
     print("  * szablon zarezerwowany dla testu")
 
     print("\ndane i treningi:")
-    kroki = set()
+    kroki, tempa = set(), set()
     for s in ZIARNA:
         plik = W / f"z{s}" / "decyzja.json"
         if not plik.exists():
@@ -166,11 +166,14 @@ def main():
             if stat.exists():
                 t = json.load(open(stat, encoding="utf-8"))
                 kroki.add(t["kroki"])
+                tempa.add(t["lr"])
                 linia += (f"; {u}: {t['przykladow']} prz., {t['kroki']} kroków, {t['epoki']} przejścia, "
                           f"strata {t['strata_pierwsza']:.2f}→{t['strata_ostatnia']:.2f}, {t['czas_s'] / 60:.0f} min")
         print(linia)
-    if len(kroki) > 1:
-        sys.exit(f"treningi mają różne liczby kroków: {sorted(kroki)} — budżet nie jest równy")
+    if len(kroki) > 1 or len(tempa) > 1:
+        sys.exit(f"treningi mają różne liczby kroków ({sorted(kroki)}) albo tempa uczenia ({sorted(tempa)}) — warunki nie są równe")
+    if tempa:
+        print(f"  wszystkie treningi: {kroki.pop()} kroków, tempo uczenia {tempa.pop()}")
 
     werdykt = {"m0_test": round(wynik_m0, 1), "m0_w_pasmie": w_pasmie}
     wynik = {"oceny": {k: v[0] for k, v in oceny.items()}, "szablony": szablony, "decyzje": decyzje, "werdykt": werdykt}
