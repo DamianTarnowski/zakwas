@@ -210,14 +210,34 @@ Stan na 16.12.2026.
     albo napisać w karcie, że pytanie jest poza zasięgiem. Pierwsza wersja tej zasady mówiła „więcej
     ziaren”; poprawiona po opinii Codexa z 16.12.2026.
 
+## Na tle literatury
+
+Sprawdzone u źródła 16.12.2026 (wskazane miejsca w tekście, nie całe prace); wskazał je Codex
+(`recenzje/2026-12-16-codex-zakwas-na-tle-badan-po-e05.md`).
+
+- **Samouczenie na własnym kodzie sprawdzonym programem jest znane** (Haluptzok i in., arXiv 2207.14502;
+  ReST-EM, arXiv 2312.06585). Nie jest naszym odkryciem.
+- **W ReST-EM na zadaniach APPS pomogła głównie pierwsza runda, a dalsze pogorszyły wynik.** U nas druga
+  runda pomogła. Jedna z różnic: tam każda runda losuje z tych samych zadań, u nas druga ma nową pulę.
+  Czy to jest powód, nie sprawdzaliśmy.
+- **Porównanie kilku rund z jedną o tym samym budżecie też ma precedens** (V-STaR, arXiv 2402.06457).
+- **Porównanie starszego i nowszego nauczyciela z tego samego startu przy równym budżecie jest rzadkie:**
+  4 z 26 prac deklarujących lepszy mechanizm ulepszania (Chen i in., arXiv 2610.27610). To jest mocna
+  strona naszego układu, z zastrzeżeniem o 4–7% większej liczbie tokenów u U1.
+- **Nauczyciel „z tej samej rodziny” bywa lepszy niż silniejszy obcy** (Ma, arXiv 2611.38593, inna metoda
+  uczenia). Pasuje do punktu 9 w „Co wiemy”.
+
 ## Otwarte pytania
 
 - Pytanie główne projektu ma odpowiedź „tak” w wąskim sensie (E04 i E05: uczeń jest lepszym
   nauczycielem niż model wyjściowy przy tej samej liczbie prób i kroków). Otwarte zostaje, czy to coś
   więcej niż efekt budżetu całej linii.
 - Czy dwie rundy są lepsze niż jedna runda z podwojonym budżetem. E05: nie wykazano różnicy (średnio
-  +3,0 dla dwóch rund, odchylenie 4,3). Potrzeba więcej ziaren tych samych wariantów.
-- Ile z rozrzutu między ziarnami pochodzi z puli, ile z losowania prób, a ile z samego treningu.
+  +3,0 dla dwóch rund, odchylenie 4,3). E06 (w toku) porównuje je na średnich z dwóch treningów.
+- Ile z rozrzutu między ziarnami pochodzi z puli, ile z losowania prób, a ile z samego treningu. E06
+  (w toku) mierzy część z treningu ucznia.
+- Czy przyrost widać na publicznych zadaniach spoza naszego generatora (HumanEval w C# z MultiPL-E,
+  158 zadań). Wszystkie dotychczasowe liczby pochodzą z naszych własnych szablonów.
 - Skąd bierze się przewaga ulepszonego nauczyciela: z liczby przykładów, ich składu czy jakości
   (hipotezy 5 i 6). E05 tego nie rozdzielił.
 - Czy przewaga rośnie, stoi czy maleje w trzeciej generacji (przyspieszenie z sekcji 4 konstytucji).
