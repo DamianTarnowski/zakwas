@@ -265,6 +265,7 @@ Dopisane 16.12.2026. Kod przebiegu: commit `c84be6f` (karta po recenzji, skrypty
 odpowiedzi, dane treningowe, oceny i logi: R620 `/mnt/ssd/zakwas/wyniki/E05`, zadania i wzorce
 `/mnt/ssd/zakwas/dane/e05`, adaptery: Mac `~/zakwas/adaptery/e05-z{4,5,6}/{G1,U0,U1,D,U1w}`, sumy
 kontrolne w `sumy.txt`. Zestawienie liczy `analiza.py` (`wyniki/E05/zestawienie.json` i `zestawienie.txt`).
+Pliki między Makiem a R620 przenosił z laptopa `krok-laptop.sh`.
 
 ### Rozstrzygnięcie
 
@@ -393,6 +394,23 @@ końcu: G1, U0 i D 0,07–0,08; U1 0,04; U1w 0,04–0,05.
    decyzja o przebiegu od tego nie zależała: kolejka etapów była ustawiona z góry, a karta nie ma reguł
    stopu zależnych od wyniku.
 5. Kontrola ostrzejszym sędzią (`szerzej.py`) jest poza kartą; opis niżej.
+
+### Kontrola ostrzejszym sędzią (poza kartą)
+
+Zrobiona po poznaniu wyniku, jak w E04: odpowiedzi U0, U1, D i U1w przyjęte przez 12 ukrytych testów
+sprawdzone na szerszych wejściach (`szerzej.py`, `wyniki/E05/szerzej/`). Niczego nie rozstrzyga.
+
+- Uczniowie tracą od 0,0 do 1,7 punktu. Najmniej U1 (0,0 / 0,0 / 0,7) i U1w (0,2 / 0,2 / 0,3),
+  najwięcej D (0,7 / 1,1 / 1,7) i U0 (0,4 / 0,9 / 1,3): uczniowie rozwiązań modelu wyjściowego mają
+  więcej odpowiedzi, które przechodzą 12 testów przypadkiem.
+- U1 − U0: +5,6 / +6,7 / +8,0, średnio +6,7 (sędzia z karty +6,1); na szablonach znanych +4,2.
+- U1 − D: +8,0 / −0,2 / +4,1, średnio +4,0; nadal bez zgodnego znaku.
+- U1w − U0: −1,1 / +7,0 / +7,2, średnio +4,4; nadal bez zgodnego znaku.
+- Rozkład po częściach testu (sędzia z karty): U1w − U0 na szablonach znanych −3,3 / 0,0 / +2,2
+  (średnio −0,4), na zarezerwowanych +2,8 / +18,9 / +14,4. U1 − D na znanych +4,2 / −0,3 / +5,0, na
+  zarezerwowanych +13,3 / −3,3 / −0,6.
+
+Żadne rozstrzygnięcie się nie zmienia.
 
 ### Co dalej
 

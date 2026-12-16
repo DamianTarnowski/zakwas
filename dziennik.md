@@ -220,3 +220,9 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   odchylenie 4,3): nie wykazano różnicy. Pytanie 3 (U1w − U0 = −1,3 / +6,3 / +6,3, średnia +3,8,
   odchylenie 4,4): nie wykazano różnicy. Czas Maca części 2: 16:50–19:53 (3 h 03 min, limit 3,5 h);
   razem E05 8 h 35 min. Wynik w karcie, wnioski w `WNIOSKI.md` (punkty 13–16, zasady 20–22).
+- 16.12.2026 — E05, kontrola poza kartą (R620, `szerzej-r620.sh` i `szerzej.py`, kod 0, 0 błędów
+  narzędzia): odpowiedzi U0, U1, D i U1w przyjęte przez 12 testów sprawdzone ostrzejszym sędzią z E03b.
+  Uczniowie tracą 0,0–1,7 p.p. (najmniej U1 i U1w, najwięcej D i U0). U1 − U0 = +5,6 / +6,7 / +8,0,
+  U1 − D = +8,0 / −0,2 / +4,1, U1w − U0 = −1,1 / +7,0 / +7,2; rozstrzygnięcia bez zmian. Pliki:
+  `wyniki/E05/szerzej/`. Sprzątanie: `tmp/` na R620 puste, na Macu usunięty adapter próbny `e03-dym`;
+  sumy w `eksperymenty/E05-powtorka-uczen-nauczyciel/sumy.txt`.
