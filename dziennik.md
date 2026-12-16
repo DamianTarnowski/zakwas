@@ -174,3 +174,8 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   pojedyncza próba M0 55,4%, G1 85,4%; rozwiązane choć raz 360 i 422; obaj 355, tylko M0 5, tylko G1 67.
   Dane: U0 360, U1 422, U1w 355, D 715. Wyniki: `/mnt/ssd/zakwas/wyniki/E05/z5`, adapter Mac
   `~/zakwas/adaptery/e05-z5/G1`.
+- 16.12.2026 — E05, etap `g1`, ziarno 6 (Mac 14:09–14:51, jedno podejście; trening 16 min): G1 75,7%
+  (znane 83,9%, nowe 59,4%). Próby na puli B: pojedyncza próba M0 53,3%, G1 82,3%; rozwiązane choć raz
+  365 i 418; obaj 356, tylko M0 9, tylko G1 62. Dane: U0 365, U1 418, U1w 356, D 723. G1 − M0 w trzech
+  ziarnach: +18,1 / +20,9 / +15,3 (rozstrzygnięcie pytania 0 poda `analiza.py` po komplecie części 1).
+  Wyniki: `/mnt/ssd/zakwas/wyniki/E05/z6`, adapter Mac `~/zakwas/adaptery/e05-z6/G1`.
