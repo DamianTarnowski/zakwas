@@ -40,3 +40,21 @@ W razie przeszkód udokumentować próby i uzyskany zakres danych. Nie uruchamia
   rdzenie, 16 równoległych odpowiedzi i wspólny bufor uwagi po technicznym porównaniu czasu
   26,6 s z 28,6 s. To zmiana kilku parametrów wykonania naraz. Nie badano wpływu każdego z nich.
 - 16.12, 22:37. Start AZ01-T. Czas na Macu odczytany ze statystyk z E05, bez ponawiania na Macu.
+- 16.12, 22:37:45–23:07:15. Azure CPU, baza M0 z E05, 360 oraz 180 odpowiedzi, kod 0.
+  Razem 1768,335 s wobec 166,3 s na Macu. 485 identycznych odpowiedzi po obcięciu białych
+  znaków. Po pierwszych 360 zadaniach Damian zapytał o wynajem RTX 5090. Następnie wybrał
+  zakończenie małego testu i przygotowanie planu GPU. Pełny egzamin na CPU pominięty.
+- 16.12, 23:07:15–23:18:14. Azure CPU, adapter E05 U1 z puli 4, 180 zadań zarezerwowanych,
+  kod 0. 658,423 s wobec 67,2 s na Macu. 166 identycznych odpowiedzi. Wynik techniczny,
+  bez oceny skuteczności E05.
+- 16.12, 23:18–23:19. Pobrano i sprawdzono 33 pliki z Azure. Usunięto 6 zasobów przypisanych
+  do tego uruchomienia. Kontrola Azure o 23:19:15 potwierdza brak tych zasobów. Bez zmian
+  na Macu i R620. Lokalny komplet 51 plików w `runs/AZ01-T-20261216.zip`, poza Git.
+
+## Notatka z wykonania
+
+[Wyniki pomiaru](../eksperymenty/AZ01-transfer-csharp/wyniki.md), [plan RTX 5090](../eksperymenty/AZ01-transfer-csharp/plan-5090.md)
+i [spis sum](../eksperymenty/AZ01-transfer-csharp/sumy.txt) są na gałęzi wykonawcy. Koszt szacowany
+około 1,82 zł z zapasem. Wynajem GPU pozostaje osobną decyzją. Nie przesyłano danych do RunPod
+ani Vast.ai. Prowadzący może po przeglądzie włączyć te pliki na main. Dziennik główny,
+konstytucja, WNIOSKI i wcześniejsze eksperymenty są bez zmian.

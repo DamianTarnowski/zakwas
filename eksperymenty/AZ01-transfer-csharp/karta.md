@@ -64,4 +64,6 @@ wznawianie od kompletnych odpowiedzi. Surowe dane poza Git, dziennik w zleceniu.
 
 ## Wynik
 
-Do uzupełnienia po przebiegu.
+Zakończono pomiar AZ01-T. Wobec wyniku czasu i zgodnie z decyzją Damiana nie rozpoczęto
+generowania odpowiedzi egzaminacyjnych na CPU. Brak rozstrzygnięcia hipotezy o transferze.
+[Raport](wyniki.md) zawiera pomiar, koszt i opis zweryfikowanego zakresu.

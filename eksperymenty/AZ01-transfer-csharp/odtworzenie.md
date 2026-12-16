@@ -21,6 +21,10 @@ Pliki z odpowiedziami i adapterami są poza Git.
 
 ## Wykonanie na tymczasowej maszynie Linux
 
+W AZ01-T zakończyły się próby techniczne oraz etap `time`. Etapów `core`, `more`
+i `compare` nie uruchamiano. Po pomiarze uzupełniłem lokalny `report.py` o liczby zgodnych
+tekstów adaptera. Wersja przesłana do VM w spisie skrótów kodu odpowiada rewizji `35c3129`.
+
 Przebieg wykonano na Ubuntu 24.04 x86-64, D8as_v6 (4 rdzenie fizyczne, 8 vCPU), 32 GB RAM,
 dysk 64 GiB. Katalog roboczy był dostępny wyłącznie dla użytkownika badania. Maszyna bez tożsamości
 zarządzanej, w odrębnej sieci, z SSH na klucz ograniczonym do adresu stacji roboczej. W skryptach
