@@ -240,3 +240,7 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   wychodzi dopiero przy powtórzonych słowach). Do wyniku E06 i do planu trudniejszych wejść.
 - 16.12.2026 — E06, start nocnego przebiegu na Macu (`e06-noc.sh`, 20:41): dziewięć etapów po kolei
   (powtórzenie 1 dla ziaren 4, 5, 6, potem powtórzenie 2, potem U0w), każdy przez `z-ponawianiem.sh 6`.
+- 16.12.2026 — E06, ziarno puli 4, powtórzenie 1 (ziarno treningu 401; Mac 20:41–21:57, jedno podejście;
+  ocena na R620 kod 0): U0 81,3% (znane 85,8%, zarezerwowane 72,2%), U1 83,3% (90,3 / 69,4), D 83,5%
+  (88,3 / 73,9). W E05 na tych samych danych: 81,5 / 86,7 / 79,4. Podgląd, bez rozstrzygnięć. Wyniki:
+  `/mnt/ssd/zakwas/wyniki/E06/z4/r1`, adaptery Mac `~/zakwas/adaptery/e06-z4-r1`.
