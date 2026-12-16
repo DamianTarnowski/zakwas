@@ -30,6 +30,30 @@ def przedzial(roznice_po_zadaniach, warstwy):
     return srednie[int(0.025 * LOSOWAN)], srednie[int(0.975 * LOSOWAN) - 1]
 
 
+def przedzial_po_szablonach(roznice_po_zadaniach, warstwy, szablon_zadania):
+    """95% przedział jak wyżej, ale losowane są całe szablony (od E05). Zadania z jednego szablonu nie są
+    niezależne (E04: wynik na szablonie zmieniał się między ziarnami o kilkanaście zadań z 20), więc
+    przedział z losowania zadań zaniża niepewność. W każdej warstwie losujemy ze zwracaniem tyle szablonów,
+    ile w niej jest, i bierzemy wszystkie ich zadania; średnią warstwy ważymy jej udziałem w teście."""
+    los = random.Random(ZIARNO_LOSOWANIA)
+    n = sum(len(w) for w in warstwy)
+    grupy = []
+    for warstwa in warstwy:
+        po = {}
+        for i in warstwa:
+            po.setdefault(szablon_zadania[i], []).append(roznice_po_zadaniach[i])
+        grupy.append([(sum(v), len(v)) for _, v in sorted(po.items())])
+    srednie = []
+    for _ in range(LOSOWAN):
+        wynik = 0.0
+        for warstwa, g in zip(warstwy, grupy):
+            wyb = los.choices(g, k=len(g))
+            wynik += len(warstwa) * sum(s for s, _ in wyb) / sum(k for _, k in wyb)
+        srednie.append(100 * wynik / n)
+    srednie.sort()
+    return srednie[int(0.025 * LOSOWAN)], srednie[int(0.975 * LOSOWAN) - 1]
+
+
 def porownaj(nazwa, pary, warstwy, prog, rozstrzygaj, prog_nowe=3.0):
     """pary: lista (trafienia wariantu, trafienia odniesienia) po ziarnach; trafienia to {id zadania: bool}.
     warstwy: [id zadań z szablonów znanych, id zadań z szablonów nowych]. Przy rozstrzygaj=False

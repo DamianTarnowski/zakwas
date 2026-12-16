@@ -5,7 +5,10 @@
     dane_kod.py z-prob    --pula P.wzorce.jsonl --odp PROBY.jsonl --oceny OCENY.jsonl --test-skroty T.txt
                           --test-szablony S.txt --out SW.dane.jsonl --bez-filtra BW.dane.jsonl
                           --decyzja decyzja.json --ziarno 1 --oczekiwane-proby 4 --min-przykladow 90
-                          (--bez-filtra można pominąć: wtedy powstają tylko dane z weryfikatorem)
+                          (--bez-filtra można pominąć: wtedy powstają tylko dane z weryfikatorem;
+                          --tylko-z INNE.dane.jsonl: zostają tylko zadania obecne w tamtym pliku)
+    dane_kod.py polacz    --dane A.dane.jsonl --dane B.dane.jsonl --test-skroty T.txt --test-szablony S.txt
+                          --out D.dane.jsonl
     dane_kod.py kontrola  --dane D.jsonl --test-skroty T.txt --test-szablony S.txt
 
 z-wzorcow: każde zadanie puli z rozwiązaniem wzorcowym w bloku ```csharp (postać, o którą prosi polecenie).
@@ -15,6 +18,8 @@ z-prob:    SW („z weryfikatorem”): każde zadanie puli, które nauczyciel ro
            numer 0, bez względu na to, czy przeszła testy.
            W obu wariantach z próby zostaje sam kod, wycięty tak samo jak przy ocenie, w bloku ```csharp
            (ta sama postać co w danych z rozwiązań wzorcowych). Tryb działa tylko na R620, obok sprawdz.py.
+polacz:    sklejenie kilku gotowych plików danych w jeden (od E05: jedna runda na dwóch pulach).
+           Zadanie nie może się powtórzyć.
 kontrola:  sama kontrola przecieku gotowego pliku danych (uruchamiana na Macu przed każdym treningiem).
 
 Kontrola przecieku (konstytucja 3.3): żadne zadanie w danych nie może mieć skrótu z listy testowej ani
@@ -63,9 +68,10 @@ def zapisz(zadania, odpowiedzi, sciezka):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("tryb", choices=["z-wzorcow", "z-prob", "kontrola"])
+    ap.add_argument("tryb", choices=["z-wzorcow", "z-prob", "polacz", "kontrola"])
     ap.add_argument("--pula")
-    ap.add_argument("--dane")
+    ap.add_argument("--dane", action="append")
+    ap.add_argument("--tylko-z")
     ap.add_argument("--odp")
     ap.add_argument("--oceny")
     ap.add_argument("--test-skroty", required=True)
@@ -79,7 +85,22 @@ def main():
     args = ap.parse_args()
 
     if args.tryb == "kontrola":
-        kontrola_przecieku(wczytaj(args.dane), args.test_skroty, args.test_szablony)
+        if not args.dane or len(args.dane) != 1:
+            sys.exit("kontrola: potrzebny dokładnie jeden plik --dane")
+        kontrola_przecieku(wczytaj(args.dane[0]), args.test_skroty, args.test_szablony)
+        return
+    if args.tryb == "polacz":
+        if not args.dane or len(args.dane) < 2 or not args.out:
+            sys.exit("polacz: potrzebne co najmniej dwa pliki --dane i --out")
+        razem = [d for p in args.dane for d in wczytaj(p)]
+        skroty = collections.Counter(skrot_zadania(d["sygnatura"], d["opis"]) for d in razem)
+        if len({d["id"] for d in razem}) != len(razem) or max(skroty.values()) > 1:
+            sys.exit("polacz: to samo zadanie w dwóch plikach danych")
+        kontrola_przecieku(razem, args.test_skroty, args.test_szablony)
+        with open(args.out, "w", encoding="utf-8", newline="\n") as f:
+            for d in razem:
+                f.write(json.dumps(d, ensure_ascii=False) + "\n")
+        print(f"{len(razem)} przykładów z {len(args.dane)} plików -> {args.out}")
         return
 
     pula = wczytaj(args.pula)
@@ -103,6 +124,14 @@ def main():
     for (i, proba) in sorted(teksty, key=lambda k: k[1]):
         if oceny[(i, proba)]:
             sw.setdefault(i, teksty[(i, proba)])
+    wszystkich_sw = len(sw)
+    if args.tylko_z:
+        # Od E05: rozwiązania tego nauczyciela, ale tylko dla zadań obecnych w innym pliku danych
+        # (zadania, które rozwiązał też drugi nauczyciel).
+        dozwolone = {d["id"] for d in wczytaj(args.tylko_z)}
+        if not dozwolone <= set(po_id):
+            sys.exit("--tylko-z: plik zawiera zadania spoza tej puli")
+        sw = {i: t for i, t in sw.items() if i in dozwolone}
     # BW: tyle samo zadań, wylosowanych z całej puli; próba numer 0 bez sprawdzania.
     # Bez --bez-filtra (od E04) wariantu BW nie składamy.
     bw = {}
@@ -114,7 +143,7 @@ def main():
     decyzja = {
         "pula": len(pula), "prob_na_zadanie": args.oczekiwane_proby,
         "trafnosc_pojedynczej_proby_proc": round(100 * trafione / len(oceny), 1),
-        "rozwiazane_choc_raz_proc": round(100 * len(sw) / len(pula), 1),
+        "rozwiazane_choc_raz_proc": round(100 * wszystkich_sw / len(pula), 1),
         "sw_przykladow": len(sw), "bw_przykladow": len(bw),
         "bw_przykladow_poprawnych": sum(oceny[(i, 0)] for i in bw),
         "trenuj_SW": len(sw) >= args.min_przykladow,

@@ -230,10 +230,10 @@ def alfabet(r, wazne=""):
     return sorted(litery)
 
 
-def wej_napis(r, alf):
+def wej_napis(r, alf, dlugosci=(2, 3, 4, 5, 6, 8, 10, 12, 14)):
     w = ["", r.choice(alf), r.choice(alf) * r.randint(3, 5)]
     while len(w) < TESTOW:
-        n = r.choice([2, 3, 4, 5, 6, 8, 10, 12, 14])
+        n = r.choice(dlugosci)
         t = []
         while len(t) < n:  # serie tych samych liter są częstsze niż przy losowaniu niezależnym
             t.extend(r.choice(alf) * r.choice([1, 1, 1, 2, 3]))
@@ -905,6 +905,12 @@ def _(r):
         return @BRAK@;""", PETLA=petla, W=p.f("s[i]"), BRAK=wyr), wej_napis(r, alfabet(r, p.wazne)))
 
 
+# Od E05 ukryte testy tego szablonu mają napisy do 24 znaków: przy starcie 5 i kroku 7 trzeci wybierany
+# znak ma indeks 19, a napisy do 14 znaków nie odróżniały rozwiązania ogólnego od takiego, które bierze
+# dwa znaki (uwaga Codexa po E04). Test E03 jest zamrożony w plikach i powstał przed tą zmianą.
+DLUGIE_NAPISY = (2, 3, 5, 8, 12, 16, 20, 22, 24)
+
+
 @szablon("napisy", 1, "co-k", tylko_test=True)
 def _(r):
     j, k = r.randint(0, 5), r.randint(2, 7)
@@ -917,14 +923,14 @@ def _(r):
             {
                 sb.Append(s[i]);
             }
-            return sb.ToString();""", J=j, K=k), wej_napis(r, alfabet(r)))
+            return sb.ToString();""", J=j, K=k), wej_napis(r, alfabet(r), DLUGIE_NAPISY))
     return zad(opis + f"reverse order. If s has no character at index {j}, return an empty string.", S, "string", cialo("""
         var sb = new StringBuilder();
         for (int i = @J@; i < s.Length; i += @K@)
         {
             sb.Insert(0, s[i]);
         }
-        return sb.ToString();""", J=j, K=k), wej_napis(r, alfabet(r)))
+        return sb.ToString();""", J=j, K=k), wej_napis(r, alfabet(r), DLUGIE_NAPISY))
 
 
 @szablon("napisy", 2, "przesun")
