@@ -140,7 +140,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--czastkowe", action="store_true", help="podgląd przy niepełnym komplecie ziaren, bez rozstrzygnięć")
     ap.add_argument("--json")
+    ap.add_argument("--wyniki", help="inny katalog wyników (tylko do testu programu na plikach E03 i E04)")
+    ap.add_argument("--test", help="inny katalog z testem (tylko do testu programu)")
     args = ap.parse_args()
+    global W, T
+    if args.wyniki or args.test:
+        W, T = pathlib.Path(args.wyniki or W), pathlib.Path(args.test or T)
+        print(f"UWAGA: test programu na podstawionych plikach ({W}, {T}) — to nie jest wynik E05\n")
 
     zadania = {c: {z["id"]: z for z in wczytaj(T / f"test-{c}.wzorce.jsonl")} for c in CZESCI}
     wszystkie = {i: z for c in CZESCI for i, z in zadania[c].items()}

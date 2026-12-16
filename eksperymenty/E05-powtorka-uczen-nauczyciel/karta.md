@@ -2,6 +2,11 @@
 
 Karta z 16.12.2026, zapisana przed pierwszym przebiegiem. Po przebiegach dopisujemy tylko sekcję „Wynik”.
 
+Poprawka z 16.12.2026, także przed pierwszym przebiegiem modelu: w ośmiu szablonach o małej liczbie
+różnych zadań pule mogą się pokrywać z pulami E03, E03a i E04 (sekcje „Liczby” i „Znane słabości”).
+Pierwsza wersja karty wymagała pełnej rozłączności i generator zadań na niej stanął. Test powstał
+za pierwszym razem i się nie zmienił (te same sumy kontrolne).
+
 Eksperyment zaprojektował Claude (model z chmury), a mały model jest obiektem badania. W nazewnictwie
 konstytucji (punkty 2.4 i 9.9) to automatyzacja badań. O samodoskonaleniu wolno mówić tylko
 w odniesieniu do samej pętli: G1 powstaje z danych M0, a U1 z danych G1.
@@ -102,8 +107,11 @@ dla trzech ziaren. Każdy etap idzie przez `bez-gemmy.sh` i `z-ponawianiem.sh` i
 - Test: 360 zadań na szablonach znanych (ziarno generatora 9501) i 180 na zarezerwowanych (9502),
   po 40 i 20 na komórkę, jak w E03. Rozłączny z każdym zadaniem E03, E03a i E04.
 - Pule A i B: po 450 zadań na ziarno (po 50 na komórkę), ziarna generatora `7<S>01` i `8<S>01`, tylko
-  szablony znane. Rozłączne z testem, ze sobą i z każdym zadaniem E03, E03a i E04 (sprawdza
-  `przygotuj-r620.sh`). Kontrola przecieku jeszcze raz na Macu przed każdym treningiem.
+  szablony znane. Rozłączne z nowym testem, z testem E03 i ze sobą (wszystkie sześć); sprawdza to
+  `przygotuj-r620.sh`. W ośmiu szablonach, które mają za mało różnych zadań (lista `MALE` w skrypcie,
+  np. `tablice-1-suma` ma ich 192), pule mogą powtarzać zadania z pul E03, E03a i E04; w pozostałych
+  19 szablonach są rozłączne także z nimi. Skrypt wypisuje, ile zadań każdej puli już kiedyś było
+  w tamtych zestawach. Kontrola przecieku jeszcze raz na Macu przed każdym treningiem.
 - Nauczyciele: 4 próby na zadanie, temperatura 0,8; ziarno losowania `<S>1` na puli A i `<S>2` na puli B
   (to samo dla M0 i G1).
 - Treningi: wsad 8, tempo uczenia 1e-5, ziarno `<S>`; 120 kroków, D 240.
@@ -217,6 +225,10 @@ trening (zasada 14 w `WNIOSKI.md`), a nasze zdjęcie gemmy przerywa cudze żąda
 
 - Te same 36 szablonów i ten sam podział na znane i zarezerwowane co w E03 i E04. Decyzje podjęte po
   obejrzeniu tamtych wyników (pytanie 1b, wariant D, U1w) są dopasowane do tego środowiska.
+- Część zadań w nowych pulach była już w pulach E03, E03a albo E04 (osiem szablonów o małej liczbie
+  różnych zadań, np. „suma elementów spełniających warunek”; liczby podaje wynik). Przecieku to nie
+  tworzy: test jest rozłączny ze wszystkim, a każdy uczeń startuje od M0. Ale E05 nie jest przez to
+  w pełni niezależny od E04 na poziomie danych.
 - UG to adaptery z E03: inne pule (A z E03), inne ziarna treningu. Służą jako grupa „cudze rozwiązania”
   wymagana przez konstytucję (3.4); do żadnego kryterium nie wchodzą i nie są parowane z ziarnami E05.
   Ich dane treningowe są sprawdzane kontrolą przecieku wobec nowego testu.
