@@ -44,3 +44,8 @@ Porównanie różnych limitów jest wyłącznie miarą oszczędności przy danym
 - Budżet to odczyt wyłącznie potrzebnych plików z Zakwasu na R620 i krótka agregacja
   protokołów. Zero nowych wywołań modelu i zero nowych ocen kodu. Jeśli brakuje danych,
   raportujemy niekompletność, bez zastępowania brakujących obserwacji.
+
+## Wynik
+
+W obu zestawach spełniono kryterium przewagi przy dwóch próbach G1 wobec czterech M0.
+[Pełne wyniki, ograniczenia i procedura odtworzenia](wyniki.md).
