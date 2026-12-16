@@ -75,3 +75,13 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   próba 54,6%, 55,1% i 53,9%; choć raz w 4 próbach 78,7%, 80,4% i 79,3%. Dane samouczenia: SW 354,
   362 i 357 przykładów, BW tyle samo (poprawnych 200, 194 i 186). Dane: R620
   `/mnt/ssd/zakwas/wyniki/E03/m0` i `z1`–`z3`.
+- 16.12.2026 — E03b, część 1 na R620 (45 sekund): przyjęte próby M0 na pulach sprawdzone na szerszych
+  wejściach (29–600 na zadanie). Błędnie przyjętych 8 z 982, 11 z 991 i 6 z 971 prób; wśród przykładów
+  samouczenia SW 5 z 354, 3 z 362 i 4 z 357 (1,4%, 0,8%, 1,1%; próg z karty 2%). Dane: R620
+  `/mnt/ssd/zakwas/wyniki/E03b`.
+- 16.12.2026 — E03, ziarno 1 (58 minut na Macu, tempo uczenia 1e-5 z E03a, 120 kroków na wariant):
+  SW 79,3% (428 z 540), BW 65,9%, UG 79,8% wobec M0 63,1%. Różnice: SW − M0 +16,1 punktu, SW − BW
+  +13,3, UG − M0 +16,7. Na szablonach zarezerwowanych: SW 63,3%, BW 56,7%, UG 42,8% wobec M0 53,9%
+  (UG na szablonach znanych 98,3%). Reguła stopu nie zadziałała (SW − M0 > 0), ziarna 2 i 3 idą
+  w całości. Treningi: SW 184 tys. tokenów, BW 185 tys., UG 192 tys.; po 16 minut. Dane: R620
+  `/mnt/ssd/zakwas/wyniki/E03/z1`, adaptery: Mac `~/zakwas/adaptery/e03-z1`.
