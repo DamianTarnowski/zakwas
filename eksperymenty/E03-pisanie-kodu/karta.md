@@ -214,8 +214,10 @@ Czego wynik będzie dotyczył: jednego modelu, tych trzech rodzin zadań i tego 
 
 ## Wynik
 
-Dopisane 16.12.2026. Kod przebiegu: commit `e6456f8` (tor i analiza) oraz `f962242` (ponawianie etapu
-na Macu). Surowe odpowiedzi, dane treningowe, oceny i logi: R620 `/mnt/ssd/zakwas/wyniki/E03`,
+Dopisane 16.12.2026; tego samego dnia poprawione po opinii Codexa
+(`recenzje/2026-12-16-codex-wynik-e03.md`): opis wariantu BW, zastrzeżenie o jednym szablonie przy UG
+i skrypt `opis.py`. Liczby i rozstrzygnięcia bez zmian. Kod przebiegu: commit `e6456f8` (tor i analiza)
+oraz `f962242` (ponawianie etapu na Macu). Surowe odpowiedzi, dane treningowe, oceny i logi: R620 `/mnt/ssd/zakwas/wyniki/E03`,
 adaptery: Mac `~/zakwas/adaptery/e03-z{1,2,3}`, sumy kontrolne w `sumy.txt`. Zestawienie liczy
 `analiza.py` (`wyniki/E03/zestawienie.json`).
 
@@ -226,13 +228,16 @@ z weryfikatorem rozwiązuje średnio 79,0% testu wobec 63,1% modelu wyjściowego
 Na szablonach zarezerwowanych dla testu +11,3 punktu, przedział bez zera. To pierwszy dodatni wynik
 samouczenia w projekcie.
 
-**Pytanie 2: efekt.** Uczeń na tych samych zadaniach, ale z próbami niesprawdzonymi, ma średnio 59,5%:
-o 19,4 punktu mniej niż uczeń z weryfikatorem i o 3,6 punktu mniej niż model wyjściowy. Przyrost bierze
-się więc ze sprawdzania, a nie z samego dostrojenia do postaci zadań.
+**Pytanie 2: efekt.** Uczeń bez weryfikatora (tyle samo zadań, wylosowanych z całej puli, z próbą numer 0
+bez sprawdzania) ma średnio 59,5%: o 19,4 punktu mniej niż uczeń z weryfikatorem i o 3,6 punktu mniej niż
+model wyjściowy. Przyrost nie bierze się więc z samego dostrojenia do postaci zadań, tylko z wyboru przez
+weryfikator. Ten wybór to dwie rzeczy naraz: same poprawne odpowiedzi i same zadania, które model umiał
+rozwiązać (znana słabość z karty); E03 ich nie rozdziela.
 
 **Pytanie 3: efekt, bez potwierdzonego przeniesienia.** Uczeń na rozwiązaniach wzorcowych ma średnio
 81,5% (+18,3 punktu), ale cały przyrost jest na szablonach znanych. Na zarezerwowanych wypada średnio
-o 3,3 punktu gorzej niż model wyjściowy (przedział obejmuje zero).
+o 3,3 punktu gorzej niż model wyjściowy (przedział obejmuje zero), a znak tej różnicy zależy od jednego
+szablonu (niżej).
 
 Model wyjściowy mieści się w pasmie z karty (63,1%). Reguła stopu po ziarnie 1 nie zadziałała. Wszystkie
 ziarna miały ponad 90 przykładów SW.
@@ -271,8 +276,9 @@ Odpowiedzi `niedozwolone` nie było w żadnym wariancie; `czas` i `awaria` to 0�
 
 ### Co z tego widać
 
-Liczby po szablonach, po zadaniach i przykłady błędów w tej części są opisem. Liczby po szablonach są
-z `analiza.py`, reszta z pomocniczych skryptów na tych samych plikach. Niczego nie rozstrzygają.
+Liczby po szablonach, po zadaniach i przykłady błędów w tej części są opisem: trzy ziarna i 13–20 zadań
+na szablon. Liczy je `analiza.py` i napisany po przebiegach `opis.py`; rodzaje błędów kompilacji są
+z jednorazowego przeglądu ocen. Niczego nie rozstrzygają.
 
 - **Zysk SW jest największy tam, gdzie M0 trafiał rzadko, ale nie nigdy.** `liczby-2-budowa` 7% → średnio
   81%, `liczby-3-ciag` 7% → 88%, `napisy-2-przesun` 31% → 92%, `napisy-2-pary` 50% → 88%. W puli M0
@@ -291,16 +297,23 @@ z `analiza.py`, reszta z pomocniczych skryptów na tych samych plikach. Niczego 
   BW ma 25, 55 i 34 odpowiedzi, które się nie kompilują (M0 21, SW 1, 3 i 8): te same rodzaje błędów,
   które M0 robi przy losowaniu z temperaturą 0,8 (np. `for (int x : a)`, pusty literał znakowy,
   `Aggregate` z argumentami w złej kolejności). W ziarnie 2 BW naprawia 30 zadań i psuje 84.
-- **Uczeń na rozwiązaniach wzorcowych wkuwa szablony.** Na znanych ma 95–98%, na zarezerwowanych
-  43–58% wobec 53,9% M0; względem M0 naprawia tam 40–49 zadań i psuje 41–60. Przejmuje zwięzły styl
-  wzorców i przenosi go na zadania, do których nie pasuje: `napisy-2-odwroc-slowa` 19 z 20 → 1 z 20
-  we wszystkich ziarnach (gubi „in reverse order”), `liczby-1-dzielniki` 12 → 4, 3 i 9 (pętla do
-  pierwiastka liczy dzielniki podwójnie), `tablice-3-drugi` 9 → 10, 1 i 4. Kontrola na szerszych
-  wejściach (E03b) odbiera UG jeszcze 8–13 zadań na ziarno, wszystkie na szablonach zarezerwowanych.
-- **SW przenosi się na nowe szablony lepiej niż UG.** Na zarezerwowanych SW jest średnio o 14,6 punktu
-  lepszy od UG, choć na całym teście UG ma +2,5 punktu. Dane SW to 354–362 rozwiązania w stylu samego
-  modelu, po jednym na zadanie; dane UG to 450 rozwiązań jednego autora. Nie rozdzielaliśmy, czy
-  o różnicy decyduje styl, czy to, że SW nie ma przykładów z zadań, których M0 nie umie.
+- **Uczeń na rozwiązaniach wzorcowych na nowych szablonach dużo naprawia i dużo psuje.** Na znanych ma
+  95–98%, na zarezerwowanych 43–58% wobec 53,9% M0; względem M0 naprawia tam 40–49 zadań i psuje 41–60.
+  Psuje głównie na trzech szablonach: `napisy-2-odwroc-slowa` 19 z 20 → 1 z 20 we wszystkich ziarnach
+  (gubi „in reverse order”), `liczby-1-dzielniki` 12 → 4, 3 i 9 (pętla do pierwiastka liczy dzielniki
+  podwójnie), `tablice-3-drugi` 9 → 10, 1 i 4. Zyskuje na `tablice-1-skrajny` (7 → 15, 20 i 14)
+  i `napisy-1-co-k` (4 → 13, 13 i 10). Kontrola na szerszych wejściach (E03b) odbiera UG jeszcze 8–13
+  zadań na ziarno, wszystkie na szablonach zarezerwowanych.
+- **Ujemny znak UG − M0 na nowych szablonach wisi na jednym szablonie.** Po pominięciu
+  `napisy-2-odwroc-slowa` różnica wynosi +7,5 punktu zamiast −3,3; po pominięciu innego pojedynczego
+  szablonu od −9,6 do +0,4. Nie można więc powiedzieć, że UG ogólnie przenosi się gorzej niż M0; można,
+  że jego wynik na nowych szablonach jest nierówny i zależy od szablonu.
+- **SW jest na nowych szablonach lepszy od UG i ten wynik jest stabilniejszy.** Średnio +14,6 punktu,
+  po pominięciu dowolnego jednego szablonu od +6,2 do +22,7 (na całym teście UG ma +2,5). Przyrost SW
+  nad M0 na nowych szablonach po pominięciu jednego szablonu wynosi od +9,6 do +13,8. Dane SW to
+  354–362 rozwiązania w stylu samego modelu, po jednym na zadanie; dane UG to 450 rozwiązań jednego
+  autora. Nie rozdzielaliśmy, czy o różnicy decyduje styl, czy to, że SW nie ma przykładów z zadań,
+  których M0 nie umie.
 - **Przy ostrzejszym sędzim nic się nie zmienia** (E03b): SW − M0 +15,7 zamiast +15,9, SW − BW +19,0
   zamiast +19,4, UG − M0 +16,8 zamiast +18,3; znaki i rozstrzygnięcia te same.
 
@@ -326,8 +339,8 @@ z `analiza.py`, reszta z pomocniczych skryptów na tych samych plikach. Niczego 
    i 3, przy innym opisie. To najwyżej 0,6% testu; wyniku nie poprawiałem.
 6. W puli ziarna 2 szablon `napisy-3-czestosc` ma 9 zadań zamiast 16–17, w puli ziarna 3 ma 13
    (generator odrzuca zadania o zbyt mało zróżnicowanych wynikach). Komórka ma mimo to 50 zadań.
-7. Rozkład po zadaniach (naprawione i zepsute), rodzaje błędów kompilacji i kontrola na szerszych
-   wejściach (E03b) nie były zapowiedziane w karcie.
+7. Rozkład po zadaniach (naprawione i zepsute), różnice po pominięciu jednego szablonu, rodzaje błędów
+   kompilacji i kontrola na szerszych wejściach (E03b) nie były zapowiedziane w karcie.
 
 ### Co dalej
 

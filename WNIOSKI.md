@@ -39,19 +39,23 @@ Stan na 16.12.2026.
    (ziarna: +16,1, +15,9, +15,6), a na szablonach, których w danych treningowych nie było, +11,3.
    To pierwszy dodatni wynik samouczenia w projekcie. Dotyczy jednego modelu, trzech rodzin krótkich
    zadań i jednej rundy.
-7. **Przyrost bierze się ze sprawdzania.** (zmierzone, E03) Uczeń na tych samych zadaniach z próbami
-   niesprawdzonymi (poprawnych 52–57%) ma 59,5%: o 19,4 punktu mniej niż uczeń z weryfikatorem
-   i o 3,6 mniej niż model wyjściowy. Utrwala błędy nauczyciela: 25–55 odpowiedzi się nie kompiluje
-   (model wyjściowy 21, uczeń z weryfikatorem 1–8).
+7. **Przyrost bierze się z wyboru przez weryfikator, a nie z samego dostrojenia do postaci zadań.**
+   (zmierzone, E03) Uczeń na tylu samo zadaniach wylosowanych z całej puli, z próbą niesprawdzoną
+   (poprawnych 52–57%), ma 59,5%: o 19,4 punktu mniej niż uczeń z weryfikatorem i o 3,6 mniej niż
+   model wyjściowy. Utrwala błędy nauczyciela: 25–55 odpowiedzi się nie kompiluje (model wyjściowy 21,
+   uczeń z weryfikatorem 1–8). Wybór przez weryfikator to naraz poprawne odpowiedzi i zadania, które
+   model umiał rozwiązać; tych dwóch rzeczy E03 nie rozdziela.
 8. **Samouczenie wzmacnia to, co model czasem umie, a nowej umiejętności nie daje.** (zmierzone, E03,
    opis po szablonach) Największy zysk jest tam, gdzie model wyjściowy trafiał rzadko (7% → 81–88%).
    Szablon, którego nie rozwiązał w czterech próbach prawie nigdy, zostaje na 0–8%, choć uczeń na
    rozwiązaniach wzorcowych ma w nim 100%.
-9. **Uczeń na cudzych rozwiązaniach wkuwa szablony i gorzej się przenosi.** (zmierzone, E03) Na 450
-   rozwiązaniach wzorcowych: 95–98% na szablonach znanych, ale 43–58% na zarezerwowanych wobec 53,9%
-   modelu wyjściowego; uczeń z samouczenia jest tam o 14,6 punktu lepszy (przedział bez zera).
-   „Górna granica” jest górna tylko na zadaniach podobnych do treningowych. Dlaczego tak jest
-   (styl rozwiązań czy dobór zadań), nie sprawdzaliśmy.
+9. **Uczeń na cudzych rozwiązaniach jest „górną granicą” tylko na zadaniach podobnych do treningowych.**
+   (zmierzone, E03) Na 450 rozwiązaniach wzorcowych: 95–98% na szablonach znanych, ale 43–58% na
+   zarezerwowanych wobec 53,9% modelu wyjściowego. Uczeń z samouczenia jest tam o 14,6 punktu lepszy
+   (przedział bez zera; po pominięciu dowolnego jednego szablonu od +6,2 do +22,7). Czy uczeń na
+   wzorcach jest na nowych szablonach gorszy od modelu wyjściowego, nie wiemy: średnio −3,3 punktu,
+   ale po pominięciu jednego szablonu (odwracanie słów, 95% → 5%) wychodzi +7,5. Dlaczego przenosi się
+   gorzej niż uczeń z samouczenia (styl rozwiązań czy dobór zadań), nie sprawdzaliśmy.
 10. **Dwanaście ukrytych testów wystarcza do oceny odpowiedzi w stylu modelu, a zawodzi na odpowiedziach
     wyuczonych z cudzych wzorców.** (zmierzone, E03b) Na wejściach szerszych (29–600 na zadanie)
     odpada 0,8–1,4% przykładów samouczenia i najwyżej 1,2% przyjętych odpowiedzi modelu wyjściowego
@@ -115,13 +119,18 @@ Stan na 16.12.2026.
 12. **Obok grupy „bez weryfikatora” i „górnej granicy” liczymy, ile zadań uczeń naprawia, a ile psuje.**
     Sama różnica odsetków ukrywa, że uczeń bez weryfikatora w jednym ziarnie naprawił 30 zadań
     i zepsuł 84, a uczeń na wzorcach na nowych szablonach naprawia i psuje po 40–60.
-13. **Mac mini jest współdzielony także w nocy.** `bez-gemmy.sh` zdejmuje gemmę i wyłącza jej
+13. **Wniosek o grupie szablonów sprawdzamy, pomijając po kolei każdy szablon.** Dziewięć szablonów po
+    20 zadań to mało: jeden szablon z wynikiem 95% → 5% odwrócił znak średniej dla ucznia na wzorcach
+    (uwaga Codexa z 16.12.2026). Tak samo sprawdzamy, co dokładnie robi grupa kontrolna, w kodzie,
+    zanim opiszemy wynik: w pierwszej wersji wyniku E03 grupa bez weryfikatora była opisana jako
+    „te same zadania”, a losuje zadania z całej puli.
+14. **Mac mini jest współdzielony także w nocy.** `bez-gemmy.sh` zdejmuje gemmę i wyłącza jej
     odświeżanie, ale nie broni przed cudzym żądaniem do Ollamy: 16.12.2026 żądania z R620 (ok. 3:55
     i 5:57) i z laptopa wczytały gemmę w trakcie treningu i trzy razy zabiły przebieg błędem braku
     pamięci. Etapy na Macu puszczamy przez `zakwas/z-ponawianiem.sh` (czeka na ciszę w logu Ollamy,
     ponawia) i piszemy je tak, żeby pomijały zrobioną pracę. Nasze zdjęcie gemmy też komuś przerywa
     żądanie, więc dłuższe przebiegi trzeba z Damianem umawiać na konkretne godziny.
-14. **Po starcie etapu sprawdzamy log po kilku minutach, a czujka pilnuje także błędu.** Awaria ziaren
+15. **Po starcie etapu sprawdzamy log po kilku minutach, a czujka pilnuje także błędu.** Awaria ziaren
     2 i 3 leżała 10 minut niezauważona, bo czujka czekała tylko na linię „koniec”.
 
 ## Otwarte pytania
@@ -133,3 +142,8 @@ Stan na 16.12.2026.
 - Dlaczego uczeń na rozwiązaniach wzorcowych przenosi się na nowe szablony gorzej niż uczeń
   z samouczenia (hipoteza 4).
 - Czy wynik E03 zachodzi dla innego modelu i dla zadań dłuższych niż jedna metoda.
+- O ile uczeń z E03 przewyższa model wyjściowy, który na teście dostaje cztery próby i weryfikator.
+  Na pulach model wyjściowy rozwiązuje choć raz w 4 próbach 79–80% zadań, uczeń jedną odpowiedzią
+  82–88% zadań testu z tych samych szablonów, ale to różne zadania. Wystarczy samo generowanie.
+- Co w wyborze przez weryfikator działa: poprawność odpowiedzi czy dobór zadań, które model umiał
+  rozwiązać (uczeń na próbach niesprawdzonych, ale tylko z zadań obecnych w danych samouczenia).

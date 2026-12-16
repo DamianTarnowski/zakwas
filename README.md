@@ -27,7 +27,7 @@ Co zrobiliśmy i co wyszło (szczegóły i liczby w kartach, przebiegi w `dzienn
 | E1, uczeń jako nauczyciel | Pytanie główne projektu | Nie odbył się, bo pierwsza runda nie dawała przyrostu. |
 | E02, sprawdzalne kroki | Czy model uczy się liczenia pętli z bezbłędnych śladów; czy pomaga filtr kroków | Z bezbłędnych śladów +6,1 punktu (próg 10). Samouczenie −6,3 punktu. Filtra kroków nie było na czym sprawdzić. |
 | E03a, tempo uczenia | Które tempo uczenia wybrać przed E03 (zadania spoza testu) | 1e-5 zamiast 1e-4: 89 z 90 zadań wobec 61 z 90. |
-| E03, pisanie kodu | Jedna runda samouczenia, gdy model pisze metodę, a sprawdzają ją ukryte testy | **Efekt:** 79,0% wobec 63,1% modelu wyjściowego (+15,9 punktu, próg 5), na nowych szablonach +11,3. Bez weryfikatora 59,5%. Na rozwiązaniach wzorcowych 81,5%, ale na nowych szablonach gorzej niż model wyjściowy. |
+| E03, pisanie kodu | Jedna runda samouczenia, gdy model pisze metodę, a sprawdzają ją ukryte testy | **Efekt:** 79,0% wobec 63,1% modelu wyjściowego (+15,9 punktu, próg 5), na nowych szablonach +11,3. Bez weryfikatora 59,5%. Na rozwiązaniach wzorcowych 81,5%, ale bez przyrostu na nowych szablonach. |
 | E03b, szersze testy | Ile błędnych rozwiązań przepuszcza 12 ukrytych testów | 0,8–1,4% przykładów samouczenia (próg 2%). Rozstrzygnięcia E03 bez zmian. |
 | E04, uczeń jako nauczyciel w pisaniu kodu | Pytanie główne projektu: czy uczeń z E03 jest lepszym nauczycielem niż model wyjściowy | W toku od 16.12.2026. |
 

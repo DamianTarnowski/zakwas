@@ -109,4 +109,6 @@ Co widać poza progami:
 
 Odstępstwo: skrypt `zestawienie.py` powstał po części 1 i po ziarnie 2 E03, żeby różnice przy
 ostrzejszym sędzim liczył ten sam kod co kryterium E03 (`zakwas/porownanie.py`). Progi odczytu
-i sposób liczenia błędnie przyjętych są z karty.
+i sposób liczenia błędnie przyjętych są z karty. Liczby dla przykładów SW (5, 3 i 4) były najpierw
+policzone jednorazowo; po uwadze Codexa (`recenzje/2026-12-16-codex-wynik-e03.md`) liczy je ten skrypt
+i wychodzą te same.

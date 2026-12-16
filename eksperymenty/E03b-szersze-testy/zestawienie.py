@@ -3,8 +3,9 @@
 
     python3 kod/e03b-zestawienie.py [--czastkowe] [--json wyniki/E03b/zestawienie.json]
 
-Część 1: z plików wyniki/E03b/z<S>-pula.podsumowanie.json wypisuje, ile przyjętych prób M0 na pulach
-odpada na szerszych wejściach (wszystkie przyjęte próby i przykłady SW).
+Część 1: z plików wyniki/E03b/z<S>-pula.{podsumowanie.json,szerzej.jsonl} i ocen prób M0 wypisuje, ile
+przyjętych prób M0 na pulach odpada na szerszych wejściach (wszystkie przyjęte próby i przykłady SW,
+czyli pierwsza przyjęta próba każdego zadania).
 
 Część 2: dla M0 i uczniów E03 łączy oceny sędziego z karty (wyniki/E03/.../test-*.oceny.jsonl)
 z kontrolą na szerszych wejściach (wyniki/E03b/*-test-*.szerzej.jsonl). Przy ostrzejszym sędzim
@@ -75,8 +76,21 @@ def main():
         if not p.exists():
             continue
         d = json.load(open(p, encoding="utf-8"))
+        # Przykłady SW to pierwsza przyjęta próba każdego zadania (jak w zakwas/dane_kod.py).
+        szerzej = {(x["id"], x["proba"]): x["dobrze_szerzej"] for x in wczytaj(W / f"z{s}-pula.szerzej.jsonl")}
+        pierwsze = {}
+        for o in sorted(wczytaj(W03 / f"z{s}" / "pula-M0.proby.oceny.jsonl"), key=lambda o: o["proba"]):
+            if o["dobrze"]:
+                pierwsze.setdefault(o["id"], (o["id"], o["proba"]))
+        if set(pierwsze) != {x["id"] for x in wczytaj(W03 / f"z{s}" / "SW.dane.jsonl")}:
+            sys.exit(f"ziarno {s}: dane SW nie odpowiadają pierwszym przyjętym próbom M0")
+        d["przyklady_sw"] = len(pierwsze)
+        d["przyklady_sw_bledne_szerzej"] = sum(not szerzej[k] for k in pierwsze.values())
         wynik["czesc1"][f"z{s}"] = d
-        print(f"  ziarno {s}: " + json.dumps({k: v for k, v in d.items() if k != "szablony"}, ensure_ascii=False))
+        print(f"  ziarno {s}: przyjęte próby {d['przyjete']}, błędnie przyjęte {d['bledne_szerzej']} "
+              f"({100 * d['bledne_szerzej'] / d['przyjete']:.1f}%); przykłady SW {d['przyklady_sw']}, "
+              f"błędnie przyjęte {d['przyklady_sw_bledne_szerzej']} "
+              f"({100 * d['przyklady_sw_bledne_szerzej'] / d['przyklady_sw']:.1f}%); kategorie {d['kategorie']}")
 
     zadania = {c: {z["id"]: z for z in wczytaj(D / f"test-{c}.wzorce.jsonl")} for c in CZESCI}
     warstwy = [list(zadania[c]) for c in CZESCI]
