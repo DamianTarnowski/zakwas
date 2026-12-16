@@ -163,6 +163,10 @@ Stan na 16.12.2026.
 18. **Przy wyniku ledwie nad progiem podajemy, o ile go przekracza i co go obala.** W E04 średnia była
     o punkt nad progiem i o 0,7 nad odchyleniem między ziarnami, a jeden szablon decydował o przejściu
     progu. Samo „efekt dodatni” bez tych liczb byłoby mylące.
+19. **Budżet podajemy w liczbach zliczonych, a nie szacowanych.** `tokeny_przetworzone` w pomiarze
+    treningu to średnia długość przykładu razy liczba przykładów; pętla zlicza naprawdę `tokeny_straty`
+    (tokeny odpowiedzi). W E04 szacunek pokazywał różnicę 4,3%, a liczba zliczona 8,1% (uwaga Codexa,
+    zgłoszona już po E03 i przeze mnie wtedy niewdrożona).
 
 ## Otwarte pytania
 

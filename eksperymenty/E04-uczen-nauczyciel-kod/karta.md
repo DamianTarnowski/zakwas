@@ -177,8 +177,10 @@ na test 3 minuty.
 
 ## Wynik
 
-Dopisane 16.12.2026. Kod przebiegu: commit `0aa8775` (tor i analiza) oraz `f962242` (ponawianie etapu
-na Macu). Surowe odpowiedzi, dane treningowe, oceny i logi: R620 `/mnt/ssd/zakwas/wyniki/E04`, adaptery:
+Dopisane 16.12.2026; tego samego dnia poprawione po opinii Codexa
+(`recenzje/2026-12-16-codex-wynik-e04.md`): zastrzeżenie o tokenach treningu w ziarnie 3 (punkt 8)
+i sprawdzenie szablonu `napisy-1-co-k` (punkt 1). Liczby i rozstrzygnięcie bez zmian. Kod przebiegu:
+commit `0aa8775` (tor i analiza) oraz `f962242` (ponawianie etapu na Macu). Surowe odpowiedzi, dane treningowe, oceny i logi: R620 `/mnt/ssd/zakwas/wyniki/E04`, adaptery:
 Mac `~/zakwas/adaptery/e04-z{1,2,3}`, sumy kontrolne w `sumy.txt`. Zestawienie liczy `analiza.py`
 (`wyniki/E04/zestawienie.json` i `zestawienie.txt`), liczby opisowe `opis.py` (`wyniki/E04/opis.txt`).
 
@@ -193,6 +195,10 @@ zarezerwowanych średnio +3,9 punktu, ale przedział [−0,9; +8,7] obejmuje zer
 
 Zgodnie z kartą to przesłanka, a nie ustalony wynik: jedno uruchomienie trzech ziaren, na teście używanym
 drugi raz. Zanim w nią uwierzymy, trzeba ją powtórzyć na nowych ziarnach i nowym teście.
+
+Zastrzeżenie do równego budżetu: w ziarnie 3, które daje największą różnicę, U1 trenował na 8,1% większej
+liczbie tokenów odpowiedzi niż U0 (punkt 8 niżej). To więcej niż 5%, które zapowiedziałem jako granicę
+w odpowiedzi na opinię Codexa po E03.
 
 | Wariant | Test (540) | Znane (360) | Nowe (180) | Poziom 1 | Poziom 2 | Poziom 3 | Nie kompiluje się |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -236,6 +242,9 @@ Strata na końcu treningu: U0 0,07, U1 0,04–0,05. Każdy trening trwał 16–1
    odchylenia między ziarnami (3,3). Po pominięciu jednego szablonu (`napisy-1-co-k`, zarezerwowany)
    średnia na całym teście spada do +2,6, czyli pod próg; przy pomijaniu pozostałych zostaje między
    +3,4 a +5,2 (`opis.py`). Ziarno 1 daje +0,9, czyli tyle, ile zmienia sama pula (punkt 4).
+   Ukryte testy tego szablonu mają lukę (uwaga Codexa): przy dużym kroku napisy są za krótkie, żeby
+   odróżnić rozwiązanie ogólne od takiego, które bierze dwa znaki. Przyjęte odpowiedzi U1 w ziarnach
+   2 i 3 (11 i 20) obejrzałem: wszystkie są ogólną pętlą, więc luka tego wyniku nie tworzy.
 2. **Stała część efektu jest na szablonach znanych.** Tam U1 − U0 wynosi +4,4, +2,8 i +4,7 punktu
    (średnio +4,0, odchylenie 1,1, przedział [+2,1; +6,0]); naprawione i zepsute zadania U1 wobec U0:
    27 / 11, 19 / 9, 18 / 1. Na szablonach zarezerwowanych różnica skacze: −6,1, +5,0, +12,8
@@ -261,9 +270,12 @@ Strata na końcu treningu: U0 0,07, U1 0,04–0,05. Każdy trening trwał 16–1
    zarezerwowanych jest od niego lepszy o 14,1 punktu.
 7. **Dane od G1 są czystsze.** Wśród przykładów U0 na szerszych wejściach pada 1,6–2,5%, wśród
    przykładów U1 0,2–1,0%. W E03b dla M0 na pulach A było to 0,8–1,4%; na pulach B M0 wypada gorzej.
-8. **Budżet.** Tokeny treningu U1 wobec U0: −1,3%, +1,2%, +4,3%, czyli poniżej 5% zapowiedzianych
-   w odpowiedzi na opinię Codexa. Próby G1 to −1,9%, +4,6% i +10,6% tokenów wobec prób M0. Największy
-   efekt jest w ziarnie z największą różnicą w obu miarach; tych dwóch rzeczy E04 nie rozdziela.
+8. **Budżet.** Liczba kroków i przykładów na krok jest równa. Tokeny w tabeli wyżej to szacunek
+   (średnia długość przykładu razy liczba przykładów w treningu): U1 wobec U0 −1,3%, +1,2%, +4,3%.
+   Pętla treningu zlicza naprawdę tylko tokeny odpowiedzi, na których liczona jest strata: U0 70,5 /
+   68,0 / 70,4 tys., U1 67,9 / 69,4 / 76,1 tys., czyli −3,8%, +2,0% i +8,1%. W ziarnie 3 to więcej niż
+   5%. Próby G1 to −1,9%, +4,6% i +10,6% tokenów wobec prób M0. Największy efekt jest w ziarnie
+   z największą różnicą we wszystkich trzech miarach; tych rzeczy E04 nie rozdziela.
 9. **Ostrzejszy sędzia nie zmienia wyniku.** Po sprawdzeniu przyjętych odpowiedzi na szerszych wejściach
    (narzędzie z E03b) uczniowie tracą 0,2–1,0 punktu, a U1 − U0 wynosi +1,1, +3,1, +7,6, średnio +4,0,
    przedział [+1,9; +6,0] (`wyniki/E04/szerzej/zestawienie.txt`).
