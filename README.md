@@ -30,6 +30,7 @@ Co zrobiliśmy i co wyszło (szczegóły i liczby w kartach, przebiegi w `dzienn
 | E03, pisanie kodu | Jedna runda samouczenia, gdy model pisze metodę, a sprawdzają ją ukryte testy | **Efekt:** 79,0% wobec 63,1% modelu wyjściowego (+15,9 punktu, próg 5), na nowych szablonach +11,3. Bez weryfikatora 59,5%. Na rozwiązaniach wzorcowych 81,5%, ale bez przyrostu na nowych szablonach. |
 | E03b, szersze testy | Ile błędnych rozwiązań przepuszcza 12 ukrytych testów | 0,8–1,4% przykładów samouczenia (próg 2%). Rozstrzygnięcia E03 bez zmian. |
 | E04, uczeń jako nauczyciel w pisaniu kodu | Pytanie główne projektu: czy uczeń z E03 jest lepszym nauczycielem niż model wyjściowy | Efekt dodatni, mały i kruchy: uczeń ucznia 81,9% wobec 77,9% (+4,0 p.p. przy progu 3, ziarna +0,9 / +3,5 / +7,4). Bez potwierdzonego przeniesienia na nowe szablony. Przesłanka do powtórzenia. |
+| E05, powtórka E04 z kontrolą budżetu | Czy wynik E04 powtarza się na nowych ziarnach i nowym teście; czy dwie rundy dają więcej niż jedna z podwojonym budżetem; czy przewaga bierze się z rozwiązań, czy z zadań | W toku (karta z 16.12.2026) |
 
 15.12.2026, po E00b i E00c, Damian zamknął projekt wynikiem negatywnym: w badanym ustawieniu
 (Qwen2.5-Coder-1.5B w 4 bitach, LoRA, zadania „co wypisze program”) jedna runda samouczenia nie
@@ -49,7 +50,8 @@ nieco lepszym nauczycielem niż model wyjściowy (+4,0 punktu), głównie na sza
 Wynik wymaga powtórki na nowych ziarnach i nowym teście.
 
 - Karty: `eksperymenty/E00-rozruch`, `E00b-rozumowanie`, `E00c-krzywa`, `E02-sprawdzalne-kroki`,
-  `E03-pisanie-kodu`, `E03a-tempo-uczenia`, `E03b-szersze-testy`, `E04-uczen-nauczyciel-kod`.
+  `E03-pisanie-kodu`, `E03a-tempo-uczenia`, `E03b-szersze-testy`, `E04-uczen-nauczyciel-kod`,
+  `E05-powtorka-uczen-nauczyciel`.
   Zrecenzowany, nieuruchomiony szkic E1 na starych zadaniach: `eksperymenty/E01-uczen-nauczyciel`.
 - Pomysły na dalsze kierunki: `recenzje/2026-12-15-codex-kierunki-po-e1.md` z odpowiedzią prowadzącego.
 

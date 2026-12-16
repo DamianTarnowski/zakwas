@@ -7,6 +7,11 @@ różnych zadań pule mogą się pokrywać z pulami E03, E03a i E04 (sekcje „L
 Pierwsza wersja karty wymagała pełnej rozłączności i generator zadań na niej stanął. Test powstał
 za pierwszym razem i się nie zmienił (te same sumy kontrolne).
 
+Druga poprawka z 16.12.2026, po recenzji Gemini (`recenzje/2026-12-16-gemini-karta-e05.md`), także przed
+pierwszym przebiegiem modelu: w rozstrzygnięciu pytania 1 wynik odwrotny na całym teście ma pierwszeństwo
+przed 1b; pytania 2 i 3 dostały piąty warunek (przedział z losowania całych szablonów); pytanie 0 ma
+osobny wynik „powtórzony bez przeniesienia”; doszły zastrzeżenia o tokenach i pokryciu dla pytań 2 i 3.
+
 Eksperyment zaprojektował Claude (model z chmury), a mały model jest obiektem badania. W nazewnictwie
 konstytucji (punkty 2.4 i 9.9) to automatyzacja badań. O samodoskonaleniu wolno mówić tylko
 w odniesieniu do samej pętli: G1 powstaje z danych M0, a U1 z danych G1.
@@ -139,8 +144,10 @@ przedział średniej z losowania zadań testu nie obejmuje zera (10 000 losowań
 znanej i zarezerwowanej, stałe ziarno).
 
 - **Pytanie 0, G1 − M0 na całym teście, próg 5.** Wynik E03 uznajemy za powtórzony, gdy spełnione są
-  cztery warunki i średnia różnica na szablonach zarezerwowanych nie jest ujemna. To kryterium pytania 1
-  z karty E03.
+  cztery warunki. Karta E03 wymagała też, żeby średnia różnica na szablonach zarezerwowanych nie była
+  ujemna; tutaj przy czterech warunkach i ujemnej różnicy na zarezerwowanych zapisujemy „powtórzony bez
+  przeniesienia”, bo pytanie 0 sprawdza, czy środowisko działa jak w E03, a dziewięć szablonów ma duży
+  rozrzut. „Niepowtórzony” znaczy: cztery warunki niespełnione.
 - **Pytanie 1a, U1 − U0 na całym teście, próg 3.** Kryterium identyczne z kartą E04: cztery warunki
   i średnia różnica na szablonach zarezerwowanych nie ujemna.
 - **Pytanie 1b, U1 − U0 na szablonach znanych (360 zadań), próg 3.** Cztery warunki liczone na tej
@@ -148,16 +155,23 @@ znanej i zarezerwowanej, stałe ziarno).
   obejmuje zera. To hipoteza wyprowadzona z danych E04 i dlatego sprawdzana dopiero tutaj.
 - **Rozstrzygnięcie pytania 1:**
   - 1a spełnione: „wynik E04 powtórzony na całym teście” (z dopiskiem, czy 1b też);
-  - tylko 1b spełnione: „powtórzony tylko na szablonach znanych”;
-  - żadne, a cztery warunki zachodzą dla U0 − U1 na całym teście: „wynik odwrotny”;
+  - 1a niespełnione, a cztery warunki zachodzą dla U0 − U1 na całym teście: „wynik odwrotny na całym
+    teście” (z dopiskiem, jeśli 1b jest przy tym spełnione);
+  - inaczej, gdy 1b spełnione: „powtórzony tylko na szablonach znanych”;
   - inaczej: „niepowtórzony”. Wtedy piszemy, że nie wykazano, że uczeń jest lepszym nauczycielem w tym
     budżecie, i podajemy sześć różnic z E04 i E05 razem. Przesłanka z E04 przestaje być podstawą dalszych kart.
-- **Pytanie 2, U1 − D na całym teście, próg 3, w obie strony.** Cztery warunki dla U1 − D: „dwie rundy
-  lepsze niż jedna z podwojonym budżetem”. Cztery warunki dla D − U1: „jedna runda z podwojonym budżetem
+- **Pytania 2 i 3 mają pięć warunków:** cztery jak wyżej i piąty, że 95% przedział z losowania całych
+  szablonów (36 szablonów, warstwowo, 10 000 losowań) nie obejmuje zera. To nowe pytania, więc dostają
+  ostrzejsze kryterium od razu; pytanie 1a zostaje przy czterech, żeby było tym samym kryterium co w E04.
+- **Pytanie 2, U1 − D na całym teście, próg 3, w obie strony.** Pięć warunków dla U1 − D: „dwie rundy
+  lepsze niż jedna z podwojonym budżetem”. Pięć warunków dla D − U1: „jedna runda z podwojonym budżetem
   lepsza”. Inaczej: „nie wykazano różnicy”.
-- **Pytanie 3, U1w − U0 na całym teście, próg 3, w obie strony.** Cztery warunki dla U1w − U0:
+- **Pytanie 3, U1w − U0 na całym teście, próg 3, w obie strony.** Pięć warunków dla U1w − U0:
   „rozwiązania G1 uczą lepiej przy tych samych zadaniach”. Dla U0 − U1w: „uczą gorzej”. Inaczej:
   „nie wykazano różnicy”.
+- Zastrzeżenia zapisywane przy rozstrzygnięciu pytań 2 i 3, jeśli zajdą w którymś ziarnie: zliczone
+  tokeny odpowiedzi w treningach G1 i U1 razem różnią się od D o ponad 5% (pytanie 2); zliczone tokeny
+  U1w różnią się od U0 o ponad 5% albo U1w ma mniej niż 95% zadań U0 (pytanie 3).
 - Pytania 0 i 1 wymagają kompletu części 1 (G1, U0, U1 w trzech ziarnach), pytania 2 i 3 kompletu
   części 2 (D i U1w w trzech ziarnach). Bez kompletu pytanie zostaje bez rozstrzygnięcia.
 
@@ -187,8 +201,8 @@ Opisowo, bez rozstrzygania (zapowiedziane tutaj, żeby nie były dopisywane po f
   nauczyciela. To wynik, którego konstytucja się spodziewa: przyrost bez przyspieszenia.
 - Pytanie 1 niepowtórzone: wynik E04 był przypadkiem w granicach rozrzutu ziaren. Zostaje wynik E03
   (jedna runda działa), o ile powtórzy się pytanie 0.
-- Pytanie 0 niepowtórzone: środowisko nie odtwarza E03 na nowych zadaniach; wtedy żadnego z pozostałych
-  pytań nie da się uczciwie odczytać i w wyniku piszemy to wprost.
+- Pytanie 0 niepowtórzone (cztery warunki niespełnione): środowisko nie odtwarza E03 na nowych
+  zadaniach; wtedy żadnego z pozostałych pytań nie da się uczciwie odczytać i w wyniku piszemy to wprost.
 - Pytanie 3 mówi, gdzie szukać dalej: w jakości rozwiązań nauczyciela czy w liczbie zadań, które umie
   rozwiązać.
 

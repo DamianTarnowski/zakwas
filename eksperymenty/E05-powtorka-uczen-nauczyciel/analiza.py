@@ -120,19 +120,31 @@ def porownaj_czesc(nazwa, pary, ids, szablon_zadania, prog, rozstrzygaj):
             "przedzial95_po_szablonach": [round(slo, 1), round(shi, 1)], "prog": prog, "warunki": warunki, "efekt": efekt}
 
 
-def w_obie_strony(nazwa, a, b, para, warstwy, komplet):
-    """Pytanie symetryczne: efekt dla a − b, dla b − a albo brak różnicy do wykazania."""
+def w_obie_strony(nazwa, a, b, para, warstwy, komplet, po_szablonach):
+    """Pytanie symetryczne: efekt dla a − b, dla b − a albo brak różnicy do wykazania.
+    Piąty warunek: 95% przedział z losowania całych szablonów (cały test) nie obejmuje zera."""
+    def piaty(x):
+        ok = x["po_szablonach"]["caly_test"][0] > 0
+        x["warunki"]["przedzial_po_szablonach_bez_zera"] = ok
+        print(f"  {'tak' if ok else 'NIE':3s}  przedzial_po_szablonach_bez_zera")
+        if not ok:
+            x["efekt"] = False
+            print("  => brak efektu: przedział z losowania całych szablonów obejmuje zero")
+        return ok
+
     w = porownaj(f"{nazwa} ({a} − {b})", para(a, b), warstwy, PROG, komplet)
+    w["po_szablonach"] = po_szablonach(a, b)
     wynik = {f"{a}_minus_{b}": w}
     if not komplet:
         return wynik, None
     if w["efekt"]:
-        return wynik, f"{a} lepszy niż {b}"
+        return wynik, f"{a} lepszy niż {b}" if piaty(w) else "nie wykazano różnicy (cztery warunki spełnione, przedział z losowania szablonów obejmuje zero)"
     if w["srednia"] < 0:
         o = porownaj(f"{nazwa}, sprawdzenie odwrotne ({b} − {a})", para(b, a), warstwy, PROG, True)
+        o["po_szablonach"] = po_szablonach(b, a)
         wynik[f"{b}_minus_{a}"] = o
         if o["efekt"]:
-            return wynik, f"{b} lepszy niż {a}"
+            return wynik, f"{b} lepszy niż {a}" if piaty(o) else "nie wykazano różnicy (cztery warunki spełnione w stronę odwrotną, przedział z losowania szablonów obejmuje zero)"
     return wynik, "nie wykazano różnicy"
 
 
@@ -245,6 +257,19 @@ def main():
             r = 100 * (t1["tokeny_straty"] - t0["tokeny_straty"]) / t0["tokeny_straty"]
             opis["tokeny_U1_wobec_U0_proc"] = round(r, 1)
             print(f"    tokeny odpowiedzi w treningu U1 wobec U0: {r:+.1f}%" + ("  (ponad 5%: zastrzeżenie do równego budżetu)" if abs(r) > 5 else ""))
+        ts = lambda u: (opis.get(u, {}).get("trening") or {}).get("tokeny_straty")
+        if ts("U1w") and ts("U0"):
+            r = 100 * (ts("U1w") - ts("U0")) / ts("U0")
+            opis["tokeny_U1w_wobec_U0_proc"] = round(r, 1)
+            print(f"    tokeny odpowiedzi w treningu U1w wobec U0: {r:+.1f}%" + ("  (ponad 5%: zastrzeżenie do pytania 3)" if abs(r) > 5 else ""))
+        if ts("G1") and ts("U1") and ts("D"):
+            r = 100 * (ts("G1") + ts("U1") - ts("D")) / ts("D")
+            opis["tokeny_U1_i_G1_wobec_D_proc"] = round(r, 1)
+            print(f"    tokeny odpowiedzi w treningach G1 i U1 razem wobec D: {r:+.1f}%" + ("  (ponad 5%: zastrzeżenie do pytania 2)" if abs(r) > 5 else ""))
+        if "U1w" in opis and "U0" in opis and opis["U0"]["przykladow"]:
+            pok = 100 * opis["U1w"]["przykladow"] / opis["U0"]["przykladow"]
+            opis["U1w_pokrycie_U0_proc"] = round(pok, 1)
+            print(f"    U1w ma {pok:.1f}% zadań U0" + ("  (poniżej 95%: zastrzeżenie do pytania 3)" if pok < 95 else ""))
         nauczyciele[s] = opis
     if len(przepisy) > 1 or len(kroki_bazowe) > 1:
         sys.exit(f"treningi nie mają tego samego przepisu (model, wsad, tempo, LoRA, warstwy) albo liczby kroków: {sorted(przepisy)}, {sorted(kroki_bazowe)}")
@@ -321,9 +346,9 @@ def main():
 
     # Pytanie 0: powtórka E03.
     p0 = porownaj("Pytanie 0: G1 − M0 (powtórka E03: runda samouczenia z weryfikatorem)", para("G1", "M0"), warstwy, PROG_E03, komplet1)
-    if p0["efekt"] and p0["na_szablonach_nowych"] < 0:
-        p0["efekt"] = False
-        print("  => brak efektu: średnia różnica na szablonach zarezerwowanych jest ujemna (dodatkowy warunek z karty)")
+    p0_bez_przeniesienia = bool(p0["efekt"]) and p0["na_szablonach_nowych"] < 0
+    if p0_bez_przeniesienia:
+        print("  uwaga: średnia różnica na szablonach zarezerwowanych jest ujemna (w E03 było to warunkiem efektu)")
     p0["po_szablonach"] = po_szablonach_przedzial("G1", "M0", gotowe1)
     werdykt["p0_G1_minus_M0"] = p0
 
@@ -350,28 +375,30 @@ def main():
     if komplet1:
         if p1a["efekt"]:
             r1 = "powtórzony na całym teście" + (" i na szablonach znanych" if p1b["efekt"] else "; na samych szablonach znanych kryterium niespełnione")
+        elif odwrotny:
+            r1 = "wynik odwrotny na całym teście: uczeń stałego nauczyciela lepszy" + ("; na samych szablonach znanych kryterium 1b spełnione" if p1b["efekt"] else "")
         elif p1b["efekt"]:
             r1 = "powtórzony tylko na szablonach znanych"
-        elif odwrotny:
-            r1 = "wynik odwrotny: uczeń stałego nauczyciela lepszy"
         else:
             r1 = "niepowtórzony"
-        werdykt["rozstrzygniecie_p0"] = "powtórzony" if p0["efekt"] else "niepowtórzony"
+        werdykt["rozstrzygniecie_p0"] = ("powtórzony bez przeniesienia (na szablonach zarezerwowanych różnica ujemna)" if p0_bez_przeniesienia
+                                         else "powtórzony" if p0["efekt"] else "niepowtórzony")
         werdykt["rozstrzygniecie_p1"] = r1
         print(f"\nROZSTRZYGNIĘCIE pytania 0 (wynik E03): {werdykt['rozstrzygniecie_p0']}")
         print(f"ROZSTRZYGNIĘCIE pytania 1 (wynik E04): {r1}")
+        if not p0["efekt"]:
+            print("  UWAGA: pytanie 0 niepowtórzone — środowisko nie odtwarza E03, więc pozostałych rozstrzygnięć nie da się uczciwie odczytać (karta, „Co z wyniku wynika”)")
 
     # Część 2.
     if gotowe2:
         if not komplet2:
             print(f"\nczęść 2: gotowe ziarna {gotowe2} z {ZIARNA} — zestawienie cząstkowe")
         para2 = para_dla(gotowe2)
-        w2, r2 = w_obie_strony("Pytanie 2: dwie rundy wobec jednej rundy z podwojonym budżetem", "U1", "D", para2, warstwy, komplet2)
-        w2["po_szablonach"] = po_szablonach_przedzial("U1", "D", gotowe2)
+        szabl2 = lambda a, b: po_szablonach_przedzial(a, b, gotowe2)
+        w2, r2 = w_obie_strony("Pytanie 2: dwie rundy wobec jednej rundy z podwojonym budżetem", "U1", "D", para2, warstwy, komplet2, szabl2)
         w2["bez_jednego_szablonu"] = wrazliwosc("U1", "D", gotowe2, list(wszystkie), "cały test")
         w2["naprawione_zepsute"] = naprawione("U1", "D", gotowe2)
-        w3, r3 = w_obie_strony("Pytanie 3: te same zadania, rozwiązania G1 zamiast M0", "U1w", "U0", para2, warstwy, komplet2)
-        w3["po_szablonach"] = po_szablonach_przedzial("U1w", "U0", gotowe2)
+        w3, r3 = w_obie_strony("Pytanie 3: te same zadania, rozwiązania G1 zamiast M0", "U1w", "U0", para2, warstwy, komplet2, szabl2)
         w3["bez_jednego_szablonu"] = wrazliwosc("U1w", "U0", gotowe2, list(wszystkie), "cały test")
         w3["naprawione_zepsute"] = naprawione("U1w", "U0", gotowe2)
         werdykt["p2_U1_D"], werdykt["p3_U1w_U0"] = w2, w3
@@ -379,6 +406,19 @@ def main():
             werdykt["rozstrzygniecie_p2"], werdykt["rozstrzygniecie_p3"] = r2, r3
             print(f"\nROZSTRZYGNIĘCIE pytania 2 (równy budżet całej linii): {r2}")
             print(f"ROZSTRZYGNIĘCIE pytania 3 (jakość rozwiązań przy tych samych zadaniach): {r3}")
+            zastrz = {"p2": [], "p3": []}
+            for s in gotowe2:
+                n = nauczyciele[s]
+                if abs(n.get("tokeny_U1_i_G1_wobec_D_proc", 0)) > 5:
+                    zastrz["p2"].append(f"ziarno {s}: tokeny odpowiedzi w treningach G1 i U1 razem wobec D {n['tokeny_U1_i_G1_wobec_D_proc']:+.1f}%")
+                if abs(n.get("tokeny_U1w_wobec_U0_proc", 0)) > 5:
+                    zastrz["p3"].append(f"ziarno {s}: tokeny odpowiedzi w treningu U1w wobec U0 {n['tokeny_U1w_wobec_U0_proc']:+.1f}%")
+                if n.get("U1w_pokrycie_U0_proc", 100) < 95:
+                    zastrz["p3"].append(f"ziarno {s}: U1w ma tylko {n['U1w_pokrycie_U0_proc']:.1f}% zadań U0 (poniżej 95%: różnica w doborze zadań)")
+            werdykt["zastrzezenia_p2"], werdykt["zastrzezenia_p3"] = zastrz["p2"], zastrz["p3"]
+            for k in ("p2", "p3"):
+                for z in zastrz[k]:
+                    print(f"  zastrzeżenie do pytania {k[1]}: {z}")
     else:
         print("\nczęść 2 (D, U1w) nie ma jeszcze żadnego pełnego ziarna")
 

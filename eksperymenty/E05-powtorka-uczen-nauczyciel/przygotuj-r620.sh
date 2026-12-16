@@ -45,7 +45,6 @@ gen 9501 "$TEST_ZNANE_NA_KOMORKE" test-znane tmp/e05-test-znane.jsonl $WYKLUCZ
 gen 9502 "$TEST_NOWE_NA_KOMORKE" test-nowe tmp/e05-test-nowe.jsonl $WYKLUCZ
 wz tmp/e05-test-znane.jsonl "$TEST_ZNANE_NA_KOMORKE" test-znane
 wz tmp/e05-test-nowe.jsonl "$TEST_NOWE_NA_KOMORKE" test-nowe
-WYKLUCZ="$WYKLUCZ --wyklucz tmp/e05-test-znane.jsonl --wyklucz tmp/e05-test-nowe.jsonl"
 
 # Pule A i B: po jednej na ziarno, rozłączne z nowym testem (także z zadaniami wygenerowanymi dla testu,
 # ale do niego niewybranymi), z testem E03 i ze sobą. Z wcześniejszych pul E05 wykluczamy zadania wybrane,

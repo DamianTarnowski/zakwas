@@ -146,3 +146,14 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   sprawdzone ostrzejszym sędzią z E03b. Uczniowie tracą 0,2–1,0 p.p.; U1 − U0 = +1,1 / +3,1 / +7,6,
   średnio +4,0. Na szablonach znanych +4,4 / +2,8 / +4,7 (sędzia z karty), na zarezerwowanych
   −6,1 / +5,0 / +12,8. Pliki: `wyniki/E04/szerzej/`.
+- 16.12.2026 — E05, przygotowanie danych na R620 (`e05-przygotuj-r620.sh`). Pierwsze podejście stanęło
+  na generatorze („za mało różnych zadań: tablice poziom 1”): pełna rozłączność pul z zadaniami E03, E03a
+  i E04 jest niemożliwa, bo osiem szablonów ma po 190–380 różnych zadań. Karta poprawiona przed
+  przebiegiem modelu: w tych ośmiu szablonach pule mogą powtarzać dawne zadania (88–113 z 450 na pulę),
+  w pozostałych 19 są rozłączne. Test (360 + 180 zadań, ziarna 9501 i 9502) powstał za pierwszym razem
+  i ma te same sumy po obu podejściach; 0 zadań wspólnych z E03, E03a, E04; kontrola przecieku danych UG
+  z E03 wobec nowego testu: 0 wspólnych. Dane: `/mnt/ssd/zakwas/dane/e05` (sumy w `sumy.txt`).
+- 16.12.2026 — E05, test programu `analiza.py` i nowych trybów `dane_kod.py` (`polacz`, `--tylko-z`) na
+  plikach E03 i E04 podstawionych pod warianty E05 (bez modelu; to nie wynik): kod 0, rozstrzygnięcia
+  pytań 0 i 1 zgodne z E03 i E04, stary tryb `z-prob` daje pliki identyczne z E04. Recenzja Gemini przed
+  startem: `recenzje/2026-12-16-gemini-karta-e05.md` (5 z 9 uwag przyjętych, poprawki w karcie i analizie).
