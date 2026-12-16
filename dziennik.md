@@ -187,3 +187,16 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   nowe 55,0%), U1 81,7% (znane 90,3%, nowe 64,4%). U1 − U0 = +5,7 (znane +3,9, nowe +9,4). Tokeny
   odpowiedzi w treningu U1 wobec U0: +4,3%. Wyniki: `/mnt/ssd/zakwas/wyniki/E05/z5`, adaptery Mac
   `~/zakwas/adaptery/e05-z5/{U0,U1}`.
+- 16.12.2026 — E05, etap `ucz`, ziarno 6 (Mac 16:10–16:50, jedno podejście): U0 74,6% (znane 81,9%,
+  nowe 60,0%), U1 82,0% (znane 88,6%, nowe 68,9%). U1 − U0 = +7,4 (znane +6,7, nowe +8,9). Tokeny
+  odpowiedzi w treningu U1 wobec U0: +6,9% (ponad próg 5%). Wyniki: `/mnt/ssd/zakwas/wyniki/E05/z6`,
+  adaptery Mac `~/zakwas/adaptery/e05-z6/{U0,U1}`.
+- 16.12.2026 — E05, część 1, zestawienie (`e05-analiza.py`, kod 0; `wyniki/E05/zestawienie-czesc1.{txt,json}`).
+  Pytanie 0: G1 − M0 = +18,1 / +20,9 / +15,4, średnia +18,1 (próg 5), przedział [+14,7; +21,7], na
+  zarezerwowanych +10,7 — powtórzony. Pytanie 1a: U1 − U0 = +5,2 / +5,7 / +7,4, średnia +6,1 (próg 3),
+  odchylenie 1,2, przedział [+4,2; +8,0], na zarezerwowanych +10,6 [+6,3; +14,8], przedział z losowania
+  szablonów [+2,5; +9,9]. Pytanie 1b (szablony znane): +1,1 / +3,9 / +6,7, średnia +3,9, przedział po
+  zadaniach [+2,0; +5,8], po szablonach [+0,4; +8,0]. Rozstrzygnięcie pytania 1: powtórzony na całym
+  teście i na szablonach znanych. Zastrzeżenie z karty: tokeny odpowiedzi w treningu U1 wobec U0 +5,6%,
+  +4,3%, +6,9% (dwa ziarna ponad 5%). Czas Maca części 1: 11:18–16:50 (5 h 32 min z przerwaniami
+  w ziarnie 5; limit 6,5 h). Część 2 (D, U1w) ruszyła 16:50.
