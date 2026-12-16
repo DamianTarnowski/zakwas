@@ -205,3 +205,8 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   U1w − U0 = −1,3, U1 − U1w = +6,5, D − U0 = −2,0. Tokeny odpowiedzi: G1 + U1 wobec D +1,9%, U1w wobec U0
   +0,6%; U1w ma 98,3% zadań U0. Wyniki: `/mnt/ssd/zakwas/wyniki/E05/z4`, adaptery Mac
   `~/zakwas/adaptery/e05-z4/{D,U1w}`.
+- 16.12.2026 — E05, etap `dodatki`, ziarno 5 (Mac 17:50–18:52, jedno podejście): D 83,0% (znane 90,6%,
+  nowe 67,8%), U1w 82,2% (znane 86,4%, nowe 73,9%). U1 − D = −1,3, U1w − U0 = +6,3, U1 − U1w = −0,6,
+  D − U0 = +7,0. Znaki odwrotne niż w ziarnie 4 (tam +7,2, −1,3, +6,5, −2,0), więc pytania 2 i 3 nie
+  spełnią warunku „ten sam znak w każdym ziarnie” bez względu na ziarno 6. Wyniki:
+  `/mnt/ssd/zakwas/wyniki/E05/z5`, adaptery Mac `~/zakwas/adaptery/e05-z5/{D,U1w}`.
