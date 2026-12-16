@@ -92,3 +92,11 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   prób nie ma (adaptery bez znacznika `gotowe`). Od 4:09 ziarna idą przez nowy `zakwas/z-ponawianiem.sh`:
   czeka 3 minuty ciszy w logu Ollamy i ponawia przerwany etap. Logi: Mac
   `~/zakwas/log/e03-z{2,3}.proba1-brak-pamieci.log`.
+- 16.12.2026 — E03, ziarno 2 (58 minut na Macu, druga próba, bez ponowień; 4:09–5:07): SW 79,1%
+  (427 z 540), BW 53,1% (287), UG 81,9% (442) wobec M0 63,1%. Różnice: SW − M0 +15,9 punktu, SW − BW
+  +25,9, UG − M0 +18,7. Na szablonach zarezerwowanych: SW 61,1%, BW 46,7%, UG 50,6% wobec M0 53,9%
+  (UG na szablonach znanych 97,5%). Uczeń bez weryfikatora wypadł o 10 punktów gorzej niż model
+  wyjściowy. Treningi: SW 184 tys. tokenów, BW 187 tys., UG 192 tys.; po 16–17 minut. E03b, część 2
+  dla ziarna 2 (R620): błędnie przyjętych SW 5 z 427, BW 2 z 287, UG 13 z 442 (wszystkie 13 na
+  szablonach zarezerwowanych). Dane: R620 `/mnt/ssd/zakwas/wyniki/E03/z2` i `wyniki/E03b`, adaptery:
+  Mac `~/zakwas/adaptery/e03-z2`.
