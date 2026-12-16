@@ -70,3 +70,8 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   i 24 odpowiedzi, które się nie kompilują; 3e-5: 85; 1e-5: 89. Według reguły z karty E03 idzie
   z tempem 1e-5. Dane: R620 `/mnt/ssd/zakwas/wyniki/E03a`, adaptery: Mac `~/zakwas/adaptery/e03a-lr*`,
   sumy w `eksperymenty/E03a-tempo-uczenia/sumy.txt`.
+- 16.12.2026 — E03, M0 na teście i próby M0 na pulach (32 minuty na Macu): M0 rozwiązuje 63,1% testu
+  (341 z 540; szablony znane 67,8%, zarezerwowane 53,9%), w pasmie 15–80% z karty. Pule: pojedyncza
+  próba 54,6%, 55,1% i 53,9%; choć raz w 4 próbach 78,7%, 80,4% i 79,3%. Dane samouczenia: SW 354,
+  362 i 357 przykładów, BW tyle samo (poprawnych 200, 194 i 186). Dane: R620
+  `/mnt/ssd/zakwas/wyniki/E03/m0` i `z1`–`z3`.
