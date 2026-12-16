@@ -3,6 +3,7 @@
 
     sprawdz.py wzorce --zadania Z.jsonl --na-komorke N --out W.jsonl [--dla-maca M.jsonl]
     sprawdz.py ocen   --wzorce W.jsonl --odp ODP.jsonl --out OCENY.jsonl [--json P.json]
+    sprawdz.py szerzej --wzorce W.jsonl --odp ODP.jsonl --oceny OCENY.jsonl --out SZERZEJ.jsonl [--json P.json]
 
 wzorce: uruchamia rozwiązania wzorcowe na wejściach testowych i dopisuje pole „oczekiwane”. Zadanie
         odpada, gdy wzorzec się nie kompiluje, rzuca wyjątek albo daje mniej niż MIN_ROZNYCH różnych
@@ -15,6 +16,9 @@ ocen:   z każdej odpowiedzi modelu wycina kod (pierwszy blok ``` albo cały tek
         oczekiwanym. Pozostałe kategorie: kompilacja, sygnatura, niedozwolone (typ spoza listy),
         wyjatek (metoda rzuciła wyjątek na którymś wejściu), zly-wynik, czas (przekroczony limit),
         awaria (proces padł). Błąd samego sprawdzacza zatrzymuje ocenę.
+szerzej: odpowiedzi, które przeszły ukryte testy, uruchamia jeszcze raz na szerszym zestawie wejść
+        (zakwas/szersze.py) i porównuje z rozwiązaniem wzorcowym na tych samych wejściach. Mierzy, ile
+        zaakceptowanych odpowiedzi jest błędnych poza 12 testami (od E03b).
 
 Kod uruchamia sprawdzacz (zakwas/sprawdzacz, C#) w piaskownicy bwrap: bez sieci, bez katalogów
 domowych i dysków z danymi, system plików tylko do odczytu, osobna przestrzeń procesów. Każdy
@@ -40,6 +44,7 @@ MIN_ROZNYCH = 3      # wzorzec musi dawać co najmniej tyle różnych wyników n
 ROBOTNIKOW = 16
 LIMIT_S = 10.0       # na jedną odpowiedź (wszystkie jej testy)
 LIMIT_STARTU_S = 120.0
+LIMIT_SZERZEJ_S = 60.0  # na jedną odpowiedź przy kilkuset wejściach
 PAMIEC = "0x20000000"  # 512 MB sterty na proces
 
 BWRAP = [
@@ -107,7 +112,7 @@ class Robotnik:
         self.p.stdout.close()
 
 
-def uruchom(prace, robotnikow=ROBOTNIKOW):
+def uruchom(prace, robotnikow=ROBOTNIKOW, limit=LIMIT_S):
     """prace: słowniki z polami klucz, kod, param, zwraca, wejscia. Zwraca {klucz: wynik sprawdzacza}."""
     kolejka = queue.Queue()
     for p in prace:
@@ -124,7 +129,7 @@ def uruchom(prace, robotnikow=ROBOTNIKOW):
                     break
                 if rob is None:
                     rob = Robotnik()
-                stan, odp = rob.wyslij(praca, LIMIT_S)
+                stan, odp = rob.wyslij(praca, limit)
                 if stan == "ok":
                     if odp["werdykt"] == "blad-sprawdzacza":
                         raise RuntimeError(f"błąd sprawdzacza przy pracy {praca['klucz']}: {odp['szczegol'][:300]}")
@@ -266,6 +271,58 @@ def ocen(args):
             json.dump(podsumowanie, f, ensure_ascii=False, indent=1)
 
 
+def szerzej(args):
+    from szersze import szersze_wejscia
+    zadania = {z["id"]: z for z in wczytaj(args.wzorce)}
+    oceny = {(o["id"], o["proba"]): o["dobrze"] for o in wczytaj(args.oceny)}
+    przyjete = [o for o in wczytaj(args.odp) if oceny[(o["id"], o["proba"])]]
+    wejscia = {i: szersze_wejscia(zadania[i]) for i in sorted({o["id"] for o in przyjete})}
+    # Wyniki wzorcowe na szerszych wejściach; wejście, na którym wzorzec rzuca wyjątek, nie bierze udziału.
+    wz = uruchom([{"klucz": i, "kod": zadania[i]["wzorzec_kod"], "param": zadania[i]["param"], "zwraca": zadania[i]["zwraca"], "wejscia": w}
+                  for i, w in wejscia.items()], limit=LIMIT_SZERZEJ_S)
+    for i in list(wejscia):
+        if wz[i]["werdykt"] != "ok":
+            sys.exit(f"wzorzec zadania {i} na szerszych wejściach: {wz[i]['werdykt']} {wz[i]['szczegol'][:200]}")
+        dobre = [k for k, x in enumerate(wz[i]["wyniki"]) if not x.startswith("!")]
+        wejscia[i] = [wejscia[i][k] for k in dobre]
+        wz[i] = [wz[i]["wyniki"][k] for k in dobre]
+    prace, klucze = {}, []
+    for o in przyjete:
+        z = zadania[o["id"]]
+        kod = wytnij_kod(o["tekst"])
+        klucz = hashlib.sha256((o["id"] + "\0" + kod).encode()).hexdigest()
+        klucze.append(klucz)
+        prace.setdefault(klucz, {"klucz": klucz, "kod": kod, "param": z["param"], "zwraca": z["zwraca"], "wejscia": wejscia[o["id"]]})
+    wyniki = uruchom(list(prace.values()), limit=LIMIT_SZERZEJ_S)
+    rekordy, kategorie = [], collections.Counter()
+    po_szablonach = collections.defaultdict(lambda: [0, 0])
+    for o, klucz in zip(przyjete, klucze):
+        w, oczekiwane = wyniki[klucz], wz[o["id"]]
+        rekord = {"id": o["id"], "proba": o["proba"], "wejsc": len(oczekiwane)}
+        if w["werdykt"] != "ok":
+            rekord.update(dobrze_szerzej=False, kategoria=w["werdykt"])
+        elif w["wyniki"] == oczekiwane:
+            rekord.update(dobrze_szerzej=True, kategoria="dobrze")
+        else:
+            k = next(k for k, (a, b) in enumerate(zip(w["wyniki"], oczekiwane)) if a != b)
+            rekord.update(dobrze_szerzej=False, kategoria="inny-wynik", rozni_sie_na=sum(a != b for a, b in zip(w["wyniki"], oczekiwane)),
+                          przyklad={"wejscie": wejscia[o["id"]][k][0], "wzorzec": oczekiwane[k][:80], "odpowiedz": w["wyniki"][k][:80]})
+        rekordy.append(rekord)
+        kategorie[rekord["kategoria"]] += 1
+        s = po_szablonach[zadania[o["id"]]["szablon"]]
+        s[0] += 1
+        s[1] += not rekord["dobrze_szerzej"]
+    zapisz(rekordy, args.out)
+    zle = sum(not x["dobrze_szerzej"] for x in rekordy)
+    print(f"odpowiedzi przyjętych przez 12 testów: {len(rekordy)}; błędnych na szerszych wejściach: {zle} "
+          f"({100 * zle / max(1, len(rekordy)):.1f}%); kategorie: {dict(kategorie.most_common())}")
+    print("  szablony z błędnie przyjętymi:", {n: f"{b}/{a}" for n, (a, b) in sorted(po_szablonach.items()) if b})
+    if args.json:
+        with open(args.json, "w", encoding="utf-8") as f:
+            json.dump({"przyjete": len(rekordy), "bledne_szerzej": zle, "kategorie": dict(kategorie),
+                       "szablony": {n: {"przyjete": a, "bledne_szerzej": b} for n, (a, b) in sorted(po_szablonach.items())}}, f, ensure_ascii=False, indent=1)
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="tryb", required=True)
@@ -281,6 +338,13 @@ def main():
     o.add_argument("--out", required=True)
     o.add_argument("--json")
     o.set_defaults(f=ocen)
+    s = sub.add_parser("szerzej")
+    s.add_argument("--wzorce", required=True)
+    s.add_argument("--odp", required=True)
+    s.add_argument("--oceny", required=True)
+    s.add_argument("--out", required=True)
+    s.add_argument("--json")
+    s.set_defaults(f=szerzej)
     args = ap.parse_args()
     args.f(args)
 
