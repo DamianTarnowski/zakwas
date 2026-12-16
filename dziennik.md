@@ -157,3 +157,8 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   plikach E03 i E04 podstawionych pod warianty E05 (bez modelu; to nie wynik): kod 0, rozstrzygnięcia
   pytań 0 i 1 zgodne z E03 i E04, stary tryb `z-prob` daje pliki identyczne z E04. Recenzja Gemini przed
   startem: `recenzje/2026-12-16-gemini-karta-e05.md` (5 z 9 uwag przyjętych, poprawki w karcie i analizie).
+- 16.12.2026 — E05, etap `start` (Mac 11:18–12:00, jedno podejście): M0 na nowym teście 60,4% (znane
+  63,9%, nowe 53,3%); adaptery UG z E03 na nowym teście 80,2 / 79,4 / 85,0% (nowe 41,7 / 43,9 / 60,6%).
+  Próby M0 na pulach A (4 na zadanie, temp. 0,8): pojedyncza próba 55,4 / 54,6 / 54,3%, zadania
+  rozwiązane choć raz 80,7 / 78,9 / 79,6%; dane G1: 363 / 355 / 358 przykładów. Wyniki:
+  `/mnt/ssd/zakwas/wyniki/E05/{m0,ug1,ug2,ug3,z4,z5,z6}`, log `wyniki/E05/log/po-starcie.log`.
