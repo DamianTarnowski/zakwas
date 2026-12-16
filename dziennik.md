@@ -183,3 +183,7 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   (znane 90,0%, nowe 64,4%), U1 86,7% (znane 91,1%, nowe 77,8%). U1 − U0 = +5,2 (znane +1,1, nowe +13,4).
   Tokeny odpowiedzi zliczone w treningu: U0 68,8 tys., U1 72,7 tys. (+5,6%, ponad próg 5% z karty).
   Wyniki: `/mnt/ssd/zakwas/wyniki/E05/z4`, adaptery Mac `~/zakwas/adaptery/e05-z4/{U0,U1}`.
+- 16.12.2026 — E05, etap `ucz`, ziarno 5 (Mac 15:31–16:10, jedno podejście): U0 75,9% (znane 86,4%,
+  nowe 55,0%), U1 81,7% (znane 90,3%, nowe 64,4%). U1 − U0 = +5,7 (znane +3,9, nowe +9,4). Tokeny
+  odpowiedzi w treningu U1 wobec U0: +4,3%. Wyniki: `/mnt/ssd/zakwas/wyniki/E05/z5`, adaptery Mac
+  `~/zakwas/adaptery/e05-z5/{U0,U1}`.
