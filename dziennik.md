@@ -166,3 +166,11 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   (znane 83,6%, nowe 68,3%) wobec M0 60,4%. Próby na puli B: pojedyncza próba M0 55,1%, G1 81,7%;
   rozwiązane choć raz M0 80,2%, G1 92,2%; obaj 355, tylko M0 6, tylko G1 60. Dane: U0 361, U1 415,
   U1w 355, D 724 przykłady. Wyniki: `/mnt/ssd/zakwas/wyniki/E05/z4`, adapter Mac `~/zakwas/adaptery/e05-z4/G1`.
+- 16.12.2026 — E05, etap `g1`, ziarno 5 (Mac 12:47–14:09, pięć podejść). Cztery przerwania błędem
+  „[METAL] … Insufficient Memory” (12:54, 13:09, 13:17, 13:44) po żądaniach `/api/chat` z R620 do gemmy;
+  trzy razy padł trening G1 (zaczynał od nowa z tym samym ziarnem), raz losowanie prób. Cudze żądania
+  dostawały przy tym błąd 500. Wołającym jest prawdopodobnie SecondBrain (konfiguracja na R620 wskazuje
+  na Ollamę na Macu; niepotwierdzone). Wynik: G1 81,3% (znane 89,7%, nowe 64,4%); próby na puli B:
+  pojedyncza próba M0 55,4%, G1 85,4%; rozwiązane choć raz 360 i 422; obaj 355, tylko M0 5, tylko G1 67.
+  Dane: U0 360, U1 422, U1w 355, D 715. Wyniki: `/mnt/ssd/zakwas/wyniki/E05/z5`, adapter Mac
+  `~/zakwas/adaptery/e05-z5/G1`.
