@@ -119,3 +119,10 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
 - 16.12.2026 — E04, przygotowanie na R620 (ok. minuty): trzy pule B po 450 zadań (ziarna generatora
   6101, 6201, 6301), rozłączne z testem, pulami A, zestawem dymnym i kalibracyjnym. Dane: R620
   `/mnt/ssd/zakwas/dane/e04`, sumy w `dane/e04/sumy.txt`.
+- 16.12.2026 — E04, próby nauczycieli na Macu (6:16–7:48, cztery podejścia): trzy razy przebieg padł
+  na braku pamięci, bo żądanie z R620 wczytało gemmę (6:28, 7:02, 7:23); `z-ponawianiem.sh` czekał
+  i wznawiał, gotowe pliki prób nie były liczone drugi raz. Wynik: po 1800 prób M0 i G1 na każdej
+  puli B. Ocena na R620 (`e04-r620.sh po-probach`, kilka minut): pojedyncza próba M0 54,2 / 55,2 /
+  55,2%, G1 80,2 / 83,0 / 86,1%; zadania rozwiązane choć raz, czyli przykłady: U0 360 / 362 / 365,
+  U1 415 / 421 / 425. Odpowiedzi przyjęte przez 12 testów, a błędne na szerszych wejściach: M0 1,9 /
+  0,9 / 1,6%, G1 0,4 / 0,5 / 0,8% przyjętych prób. Dane: R620 `/mnt/ssd/zakwas/wyniki/E04/z{1,2,3}`.
