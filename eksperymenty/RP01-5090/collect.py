@@ -5,7 +5,7 @@ import hashlib
 import re
 import tarfile
 
-ENTRY = re.compile(r"(?:(?:evidence|named|solve|timing|detail|group)/){0,3}[A-Za-z0-9][A-Za-z0-9_.-]{0,135}\.(?:csv|jsonl?|txt|log|sha256|code|tsv)")
+ENTRY = re.compile(r"(?:(?:evidence|named|solve|timing|detail|group|rp03)/){0,3}[A-Za-z0-9][A-Za-z0-9_.-]{0,135}\.(?:csv|jsonl?|txt|log|sha256|code|tsv)")
 LIMIT = 384 * 1024**2
 
 def extract(src, dest, expected):
