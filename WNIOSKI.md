@@ -61,8 +61,8 @@ Stan na 16.12.2026.
     odpada 0,8–1,4% przykładów samouczenia i najwyżej 1,2% przyjętych odpowiedzi modelu wyjściowego
     i uczniów z samouczenia, ale 8–17% przyjętych
     odpowiedzi ucznia na rozwiązaniach wzorcowych na nowych szablonach. Rozstrzygnięć E03 to nie zmienia.
-11. **Uczeń po rundzie samouczenia jest trochę lepszym nauczycielem niż model wyjściowy, ale to na razie
-    przesłanka.** (zmierzone raz, E04, trzy ziarna, ten sam test co E03) Uczeń trenowany na sprawdzonych
+11. **Uczeń po rundzie samouczenia jest trochę lepszym nauczycielem niż model wyjściowy** (pierwszy
+    pomiar; powtórka w punkcie 14). (zmierzone, E04, trzy ziarna, ten sam test co E03) Uczeń trenowany na sprawdzonych
     próbach ucznia z E03 ma 81,9%, uczeń trenowany na sprawdzonych próbach modelu wyjściowego 77,9%:
     +0,9, +3,5 i +7,4 punktu, średnio +4,0 przy progu 3 i odchyleniu 3,3. Warunki z karty są spełnione
     o włos; po pominięciu jednego szablonu średnia spada do +2,6. Stała część jest na szablonach znanych
@@ -70,13 +70,32 @@ Stan na 16.12.2026.
     rozwiązuje 92–94% zadań puli wobec 80–81%, więc jego uczeń dostaje 415–425 przykładów zamiast
     360–365, głównie z szablonów, z którymi model wyjściowy ma kłopot. Wymaga powtórki na nowych
     ziarnach i nowym teście; nie mówi, czy dwie rundy są lepsze niż jedna z podwojonym budżetem.
-12. **Druga runda dodaje dużo mniej niż pierwsza.** (zmierzone raz, E04, opisowo) Pierwsza runda dała
-    +15,9 punktu nad modelem wyjściowym, druga +2,8 nad uczniem pierwszej rundy (0,0, +1,5, +7,0).
+12. **Druga runda dodaje dużo mniej niż pierwsza.** (zmierzone, E04 i E05, opisowo) Pierwsza runda dała
+    +15,9 punktu nad modelem wyjściowym, druga +2,8 nad uczniem pierwszej rundy (0,0, +1,5, +7,0);
+    w E05 pierwsza +18,1, druga +4,9 (+8,1, +0,4, +6,3).
     Uczeń drugiej rundy dochodzi do poziomu ucznia na rozwiązaniach wzorcowych (81,9% wobec 81,5%),
     a na szablonach zarezerwowanych jest od niego lepszy o 14,1 punktu.
-13. **Ten sam przepis na innej puli zadań daje wynik różny o 1–2 punkty.** (zmierzone, E04 wobec E03)
-    Uczeń modelu wyjściowego na puli B wobec ucznia modelu wyjściowego na puli A: −0,9, −2,0, −0,4.
-    Różnic tej wielkości nie da się w tym układzie odróżnić od szumu.
+13. **Ten sam przepis na innej puli zadań daje wynik różny o kilka punktów.** (zmierzone, E04 i E05)
+    Uczeń modelu wyjściowego na puli B wobec ucznia modelu wyjściowego na puli A: w E04 −0,9, −2,0, −0,4,
+    w E05 +3,0, −5,4, −1,1 (odchylenie 4,2). Pierwszy pomiar zaniżył rozrzut. Różnic rzędu 3–4 punktów
+    między dwoma pojedynczymi treningami nie da się w tym układzie odróżnić od szumu przy trzech ziarnach.
+14. **Uczeń po rundzie samouczenia jest lepszym nauczycielem niż model wyjściowy: wynik E04 powtórzony.**
+    (zmierzone, E05, nowe ziarna, nowy test, nowe pule, nowi nauczyciele) Uczeń ulepszonego nauczyciela
+    83,5%, uczeń modelu wyjściowego 77,3%: +5,2, +5,7, +7,4, średnio +6,1 przy progu 3, odchylenie 1,2,
+    przedział [+4,2; +8,0]; po pominięciu dowolnego szablonu co najmniej +5,1. Razem z E04 sześć ziaren,
+    wszystkie dodatnie, średnio +5,0. W E05 przewaga jest też na szablonach zarezerwowanych (+10,6,
+    przedział z losowania szablonów [+2,2; +18,9]), a na znanych jest mniejsza niż w E04 (+3,9). Uczeń
+    przewyższa też swojego nauczyciela średnio o 4,9 punktu. Zastrzeżenie: w dwóch ziarnach dostał
+    w treningu o 5,6% i 6,9% więcej tokenów odpowiedzi. Dotyczy jednego modelu i 36 szablonów zadań.
+15. **Nie wykazaliśmy, że dwie rundy dają więcej niż jedna runda z tym samym budżetem.** (zmierzone, E05)
+    Uczeń modelu wyjściowego na obu pulach z podwojoną liczbą kroków ma 80,4%; różnica wobec ucznia
+    ulepszonego nauczyciela to +7,2, −1,3, +3,1 (średnio +3,0, odchylenie 4,3). Średnia wskazuje na dwie
+    rundy, ale znak nie jest zgodny i rozrzut jest większy od średniej. Podwojenie danych i kroków u tego
+    samego nauczyciela daje średnio +3,1 punktu (−2,0, +7,0, +4,3).
+16. **Nie wiemy, skąd bierze się przewaga ulepszonego nauczyciela.** (zmierzone, E05) Rozwiązania
+    ulepszonego nauczyciela dla zadań, które rozwiązał też model wyjściowy, dają ucznia lepszego średnio
+    o 3,8 punktu (−1,3, +6,3, +6,3), a dołożenie zadań rozwiązanych tylko przez ulepszonego nauczyciela
+    kolejne 2,3 (+6,5, −0,6, +1,1). Obie liczby zmieniają znak między ziarnami.
 
 ## Hipotezy
 
@@ -95,9 +114,12 @@ Stan na 16.12.2026.
    nie ma zadań, których model nie umie. Do rozdzielenia: uczeń na rozwiązaniach wzorcowych
    ograniczonych do zadań, które model wyjściowy rozwiązał.
 5. **Lepszy nauczyciel uczy lepiej głównie dlatego, że rozwiązuje więcej trudnych zadań, a nie dlatego,
-   że jego rozwiązania są lepsze.** Pasuje do E04: dodatkowe przykłady są w szablonach trudnych dla
-   modelu wyjściowego i tam uczeń zyskuje. Do rozdzielenia: dane ulepszonego nauczyciela przycięte do
-   zadań, które rozwiązał też model wyjściowy, albo do tej samej liczby przykładów.
+   że jego rozwiązania są lepsze.** Pasowało do E04. E05 jej nie poparł: w średnich więcej dają same
+   rozwiązania (punkt 16 w „Co wiemy”), ale rozrzut jest za duży, żeby ją odrzucić.
+6. **Rozwiązania ulepszonego nauczyciela są bardziej jednolite i przez to łatwiejsze do nauczenia.**
+   W E04 i E05 uczniowie na jego rozwiązaniach kończą trening ze stratą 0,04–0,05, a na rozwiązaniach
+   modelu wyjściowego z 0,07–0,08, także przy tych samych zadaniach (U1w). Nie sprawdzaliśmy, czy to ma
+   związek z wynikiem na teście.
 
 ## Zasady pracy
 
@@ -167,15 +189,30 @@ Stan na 16.12.2026.
     treningu to średnia długość przykładu razy liczba przykładów; pętla zlicza naprawdę `tokeny_straty`
     (tokeny odpowiedzi). W E04 szacunek pokazywał różnicę 4,3%, a liczba zliczona 8,1% (uwaga Codexa,
     zgłoszona już po E03 i przeze mnie wtedy niewdrożona).
+20. **Jedno ziarno nie zapowiada pozostałych.** W E05 pierwsze ziarno części 2 dało U1 − D = +7,2
+    i U1w − U0 = −1,3, drugie −1,3 i +6,3. Podglądy cząstkowe podajemy jako podglądy, bez wyjaśnień
+    mechanizmu; warunek zgodnego znaku we wszystkich ziarnach jest po to, żeby jedno ziarno nie robiło
+    wyniku.
+21. **Zanim zapiszemy w karcie wymaganie wobec danych, sprawdzamy, czy generator je udźwignie.** Karta E05
+    wymagała pul rozłącznych ze wszystkimi dawnymi zadaniami; osiem szablonów ma po 190–380 różnych
+    zadań i generator stanął. Zapas wariantów każdego szablonu (zasada 6) trzeba liczyć z uwzględnieniem
+    wszystkich wcześniejszych eksperymentów.
+22. **Pytanie o różnicę rzędu 3 punktów między dwoma pojedynczymi treningami wymaga więcej niż trzech
+    ziaren.** Odchylenie takiej różnicy między ziarnami wynosi w tym układzie około 4 punktów (E05:
+    4,2, 4,3, 4,4, 4,6). Przed kartą liczymy, ile ziaren trzeba, żeby oczekiwany efekt przeszedł warunek
+    „średnia ponad rozrzut”, i albo je planujemy, albo piszemy w karcie, że pytanie jest poza zasięgiem.
 
 ## Otwarte pytania
 
-- Pytanie główne projektu: czy uczeń po rundzie samouczenia jest lepszym nauczycielem następnej
-  generacji niż model wyjściowy przy równym budżecie. E04 dał małą dodatnią przesłankę (+4,0 punktu);
-  potrzebna powtórka na nowych ziarnach i nowym teście.
-- Czy dwie rundy są lepsze niż jedna runda z podwojonym budżetem (pule A i B razem, 240 kroków).
+- Pytanie główne projektu ma odpowiedź „tak” w wąskim sensie (E04 i E05: uczeń jest lepszym
+  nauczycielem niż model wyjściowy przy tej samej liczbie prób i kroków). Otwarte zostaje, czy to coś
+  więcej niż efekt budżetu całej linii.
+- Czy dwie rundy są lepsze niż jedna runda z podwojonym budżetem. E05: nie wykazano różnicy (średnio
+  +3,0 dla dwóch rund, odchylenie 4,3). Potrzeba więcej ziaren tych samych wariantów.
+- Ile z rozrzutu między ziarnami pochodzi z puli, ile z losowania prób, a ile z samego treningu.
 - Skąd bierze się przewaga ulepszonego nauczyciela: z liczby przykładów, ich składu czy jakości
-  (hipoteza 5).
+  (hipotezy 5 i 6). E05 tego nie rozdzielił.
+- Czy przewaga rośnie, stoi czy maleje w trzeciej generacji (przyspieszenie z sekcji 4 konstytucji).
 - Czy wyniki E00b i E02 zmienią się przy tempie 1e-5.
 - Dlaczego uczeń na rozwiązaniach wzorcowych przenosi się na nowe szablony gorzej niż uczeń
   z samouczenia (hipoteza 4).

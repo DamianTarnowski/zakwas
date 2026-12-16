@@ -30,7 +30,7 @@ Co zrobiliśmy i co wyszło (szczegóły i liczby w kartach, przebiegi w `dzienn
 | E03, pisanie kodu | Jedna runda samouczenia, gdy model pisze metodę, a sprawdzają ją ukryte testy | **Efekt:** 79,0% wobec 63,1% modelu wyjściowego (+15,9 punktu, próg 5), na nowych szablonach +11,3. Bez weryfikatora 59,5%. Na rozwiązaniach wzorcowych 81,5%, ale bez przyrostu na nowych szablonach. |
 | E03b, szersze testy | Ile błędnych rozwiązań przepuszcza 12 ukrytych testów | 0,8–1,4% przykładów samouczenia (próg 2%). Rozstrzygnięcia E03 bez zmian. |
 | E04, uczeń jako nauczyciel w pisaniu kodu | Pytanie główne projektu: czy uczeń z E03 jest lepszym nauczycielem niż model wyjściowy | Efekt dodatni, mały i kruchy: uczeń ucznia 81,9% wobec 77,9% (+4,0 p.p. przy progu 3, ziarna +0,9 / +3,5 / +7,4). Bez potwierdzonego przeniesienia na nowe szablony. Przesłanka do powtórzenia. |
-| E05, powtórka E04 z kontrolą budżetu | Czy wynik E04 powtarza się na nowych ziarnach i nowym teście; czy dwie rundy dają więcej niż jedna z podwojonym budżetem; czy przewaga bierze się z rozwiązań, czy z zadań | W toku (karta z 16.12.2026) |
+| E05, powtórka E04 z kontrolą budżetu | Czy wynik E04 powtarza się na nowych ziarnach i nowym teście; czy dwie rundy dają więcej niż jedna z podwojonym budżetem; czy przewaga bierze się z rozwiązań, czy z zadań | **Wynik E04 powtórzony:** uczeń ulepszonego nauczyciela 83,5% wobec 77,3% (+6,1 p.p. przy progu 3, ziarna +5,2 / +5,7 / +7,4), także na szablonach zarezerwowanych (+10,6). Dwie rundy wobec jednej z podwojonym budżetem: nie wykazano różnicy (+7,2 / −1,3 / +3,1). Skąd przewaga: nie rozstrzygnięte. |
 
 15.12.2026, po E00b i E00c, Damian zamknął projekt wynikiem negatywnym: w badanym ustawieniu
 (Qwen2.5-Coder-1.5B w 4 bitach, LoRA, zadania „co wypisze program”) jedna runda samouczenia nie
@@ -47,7 +47,14 @@ bez weryfikatora. Wszystkie wcześniejsze treningi miały tempo uczenia 1e-4, kt
 okazało się za wysokie (E03a), więc tamte wyniki negatywne dotyczą tylko tamtego ustawienia. E04 wrócił
 do pytania głównego w środowisku E03 i dał małą dodatnią przesłankę: uczeń po rundzie samouczenia jest
 nieco lepszym nauczycielem niż model wyjściowy (+4,0 punktu), głównie na szablonach znanych z treningu.
-Wynik wymaga powtórki na nowych ziarnach i nowym teście.
+
+E05 (16.12.2026) powtórzył to na nowych ziarnach, nowych pulach i nowym teście: +6,1 punktu, w każdym
+z trzech ziaren, razem z E04 w sześciu z sześciu. To pierwsza odpowiedź „tak” na pytanie główne projektu,
+w wąskim sensie: przy tej samej liczbie prób nauczyciela i kroków treningu uczeń ulepszonego nauczyciela
+jest lepszy niż uczeń modelu wyjściowego. Nie wykazaliśmy natomiast, że dwie rundy dają więcej niż jedna
+runda z budżetem całej linii (średnio +3,0 punktu dla dwóch rund, ale ze zmiennym znakiem), więc
+o przyspieszeniu nic jeszcze nie wiemy. Rozrzut między pojedynczymi treningami (około 4 punktów) jest
+za duży na trzy ziarna; następny krok to więcej ziaren tych samych wariantów.
 
 - Karty: `eksperymenty/E00-rozruch`, `E00b-rozumowanie`, `E00c-krzywa`, `E02-sprawdzalne-kroki`,
   `E03-pisanie-kodu`, `E03a-tempo-uczenia`, `E03b-szersze-testy`, `E04-uczen-nauczyciel-kod`,

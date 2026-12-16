@@ -210,3 +210,13 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   D − U0 = +7,0. Znaki odwrotne niż w ziarnie 4 (tam +7,2, −1,3, +6,5, −2,0), więc pytania 2 i 3 nie
   spełnią warunku „ten sam znak w każdym ziarnie” bez względu na ziarno 6. Wyniki:
   `/mnt/ssd/zakwas/wyniki/E05/z5`, adaptery Mac `~/zakwas/adaptery/e05-z5/{D,U1w}`.
+- 16.12.2026 — E05, etap `dodatki`, ziarno 6 (Mac 18:52–19:53, jedno podejście): D 78,9% (znane 83,6%,
+  nowe 69,4%), U1w 80,9% (znane 84,2%, nowe 74,4%). U1 − D = +3,1, U1w − U0 = +6,3. Wyniki:
+  `/mnt/ssd/zakwas/wyniki/E05/z6`, adaptery Mac `~/zakwas/adaptery/e05-z6/{D,U1w}`. Po etapie gemma
+  wczytana, blokady brak.
+- 16.12.2026 — E05, zestawienie końcowe (`e05-analiza.py`, kod 0; `wyniki/E05/zestawienie.{txt,json}`).
+  Pytanie 0 powtórzone (+18,1). Pytanie 1: wynik E04 powtórzony na całym teście i na szablonach znanych
+  (U1 − U0 = +5,2 / +5,7 / +7,4, średnia +6,1). Pytanie 2 (U1 − D = +7,2 / −1,3 / +3,1, średnia +3,0,
+  odchylenie 4,3): nie wykazano różnicy. Pytanie 3 (U1w − U0 = −1,3 / +6,3 / +6,3, średnia +3,8,
+  odchylenie 4,4): nie wykazano różnicy. Czas Maca części 2: 16:50–19:53 (3 h 03 min, limit 3,5 h);
+  razem E05 8 h 35 min. Wynik w karcie, wnioski w `WNIOSKI.md` (punkty 13–16, zasady 20–22).
