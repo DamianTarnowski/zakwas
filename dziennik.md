@@ -226,3 +226,17 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   U1 − D = +8,0 / −0,2 / +4,1, U1w − U0 = −1,1 / +7,0 / +7,2; rozstrzygnięcia bez zmian. Pliki:
   `wyniki/E05/szerzej/`. Sprzątanie: `tmp/` na R620 puste, na Macu usunięty adapter próbny `e03-dym`;
   sumy w `eksperymenty/E05-powtorka-uczen-nauczyciel/sumy.txt`.
+- 16.12.2026 — E06, przygotowanie (bez modelu). Karta w commicie `998c043`, przed nią recenzja Gemini
+  (`recenzje/2026-12-16-gemini-karta-e06.md`, 9 uwag, 7 przyjętych) i opinia Codexa po E05 z odpowiedzią.
+  Test programu `e06-analiza.py` na ocenach E05 podstawionych pod powtórzenia (dwa razy, przed i po
+  poprawkach): kod 0, niepełny komplet zatrzymuje rozstrzygnięcia; pliki testowe usunięte. R620:
+  `e06-r620.sh dane-u0w` (kod 0): U0w 355 / 355 / 356 przykładów, 0 wspólnych z testem; dane na Macu,
+  sumy zgodne.
+- 16.12.2026 — odczyt na R620 (bez modelu) do uwagi 5 Codexa po E05: przykłady G1 w danych U1, które
+  odpadają na szerszych wejściach. Zadania wspólne z U0: 8 z 1066 (2 / 4 / 2). Zadania rozwiązane tylko
+  przez G1: 7 ze 189 (1 / 0 / 6). Tych siedem to dwa szablony poziomu 3: `tablice-3-rekordy` (3 razy;
+  porównanie tylko z poprzednim elementem zamiast ze wszystkimi wcześniejszymi) i `napisy-3-slowo-max`
+  (4 razy, wszystkie w ziarnie 6; remis rozstrzygany przez pierwsze wystąpienie słowa albo słownik, błąd
+  wychodzi dopiero przy powtórzonych słowach). Do wyniku E06 i do planu trudniejszych wejść.
+- 16.12.2026 — E06, start nocnego przebiegu na Macu (`e06-noc.sh`, 20:41): dziewięć etapów po kolei
+  (powtórzenie 1 dla ziaren 4, 5, 6, potem powtórzenie 2, potem U0w), każdy przez `z-ponawianiem.sh 6`.
