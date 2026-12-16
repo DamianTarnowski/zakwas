@@ -64,7 +64,7 @@ def sandbox(source,marker,compile_only=False):
 set -eu
 umask 077
 ulimit -c 0
-ulimit -f 4096
+ulimit -f 131072
 cd /tmp
 cat > P.cs
 for f in /dotnet/packs/Microsoft.NETCore.App.Ref/11.*/ref/net11.0/*.dll; do echo "-r:$f"; done > refs

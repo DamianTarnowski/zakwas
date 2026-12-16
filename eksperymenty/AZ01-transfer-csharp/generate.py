@@ -48,7 +48,7 @@ def engine(arm, par, threads):
     size = "3B" if arm == "3B" else "1.5B"
     tok = Tokenizer.from_file(f"hf/{size}/tokenizer.json")
     cmd = ["./bin/llama-server", "-m",f"weights/{size}.gguf", "-c",str(2048*par),"-np",str(par),
-           "-t",str(threads),"-tb",str(threads),"-b","1024","-ub","512","-cram","0",
+           "-t",str(threads),"-tb",str(threads),"-b","1024","-ub","512","-cram","0","-kvu",
            "--host","127.0.0.1","--port",str(PORT),"--no-webui","--no-warmup"]
     adapted = arm not in ("M0","3B")
     if adapted:
@@ -144,7 +144,7 @@ def main():
     parser.add_argument("phase",choices=["probe","timing","exam","nowe"])
     parser.add_argument("arms",nargs="+",choices=ALL)
     parser.add_argument("--par",type=int,default=16)
-    parser.add_argument("--threads",type=int,default=8)
+    parser.add_argument("--threads",type=int,default=4)
     a=parser.parse_args()
     Path("evidence").mkdir(exist_ok=True)
     for arm in a.arms:
