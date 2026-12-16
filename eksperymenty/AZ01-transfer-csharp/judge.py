@@ -15,7 +15,8 @@ SDK = Path("/opt/dotnet")
 CFLAGS = "-nologo -noconfig -nostdlib -target:exe -langversion:latest -optimize+ -unsafe- -warn:0"
 FENCE = chr(96)*3
 BLOCK = re.compile(FENCE+r"[^\n"+chr(96)+r"]*\n(.*?)(?:"+FENCE+r"|\Z)", re.S)
-USING = re.compile(r"^\s*using\s+(?:static\s+)?[A-Za-z0-9_.]+\s*;\s*$")
+USING = re.compile(r"^\s*using\s+(?:(?:static|\w+\s*=)\s+)?[A-Za-z0-9_.]+\s*;\s*(?://.*)?$")
+COMMENTS = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'',re.S)
 DENIED = re.compile(r"(^\s*#|\b(?:AZ01Probe|Main|DllImport|LibraryImport|unsafe|extern|Console|Environment|Process|Activator|AppDomain|Reflection|Assembly|NativeLibrary|Thread|Task|Socket|Marshal|NetworkStream|FileStream|StreamReader|StreamWriter|File|Directory|WebClient|HttpClient)\b|System\s*\.\s*(?:IO|Net|Runtime|Reflection|Threading)\b)", re.M)
 
 
@@ -82,11 +83,16 @@ exec /usr/bin/timeout -k 1 10 /dotnet/dotnet ./P.dll
          "--setenv","DOTNET_ROOT","/dotnet","--setenv","DOTNET_CLI_TELEMETRY_OPTOUT","1",
          "--setenv","DOTNET_PROCESSOR_COUNT","1","--setenv","DOTNET_EnableDiagnostics","0",
          "--setenv","DOTNET_GCHeapHardLimit","0x20000000","--setenv","DOTNET_gcServer","0",
-         "--setenv","DOTNET_SYSTEM_GLOBALIZATION_INVARIANT","1","/bin/sh","-c",script]
+         "--setenv","LANG","C.UTF-8","--setenv","DOTNET_SYSTEM_GLOBALIZATION_INVARIANT","0","/bin/sh","-c",script]
     with tempfile.TemporaryFile() as logs:
         r=subprocess.run(cmd,input=source.encode(),stdout=logs,stderr=logs,timeout=52)
+        end = logs.seek(0,2)
         logs.seek(0)
-        out=logs.read(4096).decode("utf-8","replace")
+        data = logs.read(4096)
+        if end>4096:
+            logs.seek(-4096,2)
+            data+=logs.read(4096)
+        out=data.decode("utf-8","replace")
     if marker+":COMPILED" not in out:
         if r.returncode==31 and "P.cs(" in out and "error CS" in out:
             return "compile", re.findall(r"error (CS\d+)",out)[0]
@@ -109,7 +115,7 @@ exec /usr/bin/timeout -k 1 10 /dotnet/dotnet ./P.dll
 def evaluate(task, body, usings="", dry=False):
     if not body:
         return "empty",""
-    if DENIED.search(usings+"\n"+body):
+    if DENIED.search(COMMENTS.sub("", usings+"\n"+body)):
         return "excluded",""
     marker=secrets.token_hex(16)
     return sandbox(build_source(task,usings,body,marker),marker,dry)
@@ -121,13 +127,16 @@ def validate(samples, checks, workers):
     for expr,expected in [("2*x","pass"),("2+x","wrong"),("throw new Exception()","exception"),("unknown","compile")]:
         result=evaluate(example,f"public static int Probe(int x) => {expr};")
         assert result[0]==expected,result
+    extra = {"imports":"using System;\n","assertions":["Debug.Assert(Probe());"]}
+    probe = 'public static bool Probe() => System.Security.Cryptography.MD5.HashData(new byte[]{1,2,3}).Length==16 && System.Globalization.CultureInfo.GetCultureInfo("pl-PL").Name=="pl-PL";'
+    assert evaluate(extra,probe)[0]=="pass"
     def check(row):
         return evaluate(checks[row["id"]],row["signature"]+" { throw new System.NotSupportedException(); }",dry=True)
     with ThreadPoolExecutor(workers) as pool:
         outcomes=list(pool.map(check,samples))
     failed=[(row["id"],out) for row,out in zip(samples,outcomes) if out[0]!="compiled"]
     assert not failed, failed
-    print("Preflight passed: four judge checks and",len(outcomes),"signatures with tests",flush=True)
+    print("Preflight passed: five judge checks and",len(outcomes),"signatures with tests",flush=True)
 
 
 def score(arm, samples, checks, workers):

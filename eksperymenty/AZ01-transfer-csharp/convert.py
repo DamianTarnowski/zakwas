@@ -121,7 +121,7 @@ def base(size):
     folder = Path("hf")/size
     folder.mkdir(exist_ok=True, parents=True)
     file = folder/"model.safetensors"
-    for filename in ["config.json","vocab.json","tokenizer_config.json","merges.txt","model.safetensors"]:
+    for filename in ["config.json","vocab.json","tokenizer_config.json","tokenizer.json","merges.txt","model.safetensors"]:
         target = folder/filename
         if not target.is_file():
             url = f"https://huggingface.co/mlx-community/Qwen2.5-Coder-{size}-Instruct-4bit/resolve/{rev}/{filename}"
@@ -161,6 +161,13 @@ def base(size):
             w.add_tensor(tensor_name(key),t[key].astype(np.float32))
     assert n == 7*c["num_hidden_layers"]+1
     finish(w, out)
+    saved=gguf.GGUFReader(out)
+    info={v.name:tuple(reversed(v.shape.tolist())) for v in saved.tensors}
+    for key,val in t.items():
+        if key.endswith((".scales",".biases")):
+            continue
+        shape=(len(val),val.shape[1]*8) if val.dtype==np.uint32 else val.shape
+        assert info[tensor_name(key)]==shape,(key,shape,info[tensor_name(key)])
 
 
 def adapter(folder):

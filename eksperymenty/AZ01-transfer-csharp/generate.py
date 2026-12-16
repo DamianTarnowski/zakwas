@@ -11,7 +11,7 @@ import time
 import urllib.request
 from tokenizers import Tokenizer
 
-CORE = ["M0"] + [f"{v}-z{i}" for i in [4,5,6] for v in ("U0","U1","UG") if v != "UG"] + [f"UG-z{i}" for i in [1,2,3]]
+CORE = ["M0"] + [f"{v}-z{i}" for i in [4,5,6] for v in ("U0","U1")] + [f"UG-z{i}" for i in [1,2,3]]
 MORE = [f"{v}-z{i}" for i in [4,5,6] for v in ("D","G1")]
 ALL = CORE + MORE + ["3B"]
 PORT = 18091
@@ -98,9 +98,9 @@ def generate(item):
     key, ids = item
     assert ids[0] == 151644 and ids.count(151645) == 2 and len(ids)+LIMIT < 2048
     request = dict(prompt=ids,n_predict=LIMIT,temperature=0,seed=0,cache_prompt=False,stream=False,
-                   return_tokens=True,samplers=["temperature"],repeat_penalty=1.0)
+                   return_tokens=True,samplers=["temperature"],repeat_penalty=1.0,stop=["<|endoftext|>"])
     r = api("completion",request,timeout=600)
-    assert not r["truncated"] and r["stop_type"] in {"limit","eos"}
+    assert not r["truncated"] and r["stop_type"] in {"limit","eos","word"}
     assert r["tokens_evaluated"] == len(ids), (key, r["tokens_evaluated"], len(ids))
     assert 0 < r["tokens_predicted"] <= LIMIT
     return dict(id=key, text=r["content"], generated=r["tokens_predicted"], input=len(ids),
@@ -141,7 +141,7 @@ def run(arm, which, tok, adapters, par, threads):
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument("phase",choices=["probe","timing","exam"])
+    parser.add_argument("phase",choices=["probe","timing","exam","nowe"])
     parser.add_argument("arms",nargs="+",choices=ALL)
     parser.add_argument("--par",type=int,default=16)
     parser.add_argument("--threads",type=int,default=8)
