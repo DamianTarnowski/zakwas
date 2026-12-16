@@ -179,3 +179,7 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   365 i 418; obaj 356, tylko M0 9, tylko G1 62. Dane: U0 365, U1 418, U1w 356, D 723. G1 − M0 w trzech
   ziarnach: +18,1 / +20,9 / +15,3 (rozstrzygnięcie pytania 0 poda `analiza.py` po komplecie części 1).
   Wyniki: `/mnt/ssd/zakwas/wyniki/E05/z6`, adapter Mac `~/zakwas/adaptery/e05-z6/G1`.
+- 16.12.2026 — E05, etap `ucz`, ziarno 4 (Mac 14:51–15:31, jedno podejście; treningi po 16 min): U0 81,5%
+  (znane 90,0%, nowe 64,4%), U1 86,7% (znane 91,1%, nowe 77,8%). U1 − U0 = +5,2 (znane +1,1, nowe +13,4).
+  Tokeny odpowiedzi zliczone w treningu: U0 68,8 tys., U1 72,7 tys. (+5,6%, ponad próg 5% z karty).
+  Wyniki: `/mnt/ssd/zakwas/wyniki/E05/z4`, adaptery Mac `~/zakwas/adaptery/e05-z4/{U0,U1}`.
