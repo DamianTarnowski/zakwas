@@ -200,3 +200,8 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   teście i na szablonach znanych. Zastrzeżenie z karty: tokeny odpowiedzi w treningu U1 wobec U0 +5,6%,
   +4,3%, +6,9% (dwa ziarna ponad 5%). Czas Maca części 1: 11:18–16:50 (5 h 32 min z przerwaniami
   w ziarnie 5; limit 6,5 h). Część 2 (D, U1w) ruszyła 16:50.
+- 16.12.2026 — E05, etap `dodatki`, ziarno 4 (Mac 16:50–17:50, jedno podejście; trening D 34 min, U1w
+  17 min): D 79,4% (znane 86,9%, nowe 64,4%), U1w 80,2% (znane 86,7%, nowe 67,2%). U1 − D = +7,2,
+  U1w − U0 = −1,3, U1 − U1w = +6,5, D − U0 = −2,0. Tokeny odpowiedzi: G1 + U1 wobec D +1,9%, U1w wobec U0
+  +0,6%; U1w ma 98,3% zadań U0. Wyniki: `/mnt/ssd/zakwas/wyniki/E05/z4`, adaptery Mac
+  `~/zakwas/adaptery/e05-z4/{D,U1w}`.
