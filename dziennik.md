@@ -126,3 +126,23 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   55,2%, G1 80,2 / 83,0 / 86,1%; zadania rozwiązane choć raz, czyli przykłady: U0 360 / 362 / 365,
   U1 415 / 421 / 425. Odpowiedzi przyjęte przez 12 testów, a błędne na szerszych wejściach: M0 1,9 /
   0,9 / 1,6%, G1 0,4 / 0,5 / 0,8% przyjętych prób. Dane: R620 `/mnt/ssd/zakwas/wyniki/E04/z{1,2,3}`.
+- 16.12.2026 — E04, ziarno 1 (Mac 8:49–9:28, bez przerw; treningi U0 i U1 po 16 min): na teście E03
+  U0 78,3% (znane 86,1 / nowe 62,8), U1 79,3% (90,6 / 56,7); dla porównania M0 63,1%, G1 79,3%.
+  U1 − U0 = +0,9 p.p., na szablonach zarezerwowanych −6,1. Tokeny treningu: U0 189 tys., U1 187 tys.
+  Dane: R620 `/mnt/ssd/zakwas/wyniki/E04/z1`, adaptery Mac `~/zakwas/adaptery/e04-z1/{U0,U1}`.
+- 16.12.2026 — E04, ziarno 2 (Mac 9:28–10:07, bez przerw; treningi po 16 min): U0 77,0% (znane
+  87,2 / nowe 56,7), U1 80,6% (90,0 / 61,7); G1 79,1%. U1 − U0 = +3,5 p.p., na szablonach
+  zarezerwowanych +5,0. Tokeny treningu: U0 188 tys., U1 190 tys. Dane: R620
+  `/mnt/ssd/zakwas/wyniki/E04/z2`, adaptery Mac `~/zakwas/adaptery/e04-z2/{U0,U1}`.
+- 16.12.2026 — E04, ziarno 3 (Mac 10:07–10:47, bez przerw; treningi 16 i 17 min): U0 78,3% (znane
+  86,1 / nowe 62,8), U1 85,7% (90,8 / 75,6); G1 78,7%. U1 − U0 = +7,4 p.p., na szablonach
+  zarezerwowanych +12,8. Tokeny treningu: U0 188 tys., U1 197 tys. Dane: R620
+  `/mnt/ssd/zakwas/wyniki/E04/z3`, adaptery Mac `~/zakwas/adaptery/e04-z3/{U0,U1}`.
+- 16.12.2026 — E04, zestawienie trzech ziaren (R620, `e04-analiza.py`): U1 − U0 = +0,9 / +3,5 / +7,4,
+  średnio +4,0 (próg 3), odchylenie 3,3, przedział [+1,9; +6,0]; na szablonach zarezerwowanych +3,9,
+  przedział [−0,9; +8,7]. Rozstrzygnięcie: efekt dodatni bez potwierdzonego przeniesienia. Czas Maca
+  w E04: około 3,5 h z 4. Pliki: `wyniki/E04/zestawienie.{json,txt}`, `opis.txt`, sumy w karcie.
+- 16.12.2026 — E04, kontrola poza kartą (R620, kilkanaście minut): odpowiedzi U0 i U1 na teście
+  sprawdzone ostrzejszym sędzią z E03b. Uczniowie tracą 0,2–1,0 p.p.; U1 − U0 = +1,1 / +3,1 / +7,6,
+  średnio +4,0. Na szablonach znanych +4,4 / +2,8 / +4,7 (sędzia z karty), na zarezerwowanych
+  −6,1 / +5,0 / +12,8. Pliki: `wyniki/E04/szerzej/`.

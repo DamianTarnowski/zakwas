@@ -177,4 +177,118 @@ na test 3 minuty.
 
 ## Wynik
 
-(dopisujemy po przebiegach)
+Dopisane 16.12.2026. Kod przebiegu: commit `0aa8775` (tor i analiza) oraz `f962242` (ponawianie etapu
+na Macu). Surowe odpowiedzi, dane treningowe, oceny i logi: R620 `/mnt/ssd/zakwas/wyniki/E04`, adaptery:
+Mac `~/zakwas/adaptery/e04-z{1,2,3}`, sumy kontrolne w `sumy.txt`. Zestawienie liczy `analiza.py`
+(`wyniki/E04/zestawienie.json` i `zestawienie.txt`), liczby opisowe `opis.py` (`wyniki/E04/opis.txt`).
+
+### Rozstrzygnięcie
+
+**Efekt dodatni bez potwierdzonego przeniesienia na szablony zarezerwowane.** Uczeń trenowany na
+sprawdzonych próbach G1 (ucznia z E03) rozwiązuje średnio 81,9% testu, a uczeń trenowany na sprawdzonych
+próbach modelu wyjściowego 77,9%. Różnica U1 − U0 wynosi +0,9, +3,5 i +7,4 punktu w kolejnych ziarnach,
+średnio +4,0 przy progu 3; odchylenie między ziarnami 3,3; przedział [+1,9; +6,0]. Wszystkie cztery warunki
+z karty są spełnione, dwa z nich o włos (średnia wobec progu i średnia wobec odchylenia). Na szablonach
+zarezerwowanych średnio +3,9 punktu, ale przedział [−0,9; +8,7] obejmuje zero.
+
+Zgodnie z kartą to przesłanka, a nie ustalony wynik: jedno uruchomienie trzech ziaren, na teście używanym
+drugi raz. Zanim w nią uwierzymy, trzeba ją powtórzyć na nowych ziarnach i nowym teście.
+
+| Wariant | Test (540) | Znane (360) | Nowe (180) | Poziom 1 | Poziom 2 | Poziom 3 | Nie kompiluje się |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| M0 | 63,1% | 67,8% | 53,9% | 68,3% | 67,8% | 53,3% | 21 |
+| G1 (SW z E03), ziarno 1 | 79,3% | 87,2% | 63,3% | 78,9% | 86,1% | 72,8% | 1 |
+| G1, ziarno 2 | 79,1% | 88,1% | 61,1% | 77,8% | 82,8% | 76,7% | 3 |
+| G1, ziarno 3 | 78,7% | 82,5% | 71,1% | 82,8% | 90,6% | 62,8% | 8 |
+| U0, ziarno 1 | 78,3% | 86,1% | 62,8% | 73,3% | 86,1% | 75,6% | 16 |
+| U0, ziarno 2 | 77,0% | 87,2% | 56,7% | 73,3% | 86,1% | 71,7% | 2 |
+| U0, ziarno 3 | 78,3% | 86,1% | 62,8% | 75,6% | 82,8% | 76,7% | 5 |
+| U1, ziarno 1 | 79,3% | 90,6% | 56,7% | 78,9% | 83,3% | 75,6% | 0 |
+| U1, ziarno 2 | 80,6% | 90,0% | 61,7% | 78,3% | 85,6% | 77,8% | 12 |
+| U1, ziarno 3 | 85,7% | 90,8% | 75,6% | 88,3% | 88,9% | 80,0% | 2 |
+| UG (z E03), ziarno 1 | 79,8% | 98,3% | 42,8% | 82,8% | 71,1% | 85,6% | 23 |
+| UG, ziarno 2 | 81,9% | 97,5% | 50,6% | 86,1% | 81,1% | 78,3% | 7 |
+| UG, ziarno 3 | 82,8% | 95,0% | 58,3% | 84,4% | 81,7% | 82,2% | 19 |
+
+| Porównanie | Różnice po ziarnach | Średnia | Próg | Odchylenie między ziarnami | 95% przedział | Nowe szablony |
+|---|---|---:|---:|---:|---|---|
+| **główne: U1 − U0** | +0,9 / +3,5 / +7,4 | +4,0 | 3 | 3,3 | [+1,9; +6,0] | +3,9, przedział [−0,9; +8,7] |
+| opisowo: U0 − M0 | +15,2 / +13,9 / +15,2 | +14,8 | brak | 0,7 | [+11,7; +18,0] | +6,9, przedział [+2,0; +11,9] |
+| opisowo: U1 − M0 | +16,1 / +17,4 / +22,6 | +18,7 | brak | 3,4 | [+15,3; +22,2] | +10,7, przedział [+4,6; +16,9] |
+| opisowo: U0 − G1 | −0,9 / −2,0 / −0,4 | −1,1 | brak | 0,8 | [−3,1; +0,9] | −4,4, przedział [−8,7; −0,4] |
+| opisowo: U1 − G1 | 0,0 / +1,5 / +7,0 | +2,8 | brak | 3,7 | [+0,9; +4,8] | −0,6, przedział [−5,0; +3,9] |
+| opisowo: UG − U1 | +0,6 / +1,3 / −3,0 | −0,4 | brak | 2,3 | [−3,3; +2,7] | −14,1, przedział [−21,5; −6,9] |
+
+Nauczyciele na puli B (450 zadań, 4 próby, temperatura 0,8) i treningi uczniów (120 kroków, wsad 8,
+tempo uczenia 1e-5):
+
+| Ziarno | Pojedyncza próba M0 / G1 | Rozwiązane choć raz M0 / G1 | Przykłady U0 / U1 | Zadania: obaj / tylko M0 / tylko G1 | Błędnie przyjęte w danych U0 / U1 | Tokeny prób M0 / G1 (tys.) | Tokeny treningu U0 / U1 (tys.) | Przejścia przez dane U0 / U1 |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 54,2% / 80,2% | 80,0% / 92,2% | 360 / 415 | 350 / 10 / 65 | 9 (2,5%) / 1 (0,2%) | 123 / 121 | 189 / 187 | 2,67 / 2,31 |
+| 2 | 55,2% / 83,0% | 80,4% / 93,6% | 362 / 421 | 359 / 3 / 62 | 8 (2,2%) / 4 (1,0%) | 124 / 130 | 188 / 190 | 2,65 / 2,28 |
+| 3 | 55,2% / 86,1% | 81,1% / 94,4% | 365 / 425 | 357 / 8 / 68 | 6 (1,6%) / 2 (0,5%) | 126 / 139 | 188 / 197 | 2,63 / 2,26 |
+
+Strata na końcu treningu: U0 0,07, U1 0,04–0,05. Każdy trening trwał 16–17 minut.
+
+### Co z tego widać
+
+1. **Efekt jest mały i kruchy.** Średnia +4,0 jest o punkt nad progiem i tylko trochę większa od
+   odchylenia między ziarnami (3,3). Po pominięciu jednego szablonu (`napisy-1-co-k`, zarezerwowany)
+   średnia na całym teście spada do +2,6, czyli pod próg; przy pomijaniu pozostałych zostaje między
+   +3,4 a +5,2 (`opis.py`). Ziarno 1 daje +0,9, czyli tyle, ile zmienia sama pula (punkt 4).
+2. **Stała część efektu jest na szablonach znanych.** Tam U1 − U0 wynosi +4,4, +2,8 i +4,7 punktu
+   (średnio +4,0, odchylenie 1,1, przedział [+2,1; +6,0]); naprawione i zepsute zadania U1 wobec U0:
+   27 / 11, 19 / 9, 18 / 1. Na szablonach zarezerwowanych różnica skacze: −6,1, +5,0, +12,8
+   (20 / 31, 30 / 21, 43 / 20). Cały rozrzut między ziarnami pochodzi więc z szablonów zarezerwowanych.
+   Tego podziału karta nie miała w kryterium; to opis (`szerzej.py`), nie rozstrzygnięcie.
+3. **Skąd przyrost na szablonach znanych.** G1 rozwiązuje 62–68 zadań puli, których M0 nie rozwiązał
+   w czterech próbach, a M0 tylko 3–10 takich, których nie rozwiązał G1. Dodatkowe przykłady są
+   w szablonach, z którymi M0 ma kłopot (średnio po ziarnach `napisy-2-pary` 6,7 → 15,7,
+   `napisy-3-slowo-max` 7,0 → 15,3, `napisy-3-seria` 11,3 → 17,0, `liczby-3-ciag` 11,0 → 16,0), i tam
+   U1 wypada lepiej od U0 (`liczby-2-budowa` 57% → 83%, `liczby-3-ciag` 74% → 90%, `napisy-3-seria`
+   64% → 87%, `napisy-3-slowo-max` 77% → 92%). Zgodnie z kartą E04 nie rozdziela liczby przykładów,
+   ich składu i jakości.
+4. **Tło do porównań.** U0 i G1 to ten sam przepis (uczeń M0 na próbach M0), tylko na innej puli
+   i z innym losowaniem prób. Różnią się o −0,9, −2,0 i −0,4 punktu. Różnice rzędu 1–2 punktów mieszczą
+   się więc w tym, co zmienia sama pula.
+5. **Szablony zarezerwowane zachowują się skokowo.** Wynik na jednym szablonie potrafi zmienić się
+   o kilkanaście zadań z 20 między ziarnami (`tablice-2-rozstep`: U0 20, 16, 6, U1 6, 8, 20;
+   `napisy-1-co-k`: U0 3, 4, 5, U1 5, 11, 20; `tablice-3-drugi`: U0 14, 7, 14, U1 3, 4, 11). Dziewięć
+   szablonów po 20 zadań to w praktyce dziewięć obserwacji, a przedział liczony z losowania zadań
+   traktuje je jak 180 niezależnych. Niepewność na tej części jest większa, niż pokazuje przedział.
+6. **Druga runda niewiele dodaje ponad pierwszą.** U1 − G1 to 0,0, +1,5 i +7,0 punktu (średnio +2,8).
+   U1 ma średnio 81,9%, tyle co uczeń na rozwiązaniach wzorcowych z E03 (81,5%), przy czym na szablonach
+   zarezerwowanych jest od niego lepszy o 14,1 punktu.
+7. **Dane od G1 są czystsze.** Wśród przykładów U0 na szerszych wejściach pada 1,6–2,5%, wśród
+   przykładów U1 0,2–1,0%. W E03b dla M0 na pulach A było to 0,8–1,4%; na pulach B M0 wypada gorzej.
+8. **Budżet.** Tokeny treningu U1 wobec U0: −1,3%, +1,2%, +4,3%, czyli poniżej 5% zapowiedzianych
+   w odpowiedzi na opinię Codexa. Próby G1 to −1,9%, +4,6% i +10,6% tokenów wobec prób M0. Największy
+   efekt jest w ziarnie z największą różnicą w obu miarach; tych dwóch rzeczy E04 nie rozdziela.
+9. **Ostrzejszy sędzia nie zmienia wyniku.** Po sprawdzeniu przyjętych odpowiedzi na szerszych wejściach
+   (narzędzie z E03b) uczniowie tracą 0,2–1,0 punktu, a U1 − U0 wynosi +1,1, +3,1, +7,6, średnio +4,0,
+   przedział [+1,9; +6,0] (`wyniki/E04/szerzej/zestawienie.txt`).
+
+### Czego ten wynik nie mówi
+
+- Nie mówi, że dwie rundy są lepsze niż jedna runda z dwa razy większym budżetem. U1 korzysta pośrednio
+  z puli A i z treningu G1; takiego wariantu tu nie było (sekcja „Czego E04 nie rozstrzyga”).
+- Nie mówi, że uczeń lepiej uczy rzeczy nowych. Na szablonach zarezerwowanych przeniesienie nie jest
+  potwierdzone, a rozrzut jest duży.
+- Nie mówi nic o kolejnych generacjach ani o innym modelu.
+
+### Odstępstwa od karty
+
+1. Etap prób na Macu przeszedł za czwartym podejściem (6:16–7:48). Trzy razy żądanie z R620 wczytało
+   gemmę w trakcie generowania i przebieg padł na braku pamięci. Skrypt ponawiający czekał na ciszę
+   i wznawiał; gotowych plików prób nie liczył drugi raz, przerwany plik powstawał od nowa. Treningi
+   trzech ziaren (8:49–10:47) przeszły bez przerw.
+2. `opis.py` powstał po próbach nauczycieli, przed treningami uczniów. `szerzej.py` i kontrola odpowiedzi
+   uczniów ostrzejszym sędzią powstały po poznaniu wyniku. Oba są poza kartą i niczego nie rozstrzygają.
+3. Czas Maca: około 3,5 godziny z budżetu 4 (próby 92 minuty razem z czekaniem, treningi 118 minut).
+
+### Co dalej
+
+Karta przewiduje przy efekcie dodatnim powtórkę na nowych ziarnach z dwoma dodatkowymi wariantami (dane
+G1 przycięte do liczby przykładów M0; jedna runda z podwojonym budżetem: pule A i B razem, 240 kroków).
+Z tego przebiegu dochodzą trzy wymagania: nowy test, wyrównany budżet tokenów oraz więcej szablonów
+zarezerwowanych albo wnioskowanie po szablonach, bo dziewięć szablonów daje za duży rozrzut.

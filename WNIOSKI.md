@@ -61,6 +61,22 @@ Stan na 16.12.2026.
     odpada 0,8–1,4% przykładów samouczenia i najwyżej 1,2% przyjętych odpowiedzi modelu wyjściowego
     i uczniów z samouczenia, ale 8–17% przyjętych
     odpowiedzi ucznia na rozwiązaniach wzorcowych na nowych szablonach. Rozstrzygnięć E03 to nie zmienia.
+11. **Uczeń po rundzie samouczenia jest trochę lepszym nauczycielem niż model wyjściowy, ale to na razie
+    przesłanka.** (zmierzone raz, E04, trzy ziarna, ten sam test co E03) Uczeń trenowany na sprawdzonych
+    próbach ucznia z E03 ma 81,9%, uczeń trenowany na sprawdzonych próbach modelu wyjściowego 77,9%:
+    +0,9, +3,5 i +7,4 punktu, średnio +4,0 przy progu 3 i odchyleniu 3,3. Warunki z karty są spełnione
+    o włos; po pominięciu jednego szablonu średnia spada do +2,6. Stała część jest na szablonach znanych
+    (+4,4, +2,8, +4,7), na zarezerwowanych różnica skacze od −6,1 do +12,8. Ulepszony nauczyciel
+    rozwiązuje 92–94% zadań puli wobec 80–81%, więc jego uczeń dostaje 415–425 przykładów zamiast
+    360–365, głównie z szablonów, z którymi model wyjściowy ma kłopot. Wymaga powtórki na nowych
+    ziarnach i nowym teście; nie mówi, czy dwie rundy są lepsze niż jedna z podwojonym budżetem.
+12. **Druga runda dodaje dużo mniej niż pierwsza.** (zmierzone raz, E04, opisowo) Pierwsza runda dała
+    +15,9 punktu nad modelem wyjściowym, druga +2,8 nad uczniem pierwszej rundy (0,0, +1,5, +7,0).
+    Uczeń drugiej rundy dochodzi do poziomu ucznia na rozwiązaniach wzorcowych (81,9% wobec 81,5%),
+    a na szablonach zarezerwowanych jest od niego lepszy o 14,1 punktu.
+13. **Ten sam przepis na innej puli zadań daje wynik różny o 1–2 punkty.** (zmierzone, E04 wobec E03)
+    Uczeń modelu wyjściowego na puli B wobec ucznia modelu wyjściowego na puli A: −0,9, −2,0, −0,4.
+    Różnic tej wielkości nie da się w tym układzie odróżnić od szumu.
 
 ## Hipotezy
 
@@ -78,6 +94,10 @@ Stan na 16.12.2026.
    własnym stylu.** Pasuje do E03 (punkt 9), ale równie dobrze może chodzić o to, że w jego danych
    nie ma zadań, których model nie umie. Do rozdzielenia: uczeń na rozwiązaniach wzorcowych
    ograniczonych do zadań, które model wyjściowy rozwiązał.
+5. **Lepszy nauczyciel uczy lepiej głównie dlatego, że rozwiązuje więcej trudnych zadań, a nie dlatego,
+   że jego rozwiązania są lepsze.** Pasuje do E04: dodatkowe przykłady są w szablonach trudnych dla
+   modelu wyjściowego i tam uczeń zyskuje. Do rozdzielenia: dane ulepszonego nauczyciela przycięte do
+   zadań, które rozwiązał też model wyjściowy, albo do tej samej liczby przykładów.
 
 ## Zasady pracy
 
@@ -132,12 +152,26 @@ Stan na 16.12.2026.
     żądanie, więc dłuższe przebiegi trzeba z Damianem umawiać na konkretne godziny.
 15. **Po starcie etapu sprawdzamy log po kilku minutach, a czujka pilnuje także błędu.** Awaria ziaren
     2 i 3 leżała 10 minut niezauważona, bo czujka czekała tylko na linię „koniec”.
+16. **Czujka czeka na linię w logu albo na plik, nie na brak procesu.** Polecenie `pgrep -f wzorzec`
+    wysłane przez `ssh` dopasowuje samo siebie, więc „proces jeszcze działa” jest zawsze prawdą.
+    16.12.2026 taka czujka nie zgłosiła końca oceny prób E04 i straciliśmy około 50 minut.
+17. **Zadania z jednego szablonu nie są niezależnymi obserwacjami.** W E04 wynik na jednym szablonie
+    zarezerwowanym zmieniał się między ziarnami o kilkanaście zadań z 20 (na przykład 6, 8, 20 albo
+    20, 16, 6). Przedział liczony z losowania zadań traktuje 180 zadań jak 180 obserwacji, a jest ich
+    w praktyce dziewięć, więc zaniża niepewność. Następny test powinien mieć więcej szablonów
+    zarezerwowanych, a wniosek o przeniesieniu liczymy też po szablonach.
+18. **Przy wyniku ledwie nad progiem podajemy, o ile go przekracza i co go obala.** W E04 średnia była
+    o punkt nad progiem i o 0,7 nad odchyleniem między ziarnami, a jeden szablon decydował o przejściu
+    progu. Samo „efekt dodatni” bez tych liczb byłoby mylące.
 
 ## Otwarte pytania
 
 - Pytanie główne projektu: czy uczeń po rundzie samouczenia jest lepszym nauczycielem następnej
-  generacji niż model wyjściowy przy równym budżecie (E04, w toku od 16.12.2026).
-- Czy przyrost z E03 utrzyma się w drugiej rundzie i czy dwie rundy są lepsze niż jedna większa.
+  generacji niż model wyjściowy przy równym budżecie. E04 dał małą dodatnią przesłankę (+4,0 punktu);
+  potrzebna powtórka na nowych ziarnach i nowym teście.
+- Czy dwie rundy są lepsze niż jedna runda z podwojonym budżetem (pule A i B razem, 240 kroków).
+- Skąd bierze się przewaga ulepszonego nauczyciela: z liczby przykładów, ich składu czy jakości
+  (hipoteza 5).
 - Czy wyniki E00b i E02 zmienią się przy tempie 1e-5.
 - Dlaczego uczeń na rozwiązaniach wzorcowych przenosi się na nowe szablony gorzej niż uczeń
   z samouczenia (hipoteza 4).
