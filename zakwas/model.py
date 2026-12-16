@@ -2,13 +2,14 @@
 """Mały model na Macu (MLX): odpowiadanie na zadania i trening LoRA na modelu 4-bitowym.
 
     model.py odpowiadaj --model M [--adapter KATALOG] --zadania Z.jsonl --out ODP.jsonl
-                        [--proby 1] [--temp 0.0] [--ziarno 0] [--polecenie wynik|rozumowanie|kroki]
+                        [--proby 1] [--temp 0.0] [--ziarno 0] [--polecenie wynik|rozumowanie|kroki|kod]
     model.py trenuj     --model M --dane D.jsonl --adapter KATALOG --kroki 300 --wsad 8 [--ziarno 0]
-                        [--polecenie wynik|rozumowanie|kroki]
+                        [--polecenie wynik|rozumowanie|kroki|kod]
     model.py dlugosci   --model M --dane D.jsonl --polecenie kroki [--max-tokenow N]   (sam tokenizer)
 
 Zadania: {"id", "kod"}. Dane treningowe: {"id", "kod", "odpowiedz"}. Odpowiedzi: {"id", "proba", "tekst"}.
 W trybie „kroki” zadania i dane mają też pole „zmienne” (nazwy zmiennych śladu, z wzorzec.py --slad).
+W trybie „kod” (od E03) zadanie to {"id", "opis", "sygnatura"}: model pisze metodę, a nie przewiduje wynik.
 Tekst, na którym model się uczy, to dokładnie tekst promptu z odpowiadania + odpowiedź + znacznik końca,
 więc format treningu i odpowiadania jest ten sam z konstrukcji.
 """
@@ -53,8 +54,15 @@ POLECENIA = {
         "Then finish with one last line in exactly this form:\nOUTPUT: <the exact output>"
         "\n\n```csharp\n{kod}\n```"
     ),
+    # tryb od E03: model pisze metodę C# według opisu; sprawdzają ją ukryte testy (sprawdz.py na R620)
+    "kod": (
+        "Write a C# method with exactly this signature:\n\n{sygnatura}\n\n{opis}\n\n"
+        "Reply with the method only, in a single ```csharp code block. Do not add a class, a Main method, "
+        "using directives or any explanation. System, System.Linq, System.Collections.Generic and System.Text "
+        "are already imported."
+    ),
 }
-MAX_TOKENOW = {"wynik": 32, "rozumowanie": 320, "kroki": 200}
+MAX_TOKENOW = {"wynik": 32, "rozumowanie": 320, "kroki": 200, "kod": 320}
 MAX_DLUGOSC = 1024  # najdłuższy przykład treningowy w tokenach (prompt + odpowiedź)
 LORA = {"rank": 8, "dropout": 0.0, "scale": 20.0}
 
@@ -68,6 +76,8 @@ def polecenie(zadanie, tryb):
     if tryb == "kroki":
         zm = zadanie["zmienne"]
         return POLECENIA[tryb].format(kod=zadanie["kod"], zmienne=", ".join(zm), wzor=" ".join(f"{z}=<value>" for z in zm))
+    if tryb == "kod":
+        return POLECENIA[tryb].format(sygnatura=zadanie["sygnatura"], opis=zadanie["opis"])
     return POLECENIA[tryb].format(kod=zadanie["kod"])
 
 
