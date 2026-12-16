@@ -120,6 +120,11 @@ Stan na 16.12.2026.
    W E04 i E05 uczniowie na jego rozwiązaniach kończą trening ze stratą 0,04–0,05, a na rozwiązaniach
    modelu wyjściowego z 0,07–0,08, także przy tych samych zadaniach (U1w). Nie sprawdzaliśmy, czy to ma
    związek z wynikiem na teście.
+7. **Dodatkowe zadania i autor rozwiązań pomagają w różnych miejscach.** (z opinii Codexa po E05, po
+   obejrzeniu wyników) W E05 dołożenie zadań rozwiązanych tylko przez ulepszonego nauczyciela pomaga na
+   szablonach znanych we wszystkich ziarnach (+16, +14, +16 zadań z 360), a rozwiązania ulepszonego
+   nauczyciela zamiast modelu wyjściowego pomagają na szablonach zarezerwowanych (+5, +34, +26 z 180).
+   Dziewięć szablonów zarezerwowanych to wąska próba; do sprawdzenia na nowych danych.
 
 ## Zasady pracy
 
@@ -197,10 +202,13 @@ Stan na 16.12.2026.
     wymagała pul rozłącznych ze wszystkimi dawnymi zadaniami; osiem szablonów ma po 190–380 różnych
     zadań i generator stanął. Zapas wariantów każdego szablonu (zasada 6) trzeba liczyć z uwzględnieniem
     wszystkich wcześniejszych eksperymentów.
-22. **Pytanie o różnicę rzędu 3 punktów między dwoma pojedynczymi treningami wymaga więcej niż trzech
-    ziaren.** Odchylenie takiej różnicy między ziarnami wynosi w tym układzie około 4 punktów (E05:
-    4,2, 4,3, 4,4, 4,6). Przed kartą liczymy, ile ziaren trzeba, żeby oczekiwany efekt przeszedł warunek
-    „średnia ponad rozrzut”, i albo je planujemy, albo piszemy w karcie, że pytanie jest poza zasięgiem.
+22. **Różnicy rzędu 3 punktów między dwoma pojedynczymi treningami ten układ nie rozróżnia, a samo
+    dokładanie ziaren tego nie zmienia.** Odchylenie takiej różnicy między ziarnami wynosi około
+    4 punktów (E05: 4,2, 4,3, 4,4, 4,6). Warunek z konstytucji 3.5 porównuje średnią z rozrzutem
+    pojedynczych wyników, a ten nie maleje z liczbą ziaren; warunek zgodnego znaku tylko się zaostrza.
+    Trzeba zmniejszyć szum jednego pomiaru (kilka treningów na wariant w każdym ziarnie, większy test)
+    albo napisać w karcie, że pytanie jest poza zasięgiem. Pierwsza wersja tej zasady mówiła „więcej
+    ziaren”; poprawiona po opinii Codexa z 16.12.2026.
 
 ## Otwarte pytania
 

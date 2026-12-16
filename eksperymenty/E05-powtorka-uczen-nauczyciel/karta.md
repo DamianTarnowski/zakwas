@@ -261,7 +261,10 @@ trening (zasada 14 w `WNIOSKI.md`), a nasze zdjęcie gemmy przerywa cudze żąda
 
 ## Wynik
 
-Dopisane 16.12.2026. Kod przebiegu: commit `c84be6f` (karta po recenzji, skrypty, analiza). Surowe
+Dopisane 16.12.2026; tego samego dnia doprecyzowane po opinii Codexa
+(`recenzje/2026-12-16-codex-wynik-e05.md`): punkt 8 (które różnice zmieniają znak) i zaokrąglenie
++13,3 w punkcie 2. Liczby i rozstrzygnięcia bez zmian. Kod przebiegu: commit `c84be6f` (karta po
+recenzji, skrypty, analiza). Surowe
 odpowiedzi, dane treningowe, oceny i logi: R620 `/mnt/ssd/zakwas/wyniki/E05`, zadania i wzorce
 `/mnt/ssd/zakwas/dane/e05`, adaptery: Mac `~/zakwas/adaptery/e05-z{4,5,6}/{G1,U0,U1,D,U1w}`, sumy
 kontrolne w `sumy.txt`. Zestawienie liczy `analiza.py` (`wyniki/E05/zestawienie.json` i `zestawienie.txt`).
@@ -339,7 +342,7 @@ końcu: G1, U0 i D 0,07–0,08; U1 0,04; U1w 0,04–0,05.
    i E05: +0,9, +3,5, +7,4, +5,2, +5,7, +7,4 (średnio +5,0, odchylenie 2,5), na dwóch różnych testach
    i z dwoma niezależnie wytrenowanymi kompletami nauczycieli. Po pominięciu dowolnego szablonu średnia
    E05 zostaje między +5,1 (bez `napisy-1-co-k`) a +6,7; w E04 jeden szablon decydował o progu.
-2. **W E05 przewaga jest też na szablonach zarezerwowanych**: +13,4 / +9,4 / +8,9, średnio +10,6,
+2. **W E05 przewaga jest też na szablonach zarezerwowanych**: +13,3 / +9,4 / +8,9, średnio +10,6,
    przedział z losowania zadań [+6,3; +14,8], z losowania dziewięciu szablonów [+2,2; +18,9]. Karta tego
    nie rozstrzyga. W E04 było tam −6,1 / +5,0 / +12,8, więc to jeden z dwóch przebiegów.
 3. **Na szablonach znanych efekt jest mniejszy i mniej równy niż w E04**: +1,1 / +3,9 / +6,7 wobec
@@ -361,8 +364,10 @@ końcu: G1, U0 i D 0,07–0,08; U1 0,04; U1w 0,04–0,05.
 8. **Hipoteza 5 z `WNIOSKI.md` nie dostała poparcia.** Zakładała, że przewaga U1 bierze się z zadań,
    które rozwiązał tylko G1. W średnich jest odwrotnie: rozwiązania G1 na tych samych zadaniach dają
    +3,8 (U1w − U0), a dodatkowe zadania +2,3 (U1 − U1w); na szablonach zarezerwowanych +12,0 wobec
-   −1,5. Żadna z tych liczb nie spełnia kryterium i każda zmienia znak między ziarnami, więc mechanizm
-   zostaje otwarty. Jedna obserwacja jest równa we wszystkich ziarnach: uczniowie na rozwiązaniach G1
+   −1,5. Żadna z tych liczb nie spełnia kryterium; na całym teście każda zmienia znak między ziarnami.
+   W rozbiciu znak jest zgodny w dwóch miejscach: U1 − U1w na szablonach znanych (+16, +14, +16 zadań
+   z 360) i U1w − U0 na zarezerwowanych (+5, +34, +26 z 180). To obserwacja po fakcie, na dziewięciu
+   szablonach zarezerwowanych; mechanizm zostaje otwarty. Jedna obserwacja jest równa we wszystkich ziarnach: uczniowie na rozwiązaniach G1
    kończą trening ze stratą 0,04–0,05, a na rozwiązaniach M0 z 0,07–0,08, czyli rozwiązania G1 są dla
    ucznia bardziej przewidywalne.
 9. **U1 jest średnio lepszy od górnej granicy z E03** (83,5% wobec 81,5%), bo UG na szablonach
