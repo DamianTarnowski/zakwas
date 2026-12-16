@@ -5,6 +5,7 @@
     dane_kod.py z-prob    --pula P.wzorce.jsonl --odp PROBY.jsonl --oceny OCENY.jsonl --test-skroty T.txt
                           --test-szablony S.txt --out SW.dane.jsonl --bez-filtra BW.dane.jsonl
                           --decyzja decyzja.json --ziarno 1 --oczekiwane-proby 4 --min-przykladow 90
+                          (--bez-filtra można pominąć: wtedy powstają tylko dane z weryfikatorem)
     dane_kod.py kontrola  --dane D.jsonl --test-skroty T.txt --test-szablony S.txt
 
 z-wzorcow: każde zadanie puli z rozwiązaniem wzorcowym w bloku ```csharp (postać, o którą prosi polecenie).
@@ -103,8 +104,11 @@ def main():
         if oceny[(i, proba)]:
             sw.setdefault(i, teksty[(i, proba)])
     # BW: tyle samo zadań, wylosowanych z całej puli; próba numer 0 bez sprawdzania.
-    wylosowane = set(random.Random(f"e03-bw:{args.ziarno}").sample(sorted(po_id), len(sw)))
-    bw = {i: teksty[(i, 0)] for i in wylosowane}
+    # Bez --bez-filtra (od E04) wariantu BW nie składamy.
+    bw = {}
+    if args.bez_filtra:
+        wylosowane = set(random.Random(f"e03-bw:{args.ziarno}").sample(sorted(po_id), len(sw)))
+        bw = {i: teksty[(i, 0)] for i in wylosowane}
 
     trafione = sum(oceny.values())
     decyzja = {
@@ -115,9 +119,10 @@ def main():
         "bw_przykladow_poprawnych": sum(oceny[(i, 0)] for i in bw),
         "trenuj_SW": len(sw) >= args.min_przykladow,
     }
-    decyzja["trenuj_BW"] = decyzja["trenuj_SW"]
+    decyzja["trenuj_BW"] = decyzja["trenuj_SW"] and bool(args.bez_filtra)
     zapisz([z for z in pula if z["id"] in sw], sw, args.out)
-    zapisz([z for z in pula if z["id"] in bw], bw, args.bez_filtra)
+    if args.bez_filtra:
+        zapisz([z for z in pula if z["id"] in bw], bw, args.bez_filtra)
     with open(args.decyzja, "w", encoding="utf-8") as f:
         json.dump(decyzja, f, ensure_ascii=False, indent=1)
     print("decyzja:", json.dumps(decyzja, ensure_ascii=False))
