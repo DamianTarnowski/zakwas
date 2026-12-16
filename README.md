@@ -12,6 +12,7 @@ kwaśnieje, i właśnie to chcemy mierzyć.
 - Eksperymenty: katalog `eksperymenty/`
 
 - Wspólny kod: katalog `zakwas/` (generator zadań, wzorce z kompilatora, sędzia, skrypt modelu)
+- Wnioski z całego projektu: [WNIOSKI.md](WNIOSKI.md)
 - Recenzje innych modeli: katalog `recenzje/`
 
 ## Stan na 16.12.2026

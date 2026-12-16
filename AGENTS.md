@@ -14,6 +14,8 @@ z rozmów. Zmienia ją tylko Damian.
 - Żadnych atrap modeli w testach pętli.
 - Wagi, adaptery i surowe wyniki nie idą do gita.
 - Każdy przebieg dostaje linię w `dziennik.md`, także nieudany.
+- Wnioski ogólne spisujemy w `WNIOSKI.md`: po każdym eksperymencie i po każdej rzeczy, która zmienia
+  sposób pracy, prowadzący dopisuje tam, co z tego wynika dla całego projektu (ze źródłem i siłą wniosku).
 - Nie buduj panelu, bazy ani orkiestracji, dopóki konstytucja tego nie dopuszcza (punkt 3.9).
 
 ## Kto prowadzi i jak pracują inne modele
