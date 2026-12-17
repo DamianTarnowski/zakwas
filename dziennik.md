@@ -287,3 +287,9 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
 - 17.12.2026 — E06, etapy U0w dla ziaren 4, 5, 6 (Mac 4:39–5:39, po jednym podejściu; oceny kod 0): U0w 80,7 / 78,9 / 77,8%.
   U1w − U0w średnio +2,0, U0w − U0 +1,8, opisowo. **E06 zakończony**, 8 h 58 min Maca. Gemma wróciła, blokady nie ma,
   `tmp/` na R620 bez naszych plików.
+- 17.12.2026 — **RP10 Codexa (dziesięć linii), werdykty gotowe 6:36, przeliczone `kontrola-prowadzacego.py`** (sumy
+  plików zgodne, CSV zgodny z surowymi ocenami, 59 940 wierszy). U1 − U0: całość +2,61 [+1,31; +3,91], „nie rozstrzygnięto;
+  mały dodatni efekt, poniżej progu”; znane +5,06 „przewaga”; zarezerwowane −2,30 „nie rozstrzygnięto”. U1 − D: +0,71
+  [−0,43; +1,85], „efekt co najmniej 3 punktów wykluczony”. Odstępstwo: o 4:35 Codex pokazał Damianowi na jego pytanie wyniki
+  pierwszych czterech linii, już po zapisaniu celu dziesięciu. Hipoteza 9 (styl) sprawdzona `styl-prowadzacego.py`: 10 z 10
+  linii na znanych i na zarezerwowanych. Raport Codexa i scalenie gałęzi: po jego zakończeniu.

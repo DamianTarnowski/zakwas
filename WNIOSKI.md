@@ -106,6 +106,22 @@ Stan na 17.12.2026.
     Różnica dwóch pojedynczych uczniów ma z samego treningu odchylenie 2,3–2,8. Oba źródła są podobnej wielkości,
     więc potrzeba i kilku treningów na wariant, i wielu niezależnych pul. Usunięcie 5–9 przykładów z około 360
     zmieniło wynik pojedynczego ucznia o −0,7, +3,0 i +3,1.
+19. **Uczeń po rundzie samouczenia jest trochę lepszym nauczycielem niż model wyjściowy, ale efekt jest mały i dotyczy
+    znanych rodzajów zadań.** (zmierzone, RP10, dziesięć niezależnych linii, po trzy treningi; wykonał Codex, przeliczone
+    niezależnym programem napisanym przed wynikami) Na całym teście +2,61 (przedział z linii [+1,31; +3,91], dziewięć
+    linii z dziesięciu dodatnich): „nie rozstrzygnięto; mały dodatni efekt, poniżej progu”. Na znanych +5,06 [+3,37; +6,76],
+    wszystkie linie dodatnie: przewaga (drugorzędne). Na zarezerwowanych −2,30 [−4,66; +0,07]. Wynik dotyczy tych
+    36 szablonów: przy losowaniu także szablonów przedział dla całości to [−1,3; +6,3].
+20. **Dwie rundy nie dają wyraźnie więcej niż jedna runda z podwojonym budżetem.** (zmierzone, RP10) +0,71, przedział
+    [−0,43; +1,85]: efekt co najmniej 3 punktów wykluczony w tym układzie. Na znanych +2,20 [+1,14; +3,26], poniżej progu.
+21. **Druga runda potrafi wzmocnić błąd pierwszej.** (zmierzone w RP10, ale znalezione po obejrzeniu wyników) Cały spadek na
+    zarezerwowanych robi jeden szablon, `tablice-3-drugi` (druga największa różna wartość): −30,8 punktu, bez niego
+    +1,3. Uczniowie wybierają różne wartości i zapominają posortować: U0 w 32% odpowiedzi, G1 w 40%, D w 43%, U1 w 63%.
+    W E06 spadek był w innych szablonach, więc to przykład, a nie ogólna reguła.
+22. **Nawyki pisania kodu przechodzą z nauczyciela na ucznia.** (zmierzone, RP10, przewidywanie zapisane przed wynikami)
+    Ten sam szkielet kodu co własny nauczyciel G1: 50,9% zadań znanych i 52,4% zarezerwowanych, co nauczyciel z innej
+    linii: 33,6% i 41,6%. Różnica dodatnia w 10 z 10 linii w obu częściach. U ucznia modelu wyjściowego, który G1
+    nigdy nie widział, różnicy nie ma (+0,2 i −1,7).
 
 ## Hipotezy
 
@@ -145,6 +161,7 @@ Stan na 17.12.2026.
    szkielet kodu w 40% zadań znanych i 37% nowych, a bez niego w 25–27%. **Zapisane 17.12.2026 przed otwarciem wyników
    RP10:** zgodność szkieletów na teście między U1 i G1 tej samej linii będzie wyższa niż między U1 i G1 innych linii,
    w co najmniej 9 z 10 linii na znanych i w co najmniej 8 z 10 na nowych (miara z `dziedziczenie-stylu.py`).
+   **Potwierdzone: 10 z 10 i 10 z 10** (punkt 22 w „Co wiemy”).
 10. **Kolejne rundy zmniejszają różnorodność prób nauczyciela, mocniej niż jedna długa runda.** (z opinii Gemini,
    przeliczone) Cztery identyczne odpowiedzi na zadanie: M0 0,2%, D 2,2%, U1 6,1%. Trzy linie. Jeśli tak jest, następne
    rundy odkrywają coraz mniej nowych zadań. Do sprawdzenia na nowych liniach, z próbami U1 i D.
@@ -256,8 +273,8 @@ Sprawdzone u źródła 16.12.2026 (wskazane miejsca w tekście, nie całe prace)
 
 ## Otwarte pytania
 
-- Pytanie główne projektu jest znowu otwarte: E04 i E05 mówiły „tak” w wąskim sensie, E06 tego nie utrzymał.
-  Rozstrzygnąć ma RP10 (dziesięć niezależnych linii, po trzy treningi na wariant).
+- Pytanie główne projektu ma odpowiedź „trochę tak” (punkt 19): mały efekt na znanych rodzajach zadań, bez wykazanego
+  przeniesienia na nowe. Otwarte: czy przy bardziej różnorodnych zadaniach efekt rośnie i czy się przenosi.
 - Czy dwie rundy są lepsze niż jedna runda z podwojonym budżetem. E05: nie wykazano różnicy (średnio
   +3,0 dla dwóch rund, odchylenie 4,3), E06 też nie (−1,9, odchylenie 2,8).
 - Ile z rozrzutu między pulami pochodzi z zadań, ile z losowania prób, a ile z treningu nauczyciela (część

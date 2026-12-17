@@ -60,8 +60,12 @@ za duży, żeby to rozstrzygnąć, a samo dokładanie ziaren go nie zmniejsza.
 E06 (17.12.2026) powtórzył treningi uczniów E05 na tych samych danych z innym ziarnem treningu. Przewaga
 ucznia ulepszonego nauczyciela spadła z +6,1 do +1,2 punktu, poniżej progu. Wynik E05 był więc w dużej
 części szczęściem w treningu, a odpowiedź „tak” na pytanie główne jest niestabilna. Równa zostaje tylko
-przewaga na szablonach znanych (około +4), na nowych szablonach wynik zmienia znak. Rozstrzygnąć ma RP10:
-dziesięć niezależnych linii na wynajętej karcie (`zlecenia/2026-12-17-codex-niezalezne-linie.md`, w toku).
+przewaga na szablonach znanych (około +4), na nowych szablonach wynik zmienia znak.
+
+RP10 (17.12.2026, Codex na wynajętej karcie, dziesięć niezależnych linii) daje najmocniejszą odpowiedź, jaką mamy: uczeń
+ulepszonego nauczyciela jest lepszy o 2,6 punktu (przedział od 1,3 do 3,9, poniżej progu 3), na znanych rodzajach
+zadań o 5,1, a na nowych przewagi nie ma. Dwie rundy wobec jednej z podwojonym budżetem: +0,7, czyli
+wyraźnej przewagi nie ma. Szczegóły: punkty 19–22 w `WNIOSKI.md`.
 
 - Karty: `eksperymenty/E00-rozruch`, `E00b-rozumowanie`, `E00c-krzywa`, `E02-sprawdzalne-kroki`,
   `E03-pisanie-kodu`, `E03a-tempo-uczenia`, `E03b-szersze-testy`, `E04-uczen-nauczyciel-kod`,
