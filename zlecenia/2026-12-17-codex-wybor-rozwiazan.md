@@ -50,3 +50,12 @@ linie po kolei od 11, minimum 6, i ustalić ich liczbę przed otwarciem ocen. Ma
   przez Damiana to 09:00 w Polsce. Bez zwiększenia wydatków ponad środki na koncie.
   Wybór między kodami G1 nie wymaga nowych prób nauczyciela. Bez odczytu ocen uczniów RP11
   przed zamknięciem liczby pełnych linii.
+
+- 17.12, 06:43–06:45. Karta i skrypty zapisane w `155fec9` przed przebiegiem.
+  R620 potwierdził sumy i kwalifikację w każdej linii. 3573 zadania w zestawieniu po liniach,
+  12 785 przyjętych prób w tej grupie, 10 966 różnych par zadanie–kod. Od 333 do 371
+  zakwalifikowanych zadań na linię. Rozpoczęto pomiar ich przewidywalności przez M0.
+  **Ustalam docelowo dziesięć linii 11–20** z taką samą liczbą treningów. Przyjmuję
+  ten cel na podstawie pomiarów RP10, przed jakąkolwiek oceną nowego ucznia. W razie
+  przerwania przez awarię lub twardy limit czasu zapiszę faktycznie kompletny prefiks
+  przed otwarciem wyników. Planowane zakończenie przed 09:00.
