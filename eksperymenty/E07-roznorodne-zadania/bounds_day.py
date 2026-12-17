@@ -36,15 +36,16 @@ def limits(folder,part,left,right,paired):
             maybe[k]+=int(v["kategoria"] in UNCERTAIN)
     assert len(lines[left])==len(lines[right])==10
     assert len(tasks)==dict(external=518,R=500,known=360,new=180)[part]
-    assert set(count.values())=={3} and len(count)==20*len(tasks)
+    rep = {name:(1 if name=="X4" else 3) for name in lines}
+    assert all(value==rep[a] for (a,_,_),value in count.items()) and len(count)==20*len(tasks)
     base = {a:[] for a in lines}
     upper = {a:[] for a in lines}
     for a in lines:
         for z in sorted(lines[a]):
             n = sum(ok[a,i,z] for i in tasks)
             m = sum(maybe[a,i,z] for i in tasks)
-            base[a].append(100*n/(3*len(tasks)))
-            upper[a].append(100*(n+m)/(3*len(tasks)))
+            base[a].append(100*n/(rep[a]*len(tasks)))
+            upper[a].append(100*(n+m)/(rep[a]*len(tasks)))
     mu = st.mean(base[left])-st.mean(base[right])
     assert abs(mu-load(folder/"analysis.json")["comparisons"][f"{left}-{right}/{part}"]["mean"])<1e-10
     mean_low = st.mean(base[left])-st.mean(upper[right])
@@ -66,7 +67,7 @@ def limits(folder,part,left,right,paired):
         for i in sorted(tasks):
             def score(a):
                 return sum(ok[a,i,z]+(maybe[a,i,z] if a==benefit else 0) for z in lines[a])
-            arr.append(100*(score(left)-score(right))/30)
+            arr.append(100*(score(left)*(3//rep[left])-score(right)*(3//rep[right]))/30)
         return boot(arr)
     # Monotonicity of each resampled mean for a fixed set of indices.
     return dict(flagged={a:sum(maybe[a,i,z] for i in tasks for z in lines[a]) for a in lines},
@@ -81,11 +82,8 @@ if __name__=="__main__":
     args=p.parse_args()
     checks={7:[("external","U0","U0-w",False),("R","U1","U0",True),("R","U1","D",True)],
             9:[("new","M","K",True),("known","M","U1",True),("external","M","K",True)]}
-    if args.study==8:
-        # X4 has one run per line, so the three-run bound is intentionally not used.
-        print("E08 uses unequal replication")
-    else:
-        result = {f"{a}-{b}/{part}":limits(args.folder,part,a,b,match)
-                  for part,a,b,match in checks[args.study]}
-        store(args.folder/"execution-limits.json",result)
-        print(result)
+    checks[8]=[("external","X4","U0",True),("R","X4","U0",True)]
+    result = {f"{a}-{b}/{part}":limits(args.folder,part,a,b,match)
+              for part,a,b,match in checks[args.study]}
+    store(args.folder/"execution-limits.json",result)
+    print(result)

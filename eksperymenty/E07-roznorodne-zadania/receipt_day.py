@@ -7,10 +7,11 @@ import re
 import tarfile
 
 from bridge_day import Session, HOME, HOST, ROOT, record
-from schema_day import sha,load,store,OWNER,verify_answers,verify_input,tasks,split
+from schema_day import sha,load,store,OWNER,verify_answers,verify_input,tasks,split,rows,name,tag,dump
 import archive_day
 
 GPU_LEDGER = r'''
+set -euo pipefail
 test ! -e outgoing/gpu-logs.tgz
 (
  find jobs -maxdepth 1 -type f \( -name '*.code' -o -name '*.log' -o -name '*.sh' \)
@@ -27,6 +28,7 @@ tar -cf - --no-recursion -T receipt-list receipt-sha | gzip -1 > outgoing/gpu-lo
 mv outgoing/gpu-logs.tgz.part outgoing/gpu-logs.tgz
 '''
 JUDGE_LEDGER = r'''
+set -euo pipefail
 test ! -e outgoing/judge-logs.tgz
 (
  find jobs -maxdepth 1 -type f \( -name '*.code' -o -name '*.log' \)
@@ -34,9 +36,14 @@ test ! -e outgoing/judge-logs.tgz
  if test -f worker-review.jsonl; then echo worker-review.jsonl; fi
 ) | LC_ALL=C sort > receipt-list
 # Guard against unexpected diagnostic output containing test material.
-if xargs -d '\n' -a receipt-list grep -lE '"(oczekiwane|wejscia|assertions)"[[:space:]]*:'; then
- exit 3
-fi
+python3 -B - <<'PY'
+from pathlib import Path
+import re
+for f in Path("receipt-list").read_text().splitlines():
+    p=Path(f)
+    assert p.is_file() and not p.is_symlink() and p.resolve()==Path.cwd()/p
+    assert not re.search(rb'"(oczekiwane|wejscia|assertions)"\s*:',p.read_bytes())
+PY
 xargs -d '\n' -a receipt-list sha256sum > receipt-sha
 tar -cf - --no-recursion -T receipt-list receipt-sha | gzip -1 > outgoing/judge-logs.tgz.part
 mv outgoing/judge-logs.tgz.part outgoing/judge-logs.tgz
@@ -66,12 +73,57 @@ def verify_logs(path):
     return observed
 
 
+def check_completeness(s,host,files):
+    # Compare the received archive to the remote inventory and the independent controller timeline.
+    live = s.remote(host,"cat receipt-list").splitlines()
+    assert len(live)==len(files) and set(live)==set(files)
+    labels = {v["label"] for v in rows(HOME/"timeline.jsonl")
+              if v["event"]=="job" and v.get("host")==host}
+    assert labels
+    success = hashlib.sha256(b"0\n").hexdigest()
+    code_labels = {f[5:-5] for f in files if f.startswith("jobs/") and f.endswith(".code")}
+    assert labels<=code_labels,(host,labels-code_labels)
+    for label in code_labels:
+        prefix = "jobs/"+label
+        assert prefix+".log" in files
+        if host=="gpu":
+            assert prefix+".sh" in files
+        if host=="judge" and label=="archive-save-gate1-first":
+            assert files[prefix+".code"]==hashlib.sha256(b"1\n").hexdigest()
+        else:
+            assert files[prefix+".code"]==success,label
+    if host=="gpu":
+        assert {"evidence/device.csv","evidence/backends.txt","rp03/evidence/env.txt",
+                "evidence/llama-version.txt","gpu.sha256","tokenizer.sha256"}<=files.keys()
+        jobs_complete = load(HOME/"copies.json")["counts"]
+        n = 0
+        for job in jobs_complete:
+            kind,z = split(job)
+            payload = load(HOME/(job+".json.gz"))
+            for entry in payload["stats"]:
+                a,r = entry["arm"],entry["rep"]
+                stat = f"raw/{job}/{tag(a,r)}.stat.json"
+                assert files[stat]==hashlib.sha256((dump(entry)+"\n").encode()).hexdigest(),stat
+                assert "evidence/"+name(a,r,z)+".server.log" in files
+                n+=1
+            if kind in ("test","mix","four","eight"):
+                assert f"evidence/{job}.removed" in files
+                for path,(cat,_) in archive_day.index(job).items():
+                    if cat in ("plan","info"):
+                        assert path in files,path
+        assert n==sum(path.startswith("raw/") and path.endswith(".stat.json") for path in files)
+        assert all(f"evidence/wide{z}.removed" in files for z in range(11,21))
+        assert not s.remote(host,"find outgoing -type f ! -name '*.json.gz' ! -name 'gpu-logs.tgz' -print")
+    print("log receipts",host,len(code_labels),"completed steps,",len(files),"files",flush=True)
+
+
 def get_logs(s,host):
     fname = host+"-logs.tgz"
     if s.remote(host,f"if test -s outgoing/{fname}; then echo sealed; fi")!="sealed":
         s.remote(host,GPU_LEDGER if host=="gpu" else JUDGE_LEDGER,timeout=420)
     expected = s.get(host,fname)
     check = verify_logs(HOME/fname)
+    check_completeness(s,host,check)
     store(HOME/(host+"-log-digests.json"),check)
     record("logs-verified",host=host,n=len(check),sha256=expected)
 

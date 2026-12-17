@@ -357,3 +357,25 @@ Plik `runs/e07/forecast.json` został zapisany przed tą decyzją.
   sortowania i zaliczenia na 20 pytaniach, uzyskując te same liczby przy
   odczycie flag sędziego i przy ponownym rozpoznaniu wywołań w surowym kodzie.
   Odczyt salda o 21:04:52 wyniósł 3,76 USD.
+
+- 21:04:28. E08 rozpoczęte po odebraniu wszystkich odpowiedzi M i K.
+  Pierwszy X4 ma 1488 odrębnych pytań, 1292 przykłady i 398 kroków.
+  Warianty X4 i X8 mają wspólną regułę pierwszej linii, stosowaną przed oceną.
+  Wykorzystują zapisane próby M0 z E07, nie generują kolejnej puli prób.
+- 21:09–21:23. Kontrola odtwarzalności. Szeroka dodatkowa konsultacja o odbiorze
+  plików przekroczyła limit 8 minut. Krótsza recenzja Gemini 4 Neon Extra
+  dotycząca samego odbioru zakończyła się prawidłowo. Dodałem porównanie logów
+  z niezależnym dziennikiem sterownika, kontrolę nazw modeli i wszystkich
+  statystyk odpowiedzi oraz wzmocniłem kontrolę dopuszczalnej treści logów.
+  Po sprawdzeniu identyczności wszystkich 90 adapterów z oryginalnymi
+  archiwami RP10 na kontrolerze usunąłem 10 przejściowych paczek transferowych
+  o łącznym rozmiarze 3 327 692 800 bajtów. Źródła pozostały nienaruszone.
+  Po zakończeniu regularnej oceny sprawdzę powtórnie nietypowe zakończenia
+  i przekroczenia czasu publicznych odpowiedzi na R620. To kontrola techniczna
+  bez wpływu na zapisane rozstrzygnięcia.
+
+- 21:04:28–21:30:31. Ukończone dziesięć X4 i ich 10 180 odpowiedzi,
+  z potwierdzonymi ocenami na R620. Od 21:30:32 X8 na wszystkich pulach.
+  Po rozstrzygnięciu duplikatów 2568 zadań, wśród nich 2231 z pierwszym
+  zaakceptowanym rozwiązaniem. Trzy treningi po 688 kroków, ziarna 1–3.
+  O 21:31:22 saldo wynosi 3,47 USD.
