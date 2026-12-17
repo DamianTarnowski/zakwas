@@ -138,3 +138,7 @@ bliższy E05.
   pobrania adapterów i zakończenia oceny. Czyta metadane i liczniki, nie sięga do decyzji
   sędziego. Prognoza po L11 obejmie w ten sposób koszt kopiowania oraz ewentualnego
   oczekiwania na R620. Ten sam przebieg na każdej linii.
+
+- 17.12, 02:11. Recenzja sterownika przez Gemini 4 Neon Extra. Wprowadzono zapisy
+  do pliku tymczasowego z kontrolą sum przed podmianą i dodatkową kontrolę wznowienia.
+  Pierwszy przesłany zestaw służy wyłącznie próbie technicznej, pełny test nie powstał.

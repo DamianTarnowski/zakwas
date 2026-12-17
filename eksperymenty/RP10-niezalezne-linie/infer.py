@@ -46,7 +46,10 @@ def batch(root,line,arm,part,rep):
         assert set(prev)<=set(jobs)
     if meta.exists():
         assert set(prev)==set(jobs)
-        return json.loads(meta.read_bytes()),list(prev.values())
+        saved=json.loads(meta.read_bytes())
+        assert saved["answers_sha256"]==file_digest(path)
+        assert saved["arm"]==arm and saved["rep"]==rep and saved["part"]==part
+        return saved,[prev[key] for key in jobs]
     if arm!="M0":
         stat=json.loads((root/"evidence"/f"{name}.stat.json").read_bytes())
         assert stat["gguf_sha256"]==file_digest(f"weights/{name}.gguf")
@@ -108,9 +111,11 @@ def main(line,phase):
         stats.append(info)
         data.extend(values)
     target=Path(f"rp10/L{line}-{phase}.json.gz")
-    with target.open("wb") as file,gzip.GzipFile(filename="",mode="wb",fileobj=file,mtime=0) as archive:
+    tmp=target.with_suffix(".creating")
+    with tmp.open("wb") as file,gzip.GzipFile(filename="",mode="wb",fileobj=file,mtime=0) as archive:
         archive.write(json.dumps(dict(line=line,phase=phase,stats=stats,answers=data),ensure_ascii=False).encode())
-    read_batch(target,line,phase)
+    read_batch(tmp,line,phase)
+    tmp.replace(target)
     print(file_digest(target)," "+target.name,flush=True)
 
 

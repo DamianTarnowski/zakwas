@@ -119,7 +119,7 @@ else echo missing; fi""",95)
             elapsed=round(time.monotonic()-t0,1)
             if answer=="running":
                 self.record(label,host=which,state="running",seconds=elapsed)
-                if elapsed>3600:raise TimeoutError(label)
+                if elapsed>7200:raise TimeoutError(label)
                 continue
             self.record(label,host=which,exit=answer if answer.isdigit() else "missing",seconds=elapsed)
             if answer!="0":raise RuntimeError(label+" failed, inspect isolated job log")
@@ -130,7 +130,11 @@ else echo missing; fi""",95)
         assert re.fullmatch(r"[0-9a-f]{64}",expected)
         local=self.home/filename
         rel="rp01/rp10/"+filename if which=="gpu" else TMP+"/rp10/"+filename
-        if not send and local.exists() and file_digest(local)==expected:return
+        if not send and local.exists():
+            if file_digest(local)==expected:return
+            raise RuntimeError("local archive differs; preserve it and check before replacing")
+        pending=local.with_name(filename+".part")
+        if send:self.remote(which,"mkdir -p rp10")
         if send:assert file_digest(local)==expected
         argv=["sftp","-q","-B","131072","-R","128","-b","-",*self.opts[which]]
         if which=="gpu":argv+=["-P",self.port]
@@ -138,15 +142,21 @@ else echo missing; fi""",95)
         t0=time.monotonic()
         for attempt in range(3):
             self.deadline()
-            resume=not send and local.exists() and local.stat().st_size>0
-            script=f"put {filename} {rel}" if send else f"{'reget' if resume else 'get'} {rel} {filename}"
+            script=f"put {filename} {rel}.part" if send else f"get {rel} {filename}.part"
             try:
                 res=subprocess.run(argv,cwd=self.home,input=(script+"\n").encode(),capture_output=True,timeout=1350)
             except subprocess.TimeoutExpired:
                 self.record("transfer-timeout",file=filename)
                 continue
             if res.returncode==0:
-                if not send:assert file_digest(local)==expected
+                if send:
+                    self.remote(which, f"""echo '{expected}  rp10/{filename}.part' | sha256sum --quiet -c -
+if test -f rp10/{filename}; then echo '{expected}  rp10/{filename}' | sha256sum --quiet -c -; fi
+mv -f -- rp10/{filename}.part rp10/{filename}""")
+                else:
+                    if file_digest(pending)!=expected:continue
+                    assert not local.exists()
+                    pending.replace(local)
                 self.record("sent" if send else "received",host=which,file=filename,sha256=expected,
                             bytes=local.stat().st_size,seconds=round(time.monotonic()-t0,2))
                 return
