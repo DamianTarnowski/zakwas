@@ -268,3 +268,9 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   +3,62 spełnia kryterium karty, ale +2,70 z tego daje sama zamiana puli A na B (U0 − G1), a druga runda +0,93
   (U1 − U0, jedna pula na minusie). Przyspieszenia nie widać. Opinia Gemini z odpowiedzią:
   `recenzje/2026-12-17-gemini-wynik-rp05.md`; z niej hipoteza 8 i zlecenie RP11.
+- 17.12.2026 — analizy dodatkowe RP05 z pomysłów Gemini (różnorodność prób, normy wag, dziedziczenie stylu), przeliczone
+  na laptopie i R620 bez GPU: `eksperymenty/RP05-analizy-dodatkowe/`, opis w `recenzje/2026-12-17-gemini-co-jeszcze-zbadac.md`.
+  Z nich hipotezy 9 i 10; hipoteza 9 ma przewidywanie dla RP10 zapisane przed otwarciem wyników.
+- 17.12.2026 — Gemini prowadzi z bezpośredniego zlecenia Damiana GM01 (gałąź `praca/gemini-gm01`, własna karta Runpod):
+  czy uczniom na wzorcach szkodzi obcy styl, czy zadania ponad siły modelu (hipoteza 4), oraz pierwsza próba DPO. Karta
+  przeczytana, zapisana przed przebiegiem; wyników jeszcze nie ma.

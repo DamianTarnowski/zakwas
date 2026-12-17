@@ -130,6 +130,14 @@ Stan na 16.12.2026.
    uczniów różniących się średnio o 2,7 punktu (+4,8, +3,0, +0,3). Proste cechy kodu tego nie tłumaczą, a nauczyciele
    uczyli się na różnych zadaniach. Do sprawdzenia: ten sam nauczyciel i te same zadania, wybór poprawnej próby
    najbardziej albo najmniej naturalnej dla modelu wyjściowego (`zlecenia/2026-12-17-codex-wybor-rozwiazan.md`).
+9. **Nawyki pisania kodu przechodzą z nauczyciela na ucznia przez kolejne pokolenia, choć każdy uczeń zaczyna od
+   modelu wyjściowego.** (z opinii Gemini po RP05, przeliczone) W RP05 uczniowie ze wspólnym „dziadkiem” piszą ten sam
+   szkielet kodu w 40% zadań znanych i 37% nowych, a bez niego w 25–27%. **Zapisane 17.12.2026 przed otwarciem wyników
+   RP10:** zgodność szkieletów na teście między U1 i G1 tej samej linii będzie wyższa niż między U1 i G1 innych linii,
+   w co najmniej 9 z 10 linii na znanych i w co najmniej 8 z 10 na nowych (miara z `dziedziczenie-stylu.py`).
+10. **Kolejne rundy zmniejszają różnorodność prób nauczyciela, mocniej niż jedna długa runda.** (z opinii Gemini,
+   przeliczone) Cztery identyczne odpowiedzi na zadanie: M0 0,2%, D 2,2%, U1 6,1%. Trzy linie. Jeśli tak jest, następne
+   rundy odkrywają coraz mniej nowych zadań. Do sprawdzenia na nowych liniach, z próbami U1 i D.
 
 ## Zasady pracy
 
