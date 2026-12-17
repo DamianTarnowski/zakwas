@@ -37,4 +37,16 @@ modelach, ale starych zadaniach. M korzysta z dodatkowych prób M0 na różnych 
 
 ## Wynik
 
-(po przebiegu)
+17.12.2026, dziesięć linii, wykonał Codex. Prowadzący przeliczył z surowych ocen i surowych odpowiedzi, bez różnic.
+Pełny raport: [wyniki.md](wyniki.md).
+
+1. Główne, M − K na nowych szablonach: −1,13, przedział po liniach od −3,13 do +0,87, dodatnie w 5 z 10 linii:
+   **nie rozstrzygnięto**. Bez `tablice-3-drugi` −0,40.
+2. Mechanizm: sortowanie ma 247 z 600 odpowiedzi M, 287 z 600 K i 216 z 600 U1. M ma go więcej niż K w 4 z 10 linii, średnio
+   o 6,7 punktu mniej. **Hipoteza zapominania nie znalazła poparcia**, choć domieszka M zawierała 368 prezentacji
+   sortowania na zadaniach z tablicami, a domieszka K ani jednej.
+3. Koszt: M − U1 na znanych +0,89, dolne końce przedziałów −0,00 i +0,39: **domieszka jest tania**.
+4. Drugorzędnie: M − K na cudzym egzaminie +0,27, M − U1 +0,75.
+
+W opisie sprzed przebiegu jest „63% odpowiedzi U1” bez sortowania: to 369 z 585 odpowiedzi z `Distinct`. Wśród wszystkich
+600 jest to 384, czyli 64%.

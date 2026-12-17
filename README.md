@@ -84,8 +84,17 @@ Prace Codexa z nocy 16/17.12.2026 (Azure i wynajęta RTX 5090), scalone po przej
 
 Najważniejszy wniosek z tych prac: samouczenie na 27 szablonach poprawia model głównie w tych rodzajach zadań (17–23
 punkty u uczniów E05), a na cudzych egzaminach zostaje z tego od zera do kilku punktów (punkt 24 w `WNIOSKI.md`).
-Następny krok to dużo bardziej różnorodne zadania, sprawdzane od razu także na cudzym teście: karty E07, E08 i E09
-czekają na przebieg (`zlecenia/2026-12-17-codex-roznorodne-zadania.md`).
+
+Wieczorem 17.12.2026 Codex wykonał na tej samej karcie trzy eksperymenty na 4970 różnorodnych zadaniach z zewnątrz:
+
+| Eksperyment | Co sprawdzał | Wynik |
+|---|---|---|
+| E07 | Czy różnorodne zadania dają więcej na cudzych egzaminach; czy ulepszony nauczyciel i dwie rundy dalej pomagają | Nie w stopniu, o który pytaliśmy: +0,5, +0,5 i −0,1 punktu, efekt 3 punktów wykluczony. Uczeń modelu 14B wyraźnie lepszy (+3,0 na naszym teście). |
+| E08 | Czy zysk rośnie z liczbą zadań i kroków | Mało: +0,8 punktu przy 3,3 raza większej dawce. |
+| E09 | Czy domieszka różnych zadań chroni przed gubieniem sortowania | Nie: 41% odpowiedzi z sortowaniem wobec 48% przy domieszce wąskiej. |
+
+Wniosek: samouczenie czyni model pewniejszym w tym, co już czasem umie, ale prawie nie daje mu nowych umiejętności
+(punkty 29–33 w `WNIOSKI.md`). Przygotowane E10 sprawdzi, czy może je dać komunikat sędziego o błędzie.
 
 - Karty: `eksperymenty/E00-rozruch`, `E00b-rozumowanie`, `E00c-krzywa`, `E02-sprawdzalne-kroki`,
   `E03-pisanie-kodu`, `E03a-tempo-uczenia`, `E03b-szersze-testy`, `E04-uczen-nauczyciel-kod`,

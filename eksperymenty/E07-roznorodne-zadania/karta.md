@@ -97,4 +97,16 @@ Minimum do rozstrzygnięcia to 6 linii. Ocen uczniów nie otwieramy przed ustale
 
 ## Wynik
 
-(po przebiegu)
+17.12.2026, dziesięć linii, wykonał Codex na wynajętej RTX 5090. Prowadzący przeliczył wszystkie poniższe liczby własnym
+kodem z surowych ocen. Pełny raport: [wyniki.md](wyniki.md), próby nauczycieli: [proby.md](proby.md).
+
+| Pytanie główne | Średnia | Przedział po liniach | Przedział po zadaniach | Rozstrzygnięcie |
+|---|---:|---:|---:|---|
+| 1. U0 różnorodny − U0 wąski, cudzy egzamin | +0,46 | −0,41; +1,32 | −0,51; +1,43 | efekt co najmniej 3 punktów wykluczony |
+| 2. U1 − U0, test R | +0,46 | −0,62; +1,54 | −0,30; +1,22 | efekt co najmniej 3 punktów wykluczony |
+| 3. U1 − D, test R | −0,14 | −1,10; +0,82 | −0,87; +0,59 | efekt co najmniej 3 punktów wykluczony |
+
+Hipoteza, że różnorodne zadania dadzą na cudzym egzaminie 3–6 punktów więcej niż szablony, jest obalona w tym układzie.
+Opisowo: uczniowie zyskują na HumanEval (M0 53,2%, U1 62,0%) i tracą na MBPP (M0 58,6%, U1 56,7%). Uczeń na rozwiązaniach
+modelu 14B (destylacja) jest lepszy od U0 o 3,05 na teście R i o 1,69 na cudzym egzaminie.
+Przedział po zadaniach w pytaniu 3 pochodzi z raportu Codexa, pozostałe z przeliczenia prowadzącego.

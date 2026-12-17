@@ -155,7 +155,29 @@ Stan na 17.12.2026.
     częściej pomijają `Array.Sort` (punkt 21; Codex znalazł 112 par odpowiedzi różniących się tylko tą linią, w drugą stronę
     2). W rozwiązaniach zadań z tablicami, na których się uczyli, sortowania nie ma ani razu: 0 z 1289 u U0 i 0 z 1344 u U1.
     Takiego błędu nie było więc skąd przepisać. Pasuje to do zapominania umiejętności nieobecnej w wąskim materiale, ale
-    nie tłumaczy, czemu U1 zapomina częściej niż U0. Sprawdza to E09.
+    nie tłumaczy, czemu U1 zapomina częściej niż U0. Sprawdził to E09 i zapominania nie potwierdził (punkt 32).
+29. **Różnorodność zadań nie dała oczekiwanego skoku na cudzych egzaminach.** (zmierzone, E07, dziesięć linii, po trzy treningi;
+    wykonał Codex, przeliczone niezależnie) Uczeń na różnorodnych zadaniach wobec ucznia na szablonach: +0,46 na 518 cudzych
+    zadaniach [−0,41; +1,32], efekt co najmniej 3 punktów wykluczony. Suma ukrywa dwa przeciwne ruchy: na HumanEval uczniowie
+    na różnorodnych zadaniach zyskują nad modelem wyjściowym 6–12 punktów, na MBPP wszyscy tracą 1,6–2,0. Jeden egzamin dałby zły obraz.
+30. **Na teście z różnorodnych zadań przewaga ulepszonego nauczyciela jest bliska zera.** (zmierzone, E07) Na teście R +0,46
+    [−0,62; +1,54], wobec jednej dłuższej rundy −0,14 [−1,10; +0,82]: w obu efekt co najmniej 3 punktów wykluczony. To nie
+    znaczy, że przewaga z RP10 zmalała, bo tamten test był inny: na nim ci sami nowi uczniowie różnią się o +2,60
+    [−0,85; +6,05], tyle co w RP10 (+2,61), ale tylko w 6 z 10 linii, więc nie rozstrzygnięto. Nauczyciel
+    stał się pewniejszy, a niewiele mądrzejszy: przy jednej próbie rozwiązuje o 312 zadań z 4500 więcej niż model
+    wyjściowy, przy czterech już tylko o 70. Lepiej uczył model 14B (destylacja): uczeń +3,05 na teście R i +1,69 na cudzym
+    egzaminie wobec ucznia modelu wyjściowego, w 10 z 10 linii na R. Jego uczeń dostał jednak więcej zadań (450 wobec 389),
+    a 14B sam wybierał zadania, więc to nie jest czysty pomiar jakości nauczyciela.
+31. **Więcej sprawdzonych przykładów i kroków pomaga, ale mało.** (zmierzone, E08) 3,3 raza więcej: +0,84 na cudzym egzaminie
+    i +0,99 na teście R, efekt co najmniej 3 punktów na cudzym wykluczony. 5,7 raza więcej (opisowo): 79,7% na teście R wobec
+    77,2%, blisko ucznia modelu 14B (80,2%), a na cudzym dalszego wzrostu nie widać.
+32. **Domieszka różnorodnych zadań nie przywróciła sortowania.** (zmierzone, E09) Sortuje 41% odpowiedzi po domieszce
+    różnorodnej i 48% po wąskiej, choć tylko pierwsza zawierała sortowanie tablic. Po obejrzeniu wyników: z sortowaniem
+    przechodzi 749 z 750 odpowiedzi, bez niego 6 z 1050. Najczęstsze błędne odpowiedzi biorą przedostatni element po
+    `Distinct()`, jakby wynik był już posortowany. Różnice między liniami są ogromne (od 5 do 57 z 60), więc o sortowaniu
+    decyduje głównie linia, a nie domieszka.
+33. **Nauczyciel może kończyć po pierwszej zaliczonej próbie.** (zmierzone na zapisanych próbach E07, liczby Codexa) Te same
+    3962 przykłady przy 57,7% mniej wygenerowanych tokenów. Warto przyjąć w następnych kartach.
 
 ## Hipotezy
 
@@ -202,7 +224,10 @@ Stan na 17.12.2026.
    przeliczone) Cztery identyczne odpowiedzi na zadanie: M0 0,2%, D 2,2%, U1 6,1%. Trzy linie. Jeśli tak jest, następne
    rundy odkrywają coraz mniej nowych zadań. Do sprawdzenia na nowych liniach, z próbami U1 i D.
 11. **Zadania dużo bardziej różnorodne zwiększą zysk na cudzych egzaminach i ochronią przed zapominaniem.** Karty E07, E08 i E09
-   z 17.12.2026, zapisane przed pierwszym przebiegiem.
+   z 17.12.2026, zapisane przed pierwszym przebiegiem. **Niepotwierdzone w obu częściach** (punkty 29 i 32 w „Co wiemy”).
+12. **Samouczenie tylko utrwala to, co model już czasem umie; nowe umiejętności muszą przyjść z zewnątrz.** Pasuje do punktu 30
+   i do małego zysku z dawki (punkt 31). Takim źródłem może być większy nauczyciel albo komunikat sędziego o błędzie.
+   Drugie sprawdzi E10: karta zapisana przed przebiegiem.
 
 ## Zasady pracy
 
@@ -319,8 +344,7 @@ Sprawdzone u źródła 16.12.2026 (wskazane miejsca w tekście, nie całe prace)
 - Ile z rozrzutu między pulami pochodzi z zadań, ile z losowania prób, a ile z treningu nauczyciela (część
   z treningu ucznia zmierzył E06).
 - Dlaczego na szablonach zarezerwowanych wynik ucznia ulepszonego nauczyciela tak skacze między treningami.
-- Czy uczeń trenowany na dużo bardziej różnorodnych zadaniach zyska więcej na cudzym egzaminie. Przy 27 szablonach
-  zyskuje od zera do kilku punktów, zależnie od egzaminu (punkt 24).
+- Dlaczego wszyscy uczniowie tracą na MBPP, a zyskują na HumanEval (punkt 29).
 - Dlaczego na HumanEval uczniowie RP03 i RP05 zyskują więcej niż uczniowie E05, i czy na MBPP też by zyskali.
 - Skąd bierze się przewaga ulepszonego nauczyciela: z liczby przykładów, ich składu czy jakości
   (hipotezy 5 i 6). E05 tego nie rozdzielił.

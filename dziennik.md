@@ -314,3 +314,8 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   Pierwsza wersja odsiewu łączyła powtórki łańcuszkiem i skleiła 3770 zadań w jedną grupę; poprawiona. Karty E07, E08, E09
   i zlecenie dla Codexa zapisane przed pierwszym przebiegiem, recenzja w `recenzje/2026-12-17-gemini-karty-e07-e09.md`.
   Scalony końcowy raport Codexa z nocy (`52e303b`); pary z sortowaniem (112 i 2) odtworzone jego skryptem.
+- 17.12.2026 — E07, E09 i E08 na wynajętej RTX 5090 (Codex, 13:20–21:43): 183 treningi, 358 718 odpowiedzi, 5,90 USD, saldo po
+  usunięciu karty 3,31 USD. Cztery wcześniejsze przydziały maszyny nieudane (0,05 USD). Wszystkie trzy główne różnice E07
+  poniżej progu (+0,46, +0,46, −0,14), E08 +0,84, E09 −1,13 „nie rozstrzygnięto”, hipoteza zapominania bez poparcia. Prowadzący
+  odtworzył średnie i rozstrzygnięcia własnym kodem z surowych ocen R620 (`wyniki/E07`, `E08`, `E09`), bez różnic.
+- 17.12.2026 — E10 przygotowane (karta, 337 zadań, pliki na Macu i R620), nieuruchomione: czeka na zgodę Damiana na zajęcie Maca.

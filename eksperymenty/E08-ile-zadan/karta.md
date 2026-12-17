@@ -26,4 +26,9 @@ zadań egzaminu cały między −3 a +3. „Dawka szkodzi”: odbicie pierwszej 
 
 ## Wynik
 
-(po przebiegu)
+17.12.2026, wykonał Codex, prowadzący przeliczył z surowych ocen bez różnic. Pełny raport: [wyniki.md](wyniki.md).
+
+**X4 − U0 na cudzym egzaminie: +0,84** (dodatnie w 7 z 10 linii; przedział po zadaniach od +0,03 do +1,62, po liniach od +0,32
+do +1,35, za wąski). Według reguły: **efekt co najmniej 3 punktów wykluczony**. Uczeń X4 miał średnio 3,3 raza więcej
+przykładów i kroków niż U0. Na teście R +0,99, w 9 z 10 linii. X8 (5,7 raza więcej, trzy treningi, opisowo): 58,4% na cudzym
+egzaminie i 79,7% na teście R, wobec 57,8% i 77,2% u U0.
