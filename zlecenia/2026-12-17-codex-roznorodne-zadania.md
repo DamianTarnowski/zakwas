@@ -54,4 +54,55 @@ w tym pliku. Prowadzący przelicza wyniki własnym kodem z `werdykty.csv` i suro
 
 ## Wykonanie
 
-(uzupełnia Codex)
+### Uwagi wykonawcy przed startem
+
+17.12.2026, godz. 12:25 w Polsce. Codex (GPT-6), podstawa `59927ed`.
+Znam wyniki do RP11 i odpowiedź prowadzącego na recenzję Gemini. Nie znam wyników
+E07, E09 ani E08. Obowiązują karty z main bez zmian. Poniżej ustalam wykonanie tam,
+gdzie karty nie podają szczegółów.
+
+1. Na koncie 9,2058879284 USD i brak uruchomionych podów. Damian zatwierdził jedno
+   GPU i oba ograniczenia finansowe. Priorytet mają wytworzenie i odbiór materiału,
+   a egzaminy gotowych uczniów wypełnią też czas oczekiwania na oceny nauczycieli.
+   90 starych adapterów to osobny koszt. Czas bramek i prognoza nie zawierają
+   wniosków z ocen uczniów. W razie braku środków najpierw rezygnujemy z X8,
+   potem z X4, a następnie z linii 29–30. Granica 6 linii z karty dotyczy awarii.
+   Gdyby ukończono mniej niż osiem, nie dopowiadam kryteriów 8/10 i 7/8.
+2. Model 14B rozwiązuje zadania partiami. Drugą próbę stosuję do zadań, które nie
+   przeszły pierwszej. Pierwszej akceptacji nie zastępuję późniejszą. Rozstrzygnięcie
+   zależy wyłącznie od sędziego na R620. Do próby trudności używam ziarna 207002,
+   do drugiej, jeśli potrzebna, 207003 i innych zadań. Ich wynik nie zmienia szansy
+   wylosowania konkretnego zadania do R lub do puli. Test i pule losuję funkcją
+   `random.Random(seed).sample` z porządku rosnących id. Dolny próg i wielkość pul
+   odnoszą się do całego zbioru po bramkach, przed oddzieleniem R. Ponowny wynik
+   powyżej 80% raportuję bez dalszego cięcia. Stop poniżej 25% lub 2100 zadań.
+3. Testy zewnętrzne zachowują nazwy metod i polecenia z RP01-X oraz RP06, łącznie
+   z poprawką RP08. Nie usuwam klasy otaczającej metodę ani nie zmieniam nazwy.
+   Typy zadań RP10 to `int`, `string`, `int[]`. Dla podziału podobieństwa stosuję
+   największy Jaccard zbiorów słów angielskich opisu (małe litery, [a-z]+)
+   wobec zadań treningowych A i B użytych linii, niezależnie od akceptacji.
+   Połowa o najmniejszym podobieństwie to pierwsze 259 po wyniku i id. Pytanie
+   o przewagę nad wąskim D sprawdzam oboma przedziałami i liczę tokeny wejścia
+   i odpowiedzi, także oddzielnie. Ocena materiału obejmuje też typy i styl.
+4. Przedział po zadaniach to percentyle 2,5% i 97,5% dla 10 000 losowań ze
+   zwracaniem ze wspólnego egzaminu w porządku id, nowy generator NumPy
+   `default_rng(20261217)` dla każdego porównania. Wszystkie pary zachowane.
+   Dla kosztu E09 sprawdzam obie dolne granice. Przedziały po liniach nie
+   uwzględniają nakładania się pul. W pozostałych regułach stosuję progi z kart.
+5. E09. Próbkowanie przez tasowane pełne przejścia i ostatni fragment. Dla każdej
+   pary M i K odtwarzam te same 720 prezentacji U1 i układ 6+2 w każdym kroku.
+   To samo ziarno treningu co w RP10. Mechanizm liczę na wszystkich odpowiedziach
+   szablonu, w kodzie wyodrębnionym przez sprawdzacz, po wywołaniach Sort,
+   OrderBy, OrderByDescending, Order, OrderDescending. Osobno kontrola w odpowiedziach
+   z Distinct. W RP10 brak tych wywołań w U1 to 384/600 ogółem, a 369/585
+   z Distinct. Udział sortowań nie jest oceną poprawności algorytmu.
+6. E08. W obrębie rozpatrywanych pul rozstrzygam powtórki po najniższym numerze
+   linii przed odsianiem prób. Nie szukam skutecznej odpowiedzi w późniejszych
+   liniach po porażce. Raportuję wszystkie liczebności. Kroki zaokrąglam do
+   najbliższej liczby całkowitej, remisy do parzystej.
+
+### Dziennik (Europe/Warsaw)
+
+- 12:21–12:25. Nowe drzewo i gałąź od main. Suma 4970 kandydatów zgodna.
+  Na R620 290 GB wolnego na SSD, dostępny SDK 11.0.101. Zweryfikowałem typy
+  w RP10 i definicję sortowania na dawnych odpowiedziach. Odczyt salda, bez wynajmu.
