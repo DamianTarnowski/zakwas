@@ -41,3 +41,40 @@ Karta `eksperymenty/RP11-wybor-rozwiazan/karta.md` i skrypty w commicie przed st
 RP10. Czas i pieniądze: w ramach wpłaconego salda, bez doładowań; jeśli karta ma się wyłączyć wcześniej, wykonać pełne
 linie po kolei od 11, minimum 6, i ustalić ich liczbę przed otwarciem ocen. Maszyny, podział plików i odbiór jak w RP10
 (`wyniki/RP11/werdykty.csv`, warianty N, O, L, ten sam układ kolumn).
+
+## Wykonanie
+
+- 17.12, 06:37 czasu polskiego. Po zapisie i kontroli wszystkich werdyktów RP10 rozpocząłem
+  przygotowanie badania. [Karta i skrypty](../eksperymenty/RP11-wybor-rozwiazan/karta.md).
+  Znam wynik RP10, zlecenie powstało przed nim. Najpóźniejszy koniec prac wyznaczony
+  przez Damiana to 09:00 w Polsce. Bez zwiększenia wydatków ponad środki na koncie.
+  Wybór między kodami G1 nie wymaga nowych prób nauczyciela. Bez odczytu ocen uczniów RP11
+  przed zamknięciem liczby pełnych linii.
+
+- 17.12, 06:43–06:45. Karta i skrypty zapisane w `155fec9` przed przebiegiem.
+  R620 potwierdził sumy i kwalifikację w każdej linii. 3573 zadania w zestawieniu po liniach,
+  12 785 przyjętych prób w tej grupie, 10 966 różnych par zadanie–kod. Od 333 do 371
+  zakwalifikowanych zadań na linię. Rozpoczęto pomiar ich przewidywalności przez M0.
+  **Ustalam docelowo dziesięć linii 11–20** z taką samą liczbą treningów. Przyjmuję
+  ten cel na podstawie pomiarów RP10, przed jakąkolwiek oceną nowego ucznia. W razie
+  przerwania przez awarię lub twardy limit czasu zapiszę faktycznie kompletny prefiks
+  przed otwarciem wyników. Planowane zakończenie przed 09:00.
+
+- 17.12, 06:45–06:46. Pomiar wszystkich różnych par zadanie–kod ukończony. Bez
+  aktywnych adapterów, kontrola wartości przez logsumexp na początku i końcu paczek.
+  Zapisano cel 10 linii w `f31101a` i na R620. Od 06:46 treningi i egzaminy.
+  Recenzja Gemini 4 Neon Extra potwierdziła rachunek pozycji i parowanie. L losuje
+  jednostajnie po przyjętych próbach, z powtórzeniami kodu, wprost ze zlecenia.
+  Dodatkowy program kontrolera sprawdzi m.in. krotności i zgodność sum archiwów.
+- 17.12, 07:07. L11–13 ukończone. Potwierdzono sumy 27 adapterów oraz metadane
+  i kompletność. Przed zamknięciem serii nie otwieram decyzji uczniów.
+
+- 17.12, 07:07–07:51. Zakończyły się pozostałe linie. Wszystkie 90 treningów i 90
+  adapterów sprawdzone. Nie było potrzeby skracania serii. 48 600 odpowiedzi i werdyktów
+  w pełnym CSV na R620. Program kontrolny odtworzył wybór, decyzje w parach i budżety.
+  Nie wykazano użytecznej przewagi N nad L ani N nad O. W obu porównaniach na całości
+  wykluczono różnicę co najmniej 3 p.p. [Raport](../eksperymenty/RP11-wybor-rozwiazan/wyniki.md).
+- 17.12, 07:53. Dodatkowa kontrola odporności na limity czasu programów. Nawet przy
+  dowolnej zamianie części 131 przekroczeń na zaliczenia oba przedziały pozostałyby
+  pomiędzy −3 i +3. Bez zmiany zapisanych ocen. Kontrola sum 41 plików danych,
+  133 plików wyników i odebranych archiwów. [Sumy na kontrolerze](../eksperymenty/RP11-wybor-rozwiazan/sumy.txt).

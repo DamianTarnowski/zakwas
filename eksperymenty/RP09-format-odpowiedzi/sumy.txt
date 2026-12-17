@@ -1,0 +1,4 @@
+# SHA-256. Paths relative to the worktree root. Evidence outside Git.
+79a65d47ced7b7fa7a3612d195833f01548b42e1d594a18f5bbae4eaf1708421  runs/rp01/wrapper-rp01.jsonl
+32eb7a3af33588ce7c7e8e1a3dd81a9dd15f5185fa0f26c88c6ce1633c16996e  runs/rp01/wrapper-impact.json
+709a0f6dcc173719619bc7796060015b4f8226576f38853a73df62ecf9097b6e  runs/rp01/verification-notes.tgz

@@ -100,3 +100,133 @@ Jednostką jest linia. Dla każdej linii: średnia z trzech uczniów wariantu, p
 
 Jeżeli coś w projekcie jest błędne albo niewykonalne, Codex zapisuje to w karcie przed startem i wybiera wariant
 bliższy E05.
+
+## Wykonanie
+
+- 17.12.2026, 01:31–01:32. Codex pobrał zlecenie z wersji `042a8aa` na swoją gałąź.
+  Damian zezwolił na dokończenie po godzinie 07:00. Nie zwiększamy salda i nadal korzystamy
+  z jednej RTX 5090 Community. RP05 zbierało już próby od 01:23. RP06 i RP07 czekają
+  za RP10. Treningi Claude’a na Macu pozostają nietknięte.
+- 17.12, 01:34–01:49. [Karta i skrypty RP10](../eksperymenty/RP10-niezalezne-linie/karta.md).
+  Zlecenie przyjęto po poznaniu pierwszego powtórzenia E06 oraz odtworzeniu wyniku
+  gotowych modeli E05 na GPU. Po zapisaniu projektu, jeszcze podczas pisania skryptów,
+  wpłynęły wyniki RP03. Kryteria RP10 pozostają zgodne z zamówieniem. Poniżej będzie
+  dziennik techniczny i prognoza po pierwszej linii, przed otwarciem ocen uczniów.
+
+- 17.12, 01:49. Karta i skrypty zapisane w `0585516`. Próba techniczna L0. Odczyt
+  manifestów oraz przygotowanie małej paczki na R620 udane. Błąd SFTP do GPU, brakowało
+  katalogu nadrzędnego rp01 w ścieżce względnej. Żadnej próby modelu w RP10 do tego miejsca.
+  Poprawka transportu oraz silniejsze kontrole manifestu, wznowień, tożsamości szablonu
+  i harmonogramu po recenzji Gemini 4 Neon Extra. W kolejności wariantów różne ziarna
+  między liniami. Ziarna treningu zgodne ze zleceniem. Uwagi sprzeczne z rozstrzygnięciem
+  zlecenia odrzucone (minimum sześć linii, osobne kryteria części testu, dopisek o małym
+  efekcie dodatnim).
+
+- 17.12, 01:51. Transfer techniczny powtórzony poprawnie. 90 zadań dymnych E03 oraz
+  16 identyfikatorów i poleceń E05. Sumy zgadzają się na wszystkich trzech maszynach.
+  Po kolejnej kontroli z Gemini 4 Neon Extra oddzieliłem w produkcji przesyłanie materiału
+  dla wariantu W do czasu zakończenia prób G1 na B. Polecenia testowe trafią na GPU dopiero
+  po treningach. Wzmocniono także kontrole ID i bezpieczne wznowienie przygotowania testu.
+  Warunki porównań, przypadki, decyzje i budżety są niezmienione.
+
+- 17.12, 02:03. Uwzględniłem doprecyzowanie terminu ze zlecenia w `b16a483`.
+  Sprawdziłem zgodność nazw pól CSV z niezależnym skryptem prowadzącego z `5afd9af`.
+  Skróty ostatecznych paczek skryptów przed próbą obliczeń (`2147481`) odczytano na
+  obu maszynach. Na R620 dane zadaniowe i rozwiązania pozostają w oddzielnym katalogu.
+
+- 17.12, 02:06. Narzędzie `timing.py` mierzy czas od rozpoczęcia sterownika do potwierdzenia
+  pobrania adapterów i zakończenia oceny. Czyta metadane i liczniki, nie sięga do decyzji
+  sędziego. Prognoza po L11 obejmie w ten sposób koszt kopiowania oraz ewentualnego
+  oczekiwania na R620. Ten sam przebieg na każdej linii.
+
+- 17.12, 02:11. Recenzja sterownika przez Gemini 4 Neon Extra. Wprowadzono zapisy
+  do pliku tymczasowego z kontrolą sum przed podmianą i dodatkową kontrolę wznowienia.
+  Pierwszy przesłany zestaw służy wyłącznie próbie technicznej, pełny test nie powstał.
+
+- 17.12, 02:13–02:16. L0 zakończona. M0 odpowiedział 360 razy, próba treningowa
+  G1 miała 65 przykładów i 16 kroków. 32 odpowiedzi M0 i G1 na znane wcześniej
+  16 pytań technicznych ocenione. Zgodne wagi i metadane po pobraniu. 64 sloty działają.
+- 17.12, 02:16–02:18. Zamrożono 360 + 180 pytań w `dane/rp10/frozen.json`. Część
+  zarezerwowana wyczerpała generator przy próbie 40 na komórkę. Wariant 20 z karty
+  powstał w trybie ścisłym. Żadnego powtórzenia z dawnych testów lub pul. Rozpoczęto
+  przygotowanie A, B i C dla L11.
+- E05 oznacza zakończenie procesu przez odpowiedź jako awarię po powtórce. Po takiej
+  obserwacji w RP05 dodałem kontrolę potwierdzającą na jeszcze jednym odizolowanym procesie.
+  Nie zmieniam werdyktu sędziego, przypadek niepowtarzalny wymaga przeglądu.
+  Przed oceną w L11 sterownik poczeka, jeśli sędzia będzie zajęty RP05.
+
+- 17.12, 02:16–02:19. Zakończono test i komplet trzech pul L11. Pełny przebieg L11
+  rozpoczęty o 02:19:21. Generowanie M0 na A i B zajęło 370,86 s, 245 838 tokenów wyjścia.
+  Od 02:26:05 do 02:29:30 czekano przy pierwszej linii na sędziego RP05. Weryfikacja A i B
+  zajęła 200,43 s, 369 i 356 przyjętych przykładów. Nadal bez odczytu ocen uczniów.
+  Różnica czasu GPU i oczekiwania na CPU uzasadnia wykonanie kolejnych linii w ustalonych
+  grupach po zatwierdzeniu liczby linii. Jedna aktywna faza obliczeń na każdej maszynie.
+  Kolejna linia może generować na GPU, gdy CPU ocenia poprzednią. Nie zmieniamy składu,
+  kolejności wyboru linii, parametrów ani kryteriów.
+
+- 17.12, 02:33–02:37. G1 ukończył trening i generowanie na B (1800 prób, 125 586
+  tokenów wyjściowych w 202,77 s). Recenzja Gemini 4 Neon Extra potwierdziła kolejność
+  pracy grupowej. Po weryfikacji uwag sterownik wymaga zamknięcia wcześniejszych linii,
+  odmawia powtórzenia zakończonych, a czas grup liczy z sumy przedziałów bez nakładania.
+
+- 17.12, 02:37–02:51. L11 w całości zakończona i sprawdzona, w tym 6480 odpowiedzi
+  testowych (M0 oraz 11 modeli), 11 adapterów i logi. Każdy U0 i U1 otrzymał 119 315
+  tokenów wejścia i 67 707 tokenów odpowiedzi, D dokładnie 238 630 i 135 414 w każdym
+  powtórzeniu. Archiwum L11 ma SHA-256 `08df4ee8f54729e594cc586615dd0ae88ae37972136b6f555ba5ca55615deed4`.
+
+### Prognoza i zamknięcie liczby linii przed odczytem ocen
+
+17.12, 02:51, po pełnej L11, przed rozpoczęciem L12 i przed otwarciem jakiegokolwiek
+werdyktu egzaminacyjnego RP10. **Ustalam docelowo dziesięć linii, od 11 do 20 włącznie.**
+Nie przerywam na podstawie skuteczności. Pierwsza linia zajęła 1886 s (31 min 26 s)
+od 02:19:21 do 02:50:47. Pomiar sterownika w `runs/rp10/forecast.json`.
+Generowanie po załadowaniu 852,76 s, treningi 191,25 s, transfery 214,64 s, osobno m.in.
+ocena i 205 s jednorazowego oczekiwania na RP05. Czas kopiowania częściowo nakłada się
+na końcową pracę sędziego. Prognoza zachowawcza dla dziewięciu pozostałych linii
+16 974 s (4 h 42 min 54 s) i 3,25 USD samego GPU przy odczytanej cenie 0,69 USD/h.
+Przy starcie o 03:03 oznaczałoby to koniec ok. 07:46, bez nieplanowanych powtórek.
+Na podstawie czasu aktywnego GPU oraz możliwości równoległej oceny poprzedniej linii
+w grupach 12–14, 15–17 i 18–20 szacuję 3–4 h po rozpoczęciu grup. Do tego doliczamy
+przygotowanie paczek, rozliczenie dysku oraz pozostałe badania i porządki. Koszt mieści
+się w opłaconym saldzie z zapasem. Nie zwiększamy wpłaty.
+
+- 17.12, 02:51. Zapis celu wszystkich dziesięciu linii w `50c159b` oraz na R620
+  w `wyniki/RP10/target.txt` przed L12. Zwiększenie limitu czasu zatrzymania po stronie
+  dostawcy do 10:00 czasu polskiego. Rozliczenie według faktycznego użycia, bez zmiany planu.
+- 17.12, 02:51–02:55. A, B i C dla pozostałych dziewięciu linii gotowe. Kontrola wszystkich
+  45 par. W dwóch pulach treningowych A i B na 900 zadań średnio 203,8 wspólnego
+  (22,64%, zakres 178–218), z odłożoną C na 1350 średnio 359,9 (26,66%, 337–380).
+  W ramach pojedynczej linii brak nakładania. Na tym etapie nie odczytano wyników uczniów.
+
+- 17.12, 03:31. Po zakończeniu RP05 właściwy przebieg L12–14, bez dostępu sterownika do
+  wyników uczniów. Grupa korzysta z jednego GPU i jednej fazy ocen na R620 naraz.
+
+- 17.12, 04:34:43. L12–14 ukończone. Wszystkie 33 adaptery, decyzje i logi odebrane
+  lub zarejestrowane na R620. 3796 s pracy grupy zamiast sumy nakładających się czasów
+  linii. D uzyskał dokładnie podwójny cel w każdym treningu. Rozpoczęto L15–17.
+- 17.12, 04:35. Na pytanie Damiana o stan pokazałem wyniki pierwszych 4 linii,
+  po zapisie liczby 10 w `50c159b`. U1 − U0 na całości +1,30, na znanych +3,87,
+  na nowych −3,84. U1 − D −0,29 p.p. na całości. To podgląd, bez rozstrzygnięcia.
+  Nie zmienił ani kolejności, ani zakresu, ani parametrów badania.
+
+- 17.12, 04:34:51–05:36:03. Grupa L15–17 ukończona i potwierdzona, 3672 s. 33
+  zachowane adaptery. Wszystkie budżety dokładne, również D. Po weryfikacji archiwów
+  na kontrolerze usunięto z GPU wyłącznie powielone paczki transferowe.
+- 17.12, 05:36. Ostatnia grupa L18–20 rozpoczęta. Damian wyznaczył godzinę 09:00
+  jako koniec prac. Limit automatycznego zatrzymania na koncie przestawiono z 10:00 na
+  08:54 czasu polskiego. RP11 ruszy dopiero po zapisaniu werdyktów RP10.
+
+- 17.12, 05:36:10–06:36:44. L18–20 ukończone. Potwierdzono sumy 110 archiwizowanych
+  adapterów z dziesięciu linii. D w każdym z 30 przypadków dostał dokładnie dwukrotny
+  budżet tokenów U0/U1. Pełne `wyniki/RP10/werdykty.csv` zapisane na R620 i pobrane
+  na kontroler. 59 940 unikatowych decyzji, SHA-256
+  `bf3fc6c28a6e84d3fb9f2a6631b85105cc4063852fe79e83e61803de62f93ae4`.
+  Sprawdzono sumy 78 plików danych i 294 plików wyników. Otworzono pełny wynik.
+  Niezależny skrypt prowadzącego potwierdził decyzje. Przewaga na znanych szablonach,
+  niewielki dodatni wynik U1 − U0 na całości, wykluczenie różnicy co najmniej 3 p.p. wobec D.
+
+- 17.12, 06:49. [Raport](../eksperymenty/RP10-niezalezne-linie/wyniki.md) i
+  [sumy](../eksperymenty/RP10-niezalezne-linie/sumy.txt) na gałęzi wykonawcy. Wyniki
+  zgadzają się zarówno z niezależnym przeliczeniem głównym, jak i z analizą
+  szkieletów kodu prowadzącego. Robocze kopie GGUF usunięto po weryfikacji oryginalnych
+  tensorów w archiwach na kontrolerze. Zbiory RP10 i wyniki na R620 pozostają.

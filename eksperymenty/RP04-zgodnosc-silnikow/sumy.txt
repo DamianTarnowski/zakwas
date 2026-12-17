@@ -1,0 +1,5 @@
+# SHA-256. Paths relative to the worktree root. Evidence outside Git.
+d1b176d4a3f7df6fb4aa5dd6a5f0fe8db15027c129c1f52b9aab91275c81cdb0  runs/rp01/cross1.tgz
+1eba206deee8061ace416b49c983e87bf62f3c37a948fa69292a9da8b6dcbdc4  runs/rp01/internal-mac.jsonl
+8433e6f7b3decde66b76288f97fa0c801d038034cb9a299b4014942765cb2837  runs/rp01/internal-0.jsonl
+467398c0f8343f090f941a60e2599d429f4b947548d8e0579e2fde6528418f84  runs/rp01/agreement.json
