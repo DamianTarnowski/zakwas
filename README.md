@@ -72,16 +72,18 @@ Prace Codexa z nocy 16/17.12.2026 (Azure i wynajęta RTX 5090), scalone po przej
 | Eksperyment | Co sprawdzał | Wynik |
 |---|---|---|
 | AZ01 | Czy opłaca się generować na procesorze w Azure | Nie: 10 razy wolniej niż Mac mini. |
-| RP01, RP01b, RP08, RP09 | Czy uczniowie E05 są lepsi na publicznych zadaniach HumanEval w C# | **Nie:** model wyjściowy 55,1%, uczniowie 57,4% i 56,8%. Po drodze znaleziony błąd w publicznym sędzim (porównywanie list) i wpływ formatu odpowiedzi. |
+| RP01, RP01b, RP08, RP09 | Czy uczniowie E05 są lepsi na publicznych zadaniach HumanEval w C# | Prawie nie: model wyjściowy 55,1%, uczniowie 57,4% i 56,8%. Po drodze znaleziony błąd w publicznym sędzim (porównywanie list) i wpływ formatu odpowiedzi. |
 | RP02 | Ile prób potrzebuje ulepszony nauczyciel | Dwie jego próby dają więcej sprawdzonych przykładów niż cztery próby modelu wyjściowego. |
 | RP03 | Wynik E05 przy równej liczbie tokenów i różnej liczbie prób | Przy dwóch próbach +5,5 punktu, przy czterech +3,0 (trzy pule). |
 | RP04 | Czy 5090 daje te same wyniki co Mac | Tak: +5,7 wobec +6,1, zgodne 98,8% werdyktów. |
 | RP05 | Trzecia generacja | +3,6 punktu nad drugą, ale sama druga runda daje z tego tylko +0,9. |
+| RP06 | Uczniowie E05 na drugim cudzym egzaminie, MBPP w C# | Bez zysku: model wyjściowy 57,8%, uczniowie 57,2% i 55,2%. |
+| RP07 | Uczniowie RP03 i RP05 na HumanEval | Lepsi od modelu wyjściowego o 3–7 punktów, ale bez przewagi kolejnych pokoleń. |
 | RP10 | Pytanie główne na dziesięciu niezależnych liniach | Mały dodatni efekt, opisany wyżej. |
 | RP11 | Czy wybierać do nauki kod najbardziej naturalny dla modelu wyjściowego | Nie: +0,55 wobec najmniej naturalnego, −0,23 wobec losowego. |
 
-RP06 i RP07 (kolejne cudze zadania) mają na razie tylko karty. Najważniejszy wniosek z tych prac: samouczenie na 27
-szablonach poprawia model w tych rodzajach zadań, a na cudzym egzaminie prawie nic nie zmienia (punkt 24 w `WNIOSKI.md`).
+Najważniejszy wniosek z tych prac: samouczenie na 27 szablonach poprawia model głównie w tych rodzajach zadań (17–23
+punkty u uczniów E05), a na cudzych egzaminach zostaje z tego od zera do kilku punktów (punkt 24 w `WNIOSKI.md`).
 Następny krok to dużo bardziej różnorodne zadania, sprawdzane od razu także na cudzym teście.
 
 - Karty: `eksperymenty/E00-rozruch`, `E00b-rozumowanie`, `E00c-krzywa`, `E02-sprawdzalne-kroki`,

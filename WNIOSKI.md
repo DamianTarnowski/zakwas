@@ -131,15 +131,18 @@ Stan na 17.12.2026.
     grupie i 39,6% w drugiej (znalezione po obejrzeniu wyników), czyli zmienił się wygląd kodu, a nie trafność.
     Ograniczenie: wybór był z najwyżej czterech prób jednego nauczyciela, więc różnica między zestawami jest niewielka
     (średni NLL 0,075 i 0,135) i w dużej części dotyczy zapisu. O różnicach między nauczycielami to nie rozstrzyga.
-24. **Zysk z samouczenia nie przenosi się na cudzy egzamin.** (zmierzone, RP01 z poprawionym sędzią z RP08, przeliczone
-    z surowych ocen) Na 158 publicznych zadaniach HumanEval w C# model wyjściowy ma 55,1%, uczeń modelu wyjściowego
-    57,4%, uczeń ulepszonego nauczyciela 56,8%, jedna długa runda 58,0%. Na naszym teście ci sami uczniowie E05 zyskują
-    od 17 do 23 punktów. Gdy metoda w poleceniu nazywa się `Solve`, tak jak w treningu, uczniowie wypadają nawet słabiej od
-    modelu wyjściowego (53,8% i 56,8% wobec 58,9%). Samouczenie uczy więc głównie naszych rodzajów zadań. Ograniczenia:
-    modele z trzech pul E05, jeden egzamin, który model mógł znać wcześniej, poprawka sędziego zrobiona po wynikach.
+24. **Na cudzych egzaminach zostaje tylko mała część zysku z samouczenia, a przewagi ulepszonego nauczyciela nie widać.**
+    (zmierzone, RP01, RP06, RP07 z poprawionym sędzią z RP08, przeliczone z surowych ocen) Na naszym teście uczniowie
+    E05 zyskują nad modelem wyjściowym od 17 do 23 punktów. HumanEval w C# (158 zadań, model wyjściowy 55,1%): ci sami
+    uczniowie +2,3 i +1,7, a uczniowie z nowych treningów RP03 i RP05 od +3,0 do +6,7, powyżej modelu wyjściowego 77
+    z 81 treningów. MBPP w C# (360 zadań, model wyjściowy 57,8%, tylko uczniowie E05): −0,6 i −2,6, zysku nie ma.
+    Uczeń ulepszonego nauczyciela wobec ucznia modelu wyjściowego: −0,6 (RP01), −2,0 (RP06, we wszystkich trzech pulach
+    na minus, opisowo), +1,1 i +1,9 (RP07, RP03 przy dwóch i czterech próbach), −1,5 (RP07, pula C): brak przewagi.
+    Ograniczenia: trzy pule, jeden przebieg modelu wyjściowego jako odniesienie, porównania z nim zrobione po
+    obejrzeniu wyników, egzaminy mogły być modelowi znane, poprawka sędziego też powstała po wynikach.
 25. **Trening na rozwiązaniach wzorcowych szkodzi poza znanymi rodzajami zadań.** (zmierzone, RP01, RP03, RP05, RP10)
     Na znanych uczeń z wzorców jest najlepszy (94–97%), na zarezerwowanych ma 39–47% wobec 53% modelu wyjściowego,
-    a na HumanEval 43,0% (modele z E03) wobec 55,1%. Przyczyny szuka GM01 (hipoteza 4).
+    a na HumanEval 43–50% wobec 55,1% (RP01, RP07) i na MBPP 51,1% wobec 57,8%. Przyczyny szuka GM01 (hipoteza 4).
 26. **Ulepszony nauczyciel daje więcej sprawdzonych przykładów mniejszym kosztem.** (zmierzone, RP02, sześć pul E04 i E05;
     liczby z raportu Codexa, nieprzeliczone przez prowadzącego) Dwie próby ulepszonego nauczyciela dają w E05 przykład
     dla 1198 z 1350 zadań, cztery próby modelu wyjściowego dla 1070, przy 45% mniej wygenerowanych tokenów. Koszt
@@ -309,8 +312,9 @@ Sprawdzone u źródła 16.12.2026 (wskazane miejsca w tekście, nie całe prace)
 - Ile z rozrzutu między pulami pochodzi z zadań, ile z losowania prób, a ile z treningu nauczyciela (część
   z treningu ucznia zmierzył E06).
 - Dlaczego na szablonach zarezerwowanych wynik ucznia ulepszonego nauczyciela tak skacze między treningami.
-- Czy uczeń trenowany na dużo bardziej różnorodnych zadaniach zyska także na cudzym egzaminie. Przy 27 szablonach
-  nie zyskał (punkt 24).
+- Czy uczeń trenowany na dużo bardziej różnorodnych zadaniach zyska więcej na cudzym egzaminie. Przy 27 szablonach
+  zyskuje od zera do kilku punktów, zależnie od egzaminu (punkt 24).
+- Dlaczego na HumanEval uczniowie RP03 i RP05 zyskują więcej niż uczniowie E05, i czy na MBPP też by zyskali.
 - Skąd bierze się przewaga ulepszonego nauczyciela: z liczby przykładów, ich składu czy jakości
   (hipotezy 5 i 6). E05 tego nie rozdzielił.
 - Czy przewaga rośnie, stoi czy maleje w trzeciej generacji (przyspieszenie z sekcji 4 konstytucji). RP05 na trzech

@@ -304,3 +304,7 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   zleceniach wzięta wersja Codexa z dopisanym „Wykonaniem”. HumanEval (RP01, RP01b, RP08) przeliczony własnym kodem
   z surowych ocen, bez różnic; RP03, RP04, RP05, RP10 i RP11 przeliczone wcześniej; RP02 i RP09 tylko przeczytane.
   Przebiegi Codexa, także nieudane, są w sekcjach „Wykonanie” i „Dziennik” w `zlecenia/`.
+- 17.12.2026 — scalone RP06 i RP07 Codexa (do `d5cc5e2`), oba przeliczone własnym kodem z surowych ocen, bez różnic. MBPP
+  (360 zadań): model wyjściowy 57,8%, U0 57,2%, U1 55,2%. HumanEval, uczniowie RP03 i RP05: od +3,0 do +6,7 wobec modelu
+  wyjściowego, S2 − B2 +1,13 i C2 − C1 +1,69, „nie rozstrzygnięto”. Punkt 24 wniosków, napisany godzinę wcześniej
+  („zysk nie przenosi się”), był za mocny i został poprawiony. Codex usunął swoją kartę o 8:18 i potwierdził to odczytem.
