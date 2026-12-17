@@ -201,3 +201,48 @@ gdzie karty nie podają szczegółów.
   policzę zadania nowych uczniów i dopiero potem egzamin U0, D oraz U1 z L11.
   Nie zmieniam rozkładu ani liczby prób. W prognozie zachowuję osobny koszt
   starych modeli. Nie otwieram ocen uczniów.
+
+- 13:32:08–13:35:20. Druga próba 14B na 616 nieprzyjętych, przyjęto 89.
+  Łącznie 5586 odpowiedzi, 386 262 wygenerowane tokeny, 1 089 626 tokenów
+  poleceń, 31 dojść do limitu. Te same skróty tokenów przy obu próbach tego
+  samego zadania. 605,59 s generowania i 59,47 s przygotowania w partiach.
+  Razem 4443 przyjęte zadania. Po sprawdzeniu kopii usunięto 14B z GPU.
+- 13:35:36–13:36:58. M0 po bramce uzyskał 163/200 (81,5%), co uruchomiło
+  przewidziane odcięcie 1333 najłatwiejszych zadań. Na nowych 200 próba dała
+  155/200 (77,5%). Zostało 3110 zadań. Jeszcze przed losowaniem A i B zamrożono
+  500 zadań R, SHA-256 `0ef31a55b50250ee23c2054a0155d637b1d2becdd7debfcdf20f04e5ee34b184`.
+  Dwie próby trudności są rozłączne. Wylosowany później R ma 19 i 31 pytań
+  wspólnych odpowiednio z pierwszą i drugą z nich. Nie użyto ich rozwiązań
+  w nauce ani w wynikach egzaminu. Pule po 450. Kontrola A, B i R bez przecięć
+  w każdej linii. Pary A+B dziesięciu zaplanowanych linii mają od 285 do 336
+  wspólnych zadań na 900, średnio 311,82 (34,65%). Wariant ośmiu linii ma 34,62%.
+- 13:37:06. E07 L21. Rozpoczęto generowanie prób M0 na A i B. Szczegóły
+  partii w `runs/e07/timeline.jsonl`. Na tym etapie jedyne odczytane wyniki
+  E07 dotyczą bramek i przygotowania materiału.
+
+### Decyzja o liczbie linii przed otwarciem ocen uczniów
+
+17.12.2026 o 14:15 czasu polskiego. **Wybieram dziesięć linii E07 od 21 do 30,
+wszystkie dziesięć odpowiedników E09 oraz obie dawki X4 i X8 w E08.**
+Wybór na podstawie zegarów po pierwszej linii, bez otwierania werdyktów uczniów.
+Plik `runs/e07/forecast.json` został zapisany przed tą decyzją.
+
+- L21 trwała od 13:37:06 do 14:15:12, czyli 2286 s, w tym 263 s i 164 s
+  egzaminów starych modeli L11 i 57 s wspólnego M0. Po odjęciu tych kosztów
+  jednorazowych pozostaje 1802 s. Próby nauczycieli 674 s, trening i zapis wag
+  323 s, egzaminy nowych uczniów 740 s. Różnica to obsługa i transfery.
+- Zostają dziewięć nowych linii po około 1777 s, około 3897 s na pozostałe
+  stałe egzaminy uczniów RP10, około 5096 s na E09, 1760 s na X4 i do
+  890 s na X8. Zegar nie wymaga czekania na samą ocenę na R620.
+  Prognoza końca obliczeń GPU około 21:56 w Polsce. Łącznie około 6,06 USD,
+  a w wolniejszym scenariuszu 6,42 USD przy stawce z dyskiem 0,70 USD/h
+  i rezerwie 0,05 USD na nieudane starty. Margines wystarcza do wykonania
+  całego planu. Obowiązuje limit wpłaconego salda i oba warunki zlecenia.
+
+### Dalsze wykonanie
+
+- 13:37–14:15. L21, 3600 prób M0 i 1800 G1. Na A przyjęto po jednym przykładzie
+  dla 389 zadań, na B odpowiednio 400/450 i 407/450. Pierwsze próby na B dały
+  306 i 342 akceptacje. Ukończono 11 treningów, 14 438 nowych odpowiedzi
+  egzaminacyjnych, 7662 odpowiedzi starych modeli L11 i 1018 M0. Zweryfikowano
+  archiwum 11 wag na laptopie i na serwerze. Z GPU usunięto kopie po kontroli.
