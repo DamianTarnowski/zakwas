@@ -134,8 +134,10 @@ def first(s):
     s.generate(["base21"])
     s.answers("base21")
     pending = s.teacher("base21",blocking=False)
-    # First public timing sample on nine RP10 students. No exam verdicts opened.
-    fixed(s,["old11"])
+    # Do not keep the GPU idle waiting for uploaded historical tensors.
+    ready = s.remote("gpu","if test -s jobs/prior11.code && grep -qx 0 jobs/prior11.code; then echo ready; fi")=="ready"
+    if ready:
+        fixed(s,["old11"])
     s.wait("judge",pending)
     s.input("first21")
     s.train("test21","first")
@@ -149,6 +151,9 @@ def first(s):
     receive_training(s,"test21")
     exam_later(s,["test21"],"ext")
     exam_later(s,["test21"],"int")
+    if not ready:
+        s.wait("gpu","prior11")
+        fixed(s,["old11"])
     fixed(s,["wide11"])
     record("first-finished")
 

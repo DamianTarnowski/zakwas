@@ -193,3 +193,11 @@ gdzie karty nie podają szczegółów.
   446. Kontroler transferu starych wag pozostał przy tym zadaniu, a odbiór
   kontynuuje sesja sterująca od partii 2. Skrypty pracują w rozdzielnych
   katalogach wejścia i wyjścia. Kolejność bramek i kryteria bez zmian.
+
+- 13:31:42–13:32:08. Skończyła się pierwsza próba 14B, 4354 przyjęte
+  z 4970, pozostałe 616 do drugiej próby. Bez zmian limitu długości ani temperatury.
+  Łącze wysyła pierwszą paczkę adapterów znacznie wolniej niż poprzedniej nocy.
+  Jeżeli L11 nie skończy się wysyłać na czas, podczas pierwszej linii najpierw
+  policzę zadania nowych uczniów i dopiero potem egzamin U0, D oraz U1 z L11.
+  Nie zmieniam rozkładu ani liczby prób. W prognozie zachowuję osobny koszt
+  starych modeli. Nie otwieram ocen uczniów.
