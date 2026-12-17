@@ -67,8 +67,8 @@ def zbierz_wzorce_wzorcowe(root: pathlib.Path):
     return pliki
 
 
-def gen_zadania(kod_dir: pathlib.Path, ziarno: int, na_kom: int, podzial: str, out_path: pathlib.Path, wyklucz_pliki):
-    nadmiar = (na_kom * (100 + NADMIAR_PROC) + 99) // 100
+def gen_zadania(kod_dir: pathlib.Path, ziarno: int, na_kom: int, podzial: str, out_path: pathlib.Path, wyklucz_pliki, nadmiar_proc: int = 60):
+    nadmiar = (na_kom * (100 + nadmiar_proc) + 99) // 100
     cmd = [
         sys.executable, str(kod_dir / "zadania_kod.py"),
         "--ziarno", str(ziarno),
@@ -145,17 +145,17 @@ def main():
     #      dawnych pul treningowych wyłącznie w 8 małych szablonach, ZAWSZE wykluczając wszystkie dawne testy!
     t_znane_raw = tmp_dir / "test-znane.raw.jsonl"
     t_nowe_raw = tmp_dir / "test-nowe.raw.jsonl"
-    gen_zadania(kod_dir, TEST_NOWE_ZIARNO, TEST_NOWE_NA_KOM, "test-nowe", t_nowe_raw, hist_pliki)
+    gen_zadania(kod_dir, TEST_NOWE_ZIARNO, TEST_NOWE_NA_KOM, "test-nowe", t_nowe_raw, hist_pliki, nadmiar_proc=50)
     policz_wzorce(kod_dir, t_nowe_raw, TEST_NOWE_NA_KOM, work_out / "test-nowe.wzorce.jsonl", work_out / "test-nowe.zadania.jsonl")
 
     test_uzywa_malych_z_pul = False
     try:
-        gen_zadania(kod_dir, TEST_ZNANE_ZIARNO, TEST_ZNANE_NA_KOM, "test-znane", t_znane_raw, hist_pliki)
+        gen_zadania(kod_dir, TEST_ZNANE_ZIARNO, TEST_ZNANE_NA_KOM, "test-znane", t_znane_raw, hist_pliki, nadmiar_proc=100)
         policz_wzorce(kod_dir, t_znane_raw, TEST_ZNANE_NA_KOM, work_out / "test-znane.wzorce.jsonl", work_out / "test-znane.zadania.jsonl")
     except subprocess.CalledProcessError:
         print("UWAGA: pełne wykluczenie małych szablonów wyczerpało zapas dla test-znane; używam reguły RP10 (wykluczone wszystkie dawne testy + wszystkie duże szablony).", flush=True)
         test_uzywa_malych_z_pul = True
-        gen_zadania(kod_dir, TEST_ZNANE_ZIARNO, TEST_ZNANE_NA_KOM, "test-znane", t_znane_raw, [dawne_duze] + hist_testy_pliki)
+        gen_zadania(kod_dir, TEST_ZNANE_ZIARNO, TEST_ZNANE_NA_KOM, "test-znane", t_znane_raw, [dawne_duze] + hist_testy_pliki, nadmiar_proc=100)
         policz_wzorce(kod_dir, t_znane_raw, TEST_ZNANE_NA_KOM, work_out / "test-znane.wzorce.jsonl", work_out / "test-znane.zadania.jsonl")
 
     wyklucz_pule = [
@@ -168,7 +168,7 @@ def main():
     for L in LINIE:
         ziarno = int(f"7{L}01")
         raw_p = tmp_dir / f"L{L}-pula.raw.jsonl"
-        gen_zadania(kod_dir, ziarno, PULA_NA_KOM, "trening", raw_p, wyklucz_pule)
+        gen_zadania(kod_dir, ziarno, PULA_NA_KOM, "trening", raw_p, wyklucz_pule, nadmiar_proc=70)
         w_path = work_out / f"L{L}-pula.wzorce.jsonl"
         z_path = work_out / f"L{L}-pula.zadania.jsonl"
         policz_wzorce(kod_dir, raw_p, PULA_NA_KOM, w_path, z_path)
