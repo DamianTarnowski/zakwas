@@ -343,3 +343,17 @@ Plik `runs/e07/forecast.json` został zapisany przed tą decyzją.
   na koniec z wersją trwałą. Nazwa pliku z dużą literą nie przeszła kontroli
   nazwy po stronie sterownika. Kopię pobrano z odrębną nazwą po sprawdzeniu
   hashy, żeby na Windows nie pomylić list `E07` i `e07`. Bez zmian w danych.
+
+- 19:45:40–21:04:27. E09 ukończone. Dziesięć linii, po trzy pary M i K,
+  wszystkie 60 treningów zweryfikowane i 63 480 nowych odpowiedzi. Każdy z 3600
+  sparowanych kroków ma te same sześć prezentacji rdzenia, po dwie domieszki.
+  Od 21:04:28 E08. Ostatnie oceny E09 na serwerze gotowe o 21:05:12.
+- 21:05–21:09. [Raport E09](../eksperymenty/E09-domieszka/wyniki.md)
+  i [sumy](../eksperymenty/E09-domieszka/sumy.txt). W 95 220 wierszach
+  odtworzyłem wyniki z ocen oraz 48 wielkości z tabeli. M − K na nowych
+  −1,13 p.p., nie rozstrzygnięto. Hipoteza ochrony przed zapominaniem
+  nie uzyskała wsparcia. Koszt na znanych poniżej umówionego progu.
+  Po zakończeniu głównego rachunku dodatkowo porównałem zapisane wywołania
+  sortowania i zaliczenia na 20 pytaniach, uzyskując te same liczby przy
+  odczycie flag sędziego i przy ponownym rozpoznaniu wywołań w surowym kodzie.
+  Odczyt salda o 21:04:52 wyniósł 3,76 USD.
