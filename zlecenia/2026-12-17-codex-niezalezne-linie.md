@@ -85,7 +85,7 @@ Jednostką jest linia. Dla każdej linii: średnia z trzech uczniów wariantu, p
   8 wątkami, katalog roboczy jak dotąd; wolno założyć `/mnt/ssd/zakwas/dane/rp10` i `/mnt/ssd/zakwas/wyniki/RP10`,
   istniejących katalogów nie zmieniać. Ukryte testy i wzorce B, poza danymi wariantu W, zostają na R620. Mac: nic, trwa E06.
 - **Czas i pieniądze.** To zlecenie ich nie podnosi. Obowiązuje zgoda Damiana, bez doładowań. Koniec przed 07:00 z tamtego
-  zlecenia zmienia tylko Damian. Mój szacunek z pomiarów Codexa to 2–3 godziny karty; sprawdzić na pierwszej linii
+  zlecenia już nie obowiązuje: Damian zniósł go w nocy 17.12.2026, granicą jest wpłacone saldo. Mój szacunek z pomiarów Codexa to 2–3 godziny karty; sprawdzić na pierwszej linii
   i zapisać prognozę przed resztą.
 - **Przed wyłączeniem karty** zabrać adaptery, odpowiedzi i logi, sprawdzić sumy. Adaptery G1 i U1 są potrzebne
   do trzeciej generacji.
