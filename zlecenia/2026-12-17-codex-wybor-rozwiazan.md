@@ -59,3 +59,12 @@ linie po kolei od 11, minimum 6, i ustalić ich liczbę przed otwarciem ocen. Ma
   ten cel na podstawie pomiarów RP10, przed jakąkolwiek oceną nowego ucznia. W razie
   przerwania przez awarię lub twardy limit czasu zapiszę faktycznie kompletny prefiks
   przed otwarciem wyników. Planowane zakończenie przed 09:00.
+
+- 17.12, 06:45–06:46. Pomiar wszystkich różnych par zadanie–kod ukończony. Bez
+  aktywnych adapterów, kontrola wartości przez logsumexp na początku i końcu paczek.
+  Zapisano cel 10 linii w `f31101a` i na R620. Od 06:46 treningi i egzaminy.
+  Recenzja Gemini 4 Neon Extra potwierdziła rachunek pozycji i parowanie. L losuje
+  jednostajnie po przyjętych próbach, z powtórzeniami kodu, wprost ze zlecenia.
+  Dodatkowy program kontrolera sprawdzi m.in. krotności i zgodność sum archiwów.
+- 17.12, 07:07. L11–13 ukończone. Potwierdzono sumy 27 adapterów oraz metadane
+  i kompletność. Przed zamknięciem serii nie otwieram decyzji uczniów.
