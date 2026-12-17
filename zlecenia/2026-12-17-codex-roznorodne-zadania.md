@@ -130,3 +130,35 @@ gdzie karty nie podają szczegółów.
   potwierdza liczbę kroków z liczebności U0. Plany G1 oraz W w RP10 miały już
   odrębne nazwy. Suma SHA-256 paczki GPU `61bf47486fae829d0685d6ad3965b5bea683d0b849a8321ca9fc497416f3bade`.
   O 12:45 odczytano 0,69 USD/h, dostępność niską i saldo 9,2058879284 USD.
+
+- 12:46. Skrypty uruchomienia, szkolenia, ocen, analizy oraz odbioru w `baf09fc`,
+  przed pierwszym wynajmem. Próba porównania na historycznych wynikach obejmowała
+  również rozkład po pytaniach i Welcha. Brak dostępnej karty w chwili pierwszego
+  odczytu. Do 12:48 przygotowałem wszystkie 90 adapterów RP10, bez odpowiedzi
+  ani plików z ocenami w paczkach wag.
+- 12:48:22–12:48:58. Pierwszy przydział Community `hbdq53yafietxn`, 0,69 USD/h,
+  dysk tymczasowy 60 GB, stopAt ustawiony przy tworzeniu. DNS rejestru obrazu
+  zawiódł w dwóch próbach, bez startu kontenera i bez danych projektu.
+  Pusty przydział usunięty i potwierdzony na liście. Koszt wchodzi do limitu.
+  Kolejna próba dopiero na innym profilu. Nigdy dwóch kart równocześnie.
+
+- 12:50:53–12:53:16. Drugi przydział `47fd82s5tu63ph`, 48 vCPU. Pod SSH
+  i sterownik wskazywały właściwą kartę, ale inicjalizacja CUDA zwracała 999
+  także przez exec-pod i po restarcie własnego pustego kontenera. Zmienna
+  z identyfikatorem poda dostępna w środowisku dostawcy, nie w nieinteraktywnym
+  SSH. Zakończenie potwierdzone. Nie wysłałem żadnych danych.
+- 12:54–12:57. Podczas oczekiwania powtórna kontrola sędziego na całym
+  publicznym egzaminie. Na R620 w 130,6 s odtworzył wszystkie 518 kategorii
+  archiwalnych odpowiedzi M0 po poprawce kolekcji. Próba techniczna bez
+  dopisywania tych wyników do pamięci podręcznej nowych egzaminów.
+- 12:58–13:00. Dodatkowa kontrola na historycznych planach treningowych.
+  Zero sortowań na 10 136 prezentacji z tablicami w U0 oraz 9822 w U1.
+  W pozostałych rodzinach zadań odpowiednio 520 i 473 na 28 800 prezentacji
+  ogółem każdego wariantu. Miara obejmuje jawne wywołania funkcji z listy powyżej.
+  To informacja o RP10 sprzed wyników E09. Po kolejnej kontroli Gemini 4 Neon
+  Extra dodałem bezpieczne ponawianie kopii po zerwaniu SSH, sprawdzanie PID
+  i możliwość dokończenia pojedynczej linii. W E09 sprawdziłem dostępność
+  obu części RP10 także bez R. Pojedyncza linia nie zmienia celu liczby linii.
+- 13:00:37–13:01:11. Trzeci przydział `pvd05aw7m2lft9`, 24 vCPU.
+  Na innym profilu dwa razy brak DNS dla rejestru obrazu. Usunięcie
+  potwierdzone przed dalszym szukaniem karty. Brak danych na tym hoście.

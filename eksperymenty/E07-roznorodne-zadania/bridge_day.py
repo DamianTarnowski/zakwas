@@ -172,9 +172,12 @@ else echo missing; fi""",95)
                 continue
             if p.returncode==0:
                 if send:
-                    self.remote(where,f"""echo '{expected}  {remote}.part' | sha256sum --quiet -c -
-if test -f {remote}; then echo '{expected}  {remote}' | sha256sum --quiet -c -; fi
-mv -f -- {remote}.part {remote}
+                    self.remote(where,f"""if test -f {remote}; then echo '{expected}  {remote}' | sha256sum --quiet -c -; fi
+if test -f {remote}.part; then
+ echo '{expected}  {remote}.part' | sha256sum --quiet -c -
+ mv -f -- {remote}.part {remote}
+fi
+echo '{expected}  {remote}' | sha256sum --quiet -c -
 echo '{expected}' > {remote}.sha""")
                 else:
                     if sha(pending)!=expected:
@@ -241,9 +244,17 @@ echo '{expected}' > {remote}.sha""")
         kind,z = split(job)
         delivery = {"test":"E07","mix":"E09","four":"E08","eight":"E08"}[kind]
         tar = job+".tar"
+        item = job+"-training.json"
+        if (HOME/item).is_file() and (HOME/tar).is_file():
+            h = load(HOME/item)["archive"]
+            dest = str(ROOT/"wyniki"/delivery/job)
+            if self.remote("judge",f"if test -f {dest}/adapters.tar && test -f {dest}/training.json; then echo prior; fi")=="prior":
+                assert sha(HOME/tar)==h
+                self.remote("judge",f"echo '{h}  {dest}/adapters.tar' | sha256sum --quiet -c -\n"
+                                    f"echo '{sha(HOME/item)}  {dest}/training.json' | sha256sum --quiet -c -")
+                return h
         h = self.get("gpu",tar)
         report = archive_day.check(job,HOME/tar,h)
-        item = job+"-training.json"
         store(HOME/item,report)
         self.put("judge",tar)
         hstat = self.put("judge",item)
@@ -256,7 +267,7 @@ for arg in '{tar} adapters.tar {h}' '{item} training.json {hstat}'; do
  set -- $arg
  if test -f {dest}/$2; then
     echo "$3  {dest}/$2" | sha256sum --quiet -c -
-    unlink incoming/$1
+    if test -f "incoming/$1"; then unlink "incoming/$1"; fi
  else
     mv -- incoming/$1 {dest}/$2
  fi
@@ -269,6 +280,10 @@ done""")
         valid(job)
         assert re.fullmatch("[0-9a-f]{64}",h)
         assert (HOME/(job+".json.gz")).is_file()
+        if job.startswith("wide"):
+            old = "old"+job[4:]+".json.gz"
+            assert (HOME/old).is_file()
+            self.remote("judge",f"echo '{sha(HOME/old)}  {ROOT}/wyniki/E07/{old[:-8]}/answers.json.gz' | sha256sum --quiet -c -")
         self.remote("gpu",f".venv/bin/python -B archive_day.py {job} --clean {h}")
         record("removed-verified",job=job)
 

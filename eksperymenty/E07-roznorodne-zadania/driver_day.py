@@ -15,11 +15,13 @@ def await_file(s,label,job):
 end=$((SECONDS+45))
 while test ! -f outgoing/{job}.json.gz && [ $SECONDS -lt $end ]; do
  if test -s jobs/{label}.code; then break; fi
+ if ! test -s jobs/{label}.pid || ! kill -0 "$(cat jobs/{label}.pid)" 2>/dev/null; then break; fi
  sleep 2
 done
 if test -f outgoing/{job}.json.gz; then echo ready
 elif test -s jobs/{label}.code; then echo failed
-else echo running; fi"""
+elif test -s jobs/{label}.pid && kill -0 "$(cat jobs/{label}.pid)" 2>/dev/null; then echo running
+else echo lost; fi"""
         state = s.remote("gpu",cmd)
         if state=="ready":
             return
@@ -158,7 +160,7 @@ def assigned(s):
 
 
 def group(s,lines):
-    assert 2<=len(lines)<=4 and min(lines)>=22 and max(lines)<=assigned(s)
+    assert 1<=len(lines)<=4 and min(lines)>=22 and max(lines)<=assigned(s)
     assert lines==list(range(lines[0],lines[-1]+1))
     # A finite set of GPU stages. R620 holds a single internal lane, ordered by dependencies.
     def base(job):
