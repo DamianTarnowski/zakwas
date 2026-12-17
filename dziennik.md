@@ -244,3 +244,14 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   ocena na R620 kod 0): U0 81,3% (znane 85,8%, zarezerwowane 72,2%), U1 83,3% (90,3 / 69,4), D 83,5%
   (88,3 / 73,9). W E05 na tych samych danych: 81,5 / 86,7 / 79,4. Podgląd, bez rozstrzygnięć. Wyniki:
   `/mnt/ssd/zakwas/wyniki/E06/z4/r1`, adaptery Mac `~/zakwas/adaptery/e06-z4-r1`.
+- 16.12.2026 — E06, ziarno puli 5, powtórzenie 1 (ziarno treningu 501; Mac 21:57–23:16, jedno podejście;
+  ocena na R620 kod 0): U0 78,1% (znane 85,3%, zarezerwowane 63,9%), U1 78,9% (89,4 / 57,8), D 84,3%
+  (90,0 / 72,8). W E05 na tych samych danych: 75,9 / 81,7 / 83,0. Podgląd, bez rozstrzygnięć. Wyniki:
+  `/mnt/ssd/zakwas/wyniki/E06/z5/r1`, adaptery Mac `~/zakwas/adaptery/e06-z5-r1`.
+- 17.12.2026 — E06, ziarno puli 6, powtórzenie 1 (ziarno treningu 601; Mac 23:16–00:38, jedno podejście;
+  ocena na R620 kod 0): U0 80,2% (84,4 / 71,7), U1 79,8% (88,9 / 61,7), D 79,8% (85,6 / 68,3). W E05 na tych
+  samych danych: 74,6 / 82,0 / 78,9. Podgląd, bez rozstrzygnięć. Wyniki: `/mnt/ssd/zakwas/wyniki/E06/z6/r1`,
+  adaptery Mac `~/zakwas/adaptery/e06-z6-r1`.
+- 17.12.2026 — zlecenie dla Codexa: dziesięć niezależnych linii na wynajętej RTX 5090
+  (`zlecenia/2026-12-17-codex-niezalezne-linie.md`). Jego wcześniejsze prace tej nocy (AZ01, RP01–RP08) są na
+  gałęzi `praca/codex-runpod-5090`, jeszcze nieprzejrzane i niescalone.
