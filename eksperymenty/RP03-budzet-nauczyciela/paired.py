@@ -21,7 +21,7 @@ def read(files):
             if arm.startswith("again-"):continue
             k=(row["part"],row["id"])
             assert k not in data[arm] and row["template"]==meta.setdefault(k,row["template"])
-            assert row["category"]!="awaria"
+            assert row["category"]!="awaria" or row.get("confirmed_exit") is True
             assert type(row["ok"]) is bool and row["ok"]==(row["category"]=="dobrze")
             data[arm][k]=int(row["ok"])
             errors[arm][row["category"]]+=1

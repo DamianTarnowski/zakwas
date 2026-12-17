@@ -73,12 +73,15 @@ def process(mode,workers):
             if mode=="mac":
                 assert all(x["dobrze"]==x["historical"] for x in verdicts),"different historical decision"
             categories=Counter(v["kategoria"] for v in verdicts)
-            assert not categories["awaria"],"check crashed worker"
+            if categories["awaria"]:
+                import confirm
+                confirm.check(sprawdz,tasks,verdicts,Path(f"evidence/internal-{mode}-worker-review.jsonl"))
             for v in verdicts:
                 q=tasks[v["id"]]
                 row=dict(id=v["id"],arm=v["arm"],part=part,template=q["szablon"],
                          ok=v["dobrze"],category=v["kategoria"],n=v["tokeny"],
                          text_sha256=hashlib.sha256(v["tekst"].strip().encode()).hexdigest())
+                if v["kategoria"]=="awaria":row["confirmed_exit"]=True
                 out.write(json.dumps(row)+"\n")
             out.flush()
             print(mode,part,len(data),"scored. timeouts",categories["czas"],

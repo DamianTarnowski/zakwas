@@ -189,3 +189,11 @@ Na podstawie czasu aktywnego GPU oraz możliwości równoległej oceny poprzedni
 w grupach 12–14, 15–17 i 18–20 szacuję 3–4 h po rozpoczęciu grup. Do tego doliczamy
 przygotowanie paczek, rozliczenie dysku oraz pozostałe badania i porządki. Koszt mieści
 się w opłaconym saldzie z zapasem. Nie zwiększamy wpłaty.
+
+- 17.12, 02:51. Zapis celu wszystkich dziesięciu linii w `50c159b` oraz na R620
+  w `wyniki/RP10/target.txt` przed L12. Zwiększenie limitu czasu zatrzymania po stronie
+  dostawcy do 10:00 czasu polskiego. Rozliczenie według faktycznego użycia, bez zmiany planu.
+- 17.12, 02:51–02:55. A, B i C dla pozostałych dziewięciu linii gotowe. Kontrola wszystkich
+  45 par. W dwóch pulach treningowych A i B na 900 zadań średnio 203,8 wspólnego
+  (22,64%, zakres 178–218), z odłożoną C na 1350 średnio 359,9 (26,66%, 337–380).
+  W ramach pojedynczej linii brak nakładania. Na tym etapie nie odczytano wyników uczniów.
