@@ -197,3 +197,6 @@ się w opłaconym saldzie z zapasem. Nie zwiększamy wpłaty.
   45 par. W dwóch pulach treningowych A i B na 900 zadań średnio 203,8 wspólnego
   (22,64%, zakres 178–218), z odłożoną C na 1350 średnio 359,9 (26,66%, 337–380).
   W ramach pojedynczej linii brak nakładania. Na tym etapie nie odczytano wyników uczniów.
+
+- 17.12, 03:31. Po zakończeniu RP05 właściwy przebieg L12–14, bez dostępu sterownika do
+  wyników uczniów. Grupa korzysta z jednego GPU i jednej fazy ocen na R620 naraz.

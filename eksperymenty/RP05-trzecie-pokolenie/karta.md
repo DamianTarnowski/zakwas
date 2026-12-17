@@ -83,3 +83,9 @@ projektantom od E05. To porównanie na ustalonym teście, nie niezależne potwie
 4. Najwyżej trzy dotychczasowe linie nauczycieli. Powtórzenia treningu uczniów i ponowne
    próbkowanie szablonów nie tworzą nowych niezależnych linii. Nie wnioskujemy o
    wykładniczym wzroście ani o wynikach innej rodziny modeli.
+
+## Wynik
+
+C2 − C1 **+3,62 p.p.**, wszystkie warunki głównego porównania spełnione.
+C2 − CD **+1,98 p.p.**, nie wykazano przewagi nad porównywalną długą linią.
+[Pełne wyniki, ograniczenia i dane do odtworzenia](wyniki.md).
