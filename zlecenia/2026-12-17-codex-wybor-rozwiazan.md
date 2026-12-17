@@ -16,19 +16,19 @@ Hipoteza: tak, zwłaszcza na szablonach zarezerwowanych. Nie zdziwi mnie brak r�
   co najmniej dwie przyjęte próby mają różny kod po wycięciu z odpowiedzi. Podać, ile ich jest w każdej linii.
 - **Miara:** średni ujemny logarytm prawdopodobieństwa na token odpowiedzi (z tokenem końca) pod M0, z tym samym
   poleceniem i formatem co w treningu. Wagi M0 jak w treningu RP03.
-- **Trzy warianty ucznia na tych samych zadaniach:** N — przyjęta próba o najmniejszej wartości miary; W — o największej;
+- **Trzy warianty ucznia na tych samych zadaniach:** N — przyjęta próba o najmniejszej wartości miary; O — o największej;
   L — losowa przyjęta próba (ziarno `L`). Remis rozstrzyga niższy numer próby.
 - **Trening:** start od M0, 120 kroków, ustawienia i wyrównanie tokenów jak w RP10, wspólny cel dla trzech wariantów,
   po trzy treningi na wariant i linię (ziarna `100·L + r`, r = 1, 2, 3). Najwyżej 90 treningów. Minimum 90 zadań na linię.
-- **Ocena:** test i sędzia RP10 bez zmian. Kontrola przecieku przed każdym treningiem. M0, U1 i W z RP10 są odniesieniem.
+- **Ocena:** test i sędzia RP10 bez zmian. Kontrola przecieku przed każdym treningiem. M0, U1 i W (wzorce) z RP10 są odniesieniem.
 
 ## Rozstrzygnięcie (nie zmieniać po starcie)
 
 Jednostką jest linia, reguły i słownictwo jak w zleceniu RP10: średnia co najmniej 3 punkty, większa od odchylenia
 między liniami, 95% przedział t poza zerem; wykluczenie efektu, gdy cały przedział leży między −3 a +3.
 
-1. Główne: N − W na całym teście.
-2. Drugorzędne: N − W na zarezerwowanych i na znanych; N − L na całym teście (czy taki wybór coś daje w praktyce).
+1. Główne: N − O na całym teście.
+2. Drugorzędne: N − O na zarezerwowanych i na znanych; N − L na całym teście (czy taki wybór coś daje w praktyce).
 3. Opisowo: średnia miara, długość i liczba tokenów w wariantach, strata na końcu treningu, udział zadań, w których N i L
    to ten sam kod. Miara na token może zależeć od długości, więc podać korelację miary z długością.
 
@@ -40,4 +40,4 @@ G1 i U0 ani słabego przenoszenia uczniów na wzorcach.
 Karta `eksperymenty/RP11-wybor-rozwiazan/karta.md` i skrypty w commicie przed startem. Start dopiero po zapisaniu werdyktów
 RP10. Czas i pieniądze: w ramach wpłaconego salda, bez doładowań; jeśli karta ma się wyłączyć wcześniej, wykonać pełne
 linie po kolei od 11, minimum 6, i ustalić ich liczbę przed otwarciem ocen. Maszyny, podział plików i odbiór jak w RP10
-(`wyniki/RP11/werdykty.csv`, warianty N, W, L, ten sam układ kolumn).
+(`wyniki/RP11/werdykty.csv`, warianty N, O, L, ten sam układ kolumn).
