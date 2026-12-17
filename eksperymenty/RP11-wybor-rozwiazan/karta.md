@@ -90,3 +90,10 @@ Damian wskazał koniec pracy o 09:00 w Polsce. Zostawiamy czas na odebranie arch
 i zamknięcie poda. Na R620 zostają zbiory i wyniki pod `dane/rp11` i `wyniki/RP11`
 z `werdykty.csv`, odpowiedziami, ocenami oraz sumami jak dla RP10. Ukryte testy
 pozostają na R620. Raport i dziennik na gałęzi wykonawcy. Bez zmian na main.
+
+## Wynik
+
+10 pełnych linii. N − O +0,55 p.p., przedział 95% od −1,46 do +2,56 p.p.
+N − L −0,23 p.p. W obu porównaniach na całości efekt co najmniej 3 punktów
+wykluczony w tym układzie. Na obu częściach N − O nierozstrzygnięte.
+[Raport](wyniki.md) · [Sumy](sumy.txt).

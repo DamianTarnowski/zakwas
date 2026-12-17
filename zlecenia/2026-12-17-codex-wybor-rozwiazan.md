@@ -68,3 +68,13 @@ linie po kolei od 11, minimum 6, i ustalić ich liczbę przed otwarciem ocen. Ma
   Dodatkowy program kontrolera sprawdzi m.in. krotności i zgodność sum archiwów.
 - 17.12, 07:07. L11–13 ukończone. Potwierdzono sumy 27 adapterów oraz metadane
   i kompletność. Przed zamknięciem serii nie otwieram decyzji uczniów.
+
+- 17.12, 07:07–07:51. Zakończyły się pozostałe linie. Wszystkie 90 treningów i 90
+  adapterów sprawdzone. Nie było potrzeby skracania serii. 48 600 odpowiedzi i werdyktów
+  w pełnym CSV na R620. Program kontrolny odtworzył wybór, decyzje w parach i budżety.
+  Nie wykazano użytecznej przewagi N nad L ani N nad O. W obu porównaniach na całości
+  wykluczono różnicę co najmniej 3 p.p. [Raport](../eksperymenty/RP11-wybor-rozwiazan/wyniki.md).
+- 17.12, 07:53. Dodatkowa kontrola odporności na limity czasu programów. Nawet przy
+  dowolnej zamianie części 131 przekroczeń na zaliczenia oba przedziały pozostałyby
+  pomiędzy −3 i +3. Bez zmiany zapisanych ocen. Kontrola sum 41 plików danych,
+  133 plików wyników i odebranych archiwów. [Sumy na kontrolerze](../eksperymenty/RP11-wybor-rozwiazan/sumy.txt).
