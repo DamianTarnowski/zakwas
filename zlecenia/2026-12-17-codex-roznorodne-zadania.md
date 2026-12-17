@@ -379,3 +379,25 @@ Plik `runs/e07/forecast.json` został zapisany przed tą decyzją.
   Po rozstrzygnięciu duplikatów 2568 zadań, wśród nich 2231 z pierwszym
   zaakceptowanym rozwiązaniem. Trzy treningi po 688 kroków, ziarna 1–3.
   O 21:31:22 saldo wynosi 3,47 USD.
+
+- 21:30:44–21:39:15. Trzy X8 i 3054 odpowiedzi egzaminacyjne ukończone.
+  Oceny na R620 zakończone o 21:39:52. Wszystkie 13 nowych treningów E08
+  zachowane, bez dodatkowych prób nauczyciela. [Raport](../eksperymenty/E08-ile-zadan/wyniki.md)
+  i [sumy](../eksperymenty/E08-ile-zadan/sumy.txt). X4 − U0 na cudzym
+  egzaminie +0,837 p.p., kierunek dodatni w siedmiu liniach. Przedział po
+  pytaniach wyklucza 3 p.p. Zgodnie z kartą podano osobno opisowe wyniki X8.
+- 21:40:20. Połączenie każdej odpowiedzi z identyfikatorem i skrótem danych.
+  Zgodne obie kopie 94 partii odpowiedzi, 31 archiwów treningowych i 31 plików
+  metadanych. Łącznie 358 718 wygenerowanych odpowiedzi i 183 nowe adaptery.
+- 21:43:28. Potwierdzone 1433 pliki w archiwum logów GPU, zestawione ze
+  122 zakończonymi etapami i metadanymi odpowiedzi. Archiwum o SHA-256
+  `8bce3425ba5cb145b4c3deb190dd3b866900dd35948aceddfee7112a2adab7a9`.
+  Po potwierdzeniu ukończenia i kopii usunięto własny pod. O 21:43:38
+  odczytano pustą listę podów, bez zmian innych zasobów. Bez doładowań.
+- 21:41–21:45. Po zakończeniu regularnych ocen na R620 zestawiono tabele
+  bezpośrednio z odpowiedzi i decyzji. Ostateczne sumy E07 i E09 identyczne
+  z wcześniej odebranymi wersjami. Sprawdzenie SHA-256 po stronie serwera
+  objęło 391 plików E07, 115 E09, 113 E08 i 17 plików danych. Na kontrolerze
+  ponowny rachunek z tabel dał 158 zgodnych wartości w trzech badaniach.
+  Kontrola o 21:45:30 wykazała 3,3081505269 USD salda, po odjęciu późniejszych
+  pozycji niż w pierwszym odczycie w chwili zwolnienia GPU.
