@@ -158,7 +158,7 @@ Przebieg nocny na współdzielonym Macu, przez `bez-gemmy.sh` i `z-ponawianiem.s
 ## Wynik
 
 17.12.2026. Pytania 0–2 mają komplet: U0, U1 i D, po dwa nowe treningi dla trzech ziaren puli. Pytanie 3 (U0w)
-dopisujemy po ostatnich trzech etapach; nie wpływa na rozstrzygnięcia. Liczby w punktach procentowych, kolejność
+jest opisowe. Liczby w punktach procentowych, kolejność
 ziaren puli 4 / 5 / 6.
 
 **Rozstrzygnięcia:**
@@ -206,6 +206,18 @@ równe, +4,4 / +4,0 / +4,3 (w E05 +3,9). Na zarezerwowanych wychodzi −1,4 / �
 +13,3 / +9,4 / +8,9. Spadek wyniku głównego bierze się więc z dziewięciu szablonów zarezerwowanych. U1 − D na zarezerwowanych:
 −7,5 / −15,3 / −8,1 (w E05 +13,3 / −3,3 / −0,6).
 
+**Pytanie 3 (opisowe, jeden trening na ziarno).** U0w ma 80,7 / 78,9 / 77,8 na całym teście.
+
+| Różnica | Cały test | Znane | Zarezerwowane |
+|---|---|---|---|
+| U1w − U0w (inny autor rozwiązań, te same zadania) | −0,6 / +3,3 / +3,1, średnio +2,0 | 0,0 / −1,1 / −1,4 | −1,7 / +12,2 / +12,2 |
+| U0w − U0 (bez 5–9 zadań, których nie rozwiązał G1) | −0,7 / +3,0 / +3,1, średnio +1,8 | −3,3 / +1,1 / +3,6 | +4,4 / +6,7 / +2,2 |
+
+Usunięcie 5–9 zadań z około 360 zmienia wynik tak samo mocno jak zmiana autora wszystkich rozwiązań. Nie ma
+powodu, by te zadania tyle znaczyły, więc to raczej miara szumu pojedynczego treningu. Na szablonach znanych autor
+rozwiązań nie robi różnicy. Na zarezerwowanych kierunek pasuje do hipotezy 7 z `WNIOSKI.md`, ale dokładnie tam przewaga U1
+zniknęła w nowych treningach, a U1w trenowaliśmy tylko raz. Niczego na tym nie opieramy.
+
 **Co z tego wynika.** Zgodnie z zapisem w karcie: wynik główny E05 (+6,1) zależał od szczęścia w treningu i opisujemy go
 jako niestabilny. Werdykt E05 zostaje w jego karcie. Nie znaczy to, że efektu nie ma: na tych danych mieści się on mniej
 więcej między zerem a +3 na całym teście. Nie ma przesłanki, że pokolenie pośrednie daje więcej niż ten sam budżet
@@ -215,5 +227,6 @@ u stałego nauczyciela. Rozstrzygać ma RP10 (dziesięć niezależnych linii).
 z tego 25 u U1) ocenione ponownie na R620: żaden werdykt się nie zmienił. Surowe oceny:
 `/mnt/ssd/zakwas/wyniki/E06/z<S>/r<R>`.
 
-**Przebieg.** Sześć etapów 16.12 20:41 – 17.12 4:39, każdy w jednym podejściu, 76–83 minuty na etap. Odstępstw od karty nie
-było.
+**Przebieg.** Dziewięć etapów 16.12 20:41 – 17.12 5:39, każdy w jednym podejściu: powtórzenia po 76–83 minuty, U0w po
+20. Razem 8 h 58 min Maca przy limicie 11 h, chmura 0 zł. Odstępstw od karty nie było. Adaptery zostają na Macu
+(0,7 GB), sumy wszystkich plików wyników w `wyniki/E06/sumy-calosc.txt`, zestawienie w `wyniki/E06/zestawienie.json`.

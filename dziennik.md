@@ -284,3 +284,6 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
 - 17.12.2026 — **E06, rozstrzygnięcia (komplet dla pytań 1 i 2):** U1 − U0 = +1,2 (+2,5 / +1,0 / +0,1, próg 3),
   „nieutrzymany”; U1 − D = −1,9 (−0,7 / −5,1 / +0,1), „nie wykazano różnicy”. Trafienia przeliczone drugą drogą; 34
   przekroczenia czasu ocenione ponownie na R620, bez zmiany werdyktu. Trwają etapy U0w (opisowe).
+- 17.12.2026 — E06, etapy U0w dla ziaren 4, 5, 6 (Mac 4:39–5:39, po jednym podejściu; oceny kod 0): U0w 80,7 / 78,9 / 77,8%.
+  U1w − U0w średnio +2,0, U0w − U0 +1,8, opisowo. **E06 zakończony**, 8 h 58 min Maca. Gemma wróciła, blokady nie ma,
+  `tmp/` na R620 bez naszych plików.

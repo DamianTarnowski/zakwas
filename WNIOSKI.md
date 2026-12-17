@@ -104,7 +104,8 @@ Stan na 17.12.2026.
     (podział opisowy, po obejrzeniu wyników). Wobec jednej rundy z podwojonym budżetem: −1,9, nie wykazano różnicy.
 18. **Sam trening ucznia na tych samych danych daje odchylenie 1,4–2,0 punktu, a pula 1,3–2,0.** (zmierzone, E06)
     Różnica dwóch pojedynczych uczniów ma z samego treningu odchylenie 2,3–2,8. Oba źródła są podobnej wielkości,
-    więc potrzeba i kilku treningów na wariant, i wielu niezależnych pul.
+    więc potrzeba i kilku treningów na wariant, i wielu niezależnych pul. Usunięcie 5–9 przykładów z około 360
+    zmieniło wynik pojedynczego ucznia o −0,7, +3,0 i +3,1.
 
 ## Hipotezy
 
