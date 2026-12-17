@@ -263,3 +263,8 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
 - 17.12.2026 — RP10: przeczytana karta i skrypty Codexa przed startem, bez znalezionych błędów; reguły zgodne ze
   zleceniem. Przed powstaniem wyników napisany niezależny program kontrolny
   (`eksperymenty/RP10-niezalezne-linie/kontrola-prowadzacego.py`), zgodny z programem Codexa na losowych danych.
+- 17.12.2026 — przeliczenie RP05 Codexa (trzecia generacja, trzy linie E05, po trzy treningi) z surowych ocen, własnym
+  kodem: liczby się zgadzają. Uczniowie M0 74,36, G1 77,94, U0 80,64, D 79,59, U1 81,56, wzorców 76,42. Główne U1 − G1
+  +3,62 spełnia kryterium karty, ale +2,70 z tego daje sama zamiana puli A na B (U0 − G1), a druga runda +0,93
+  (U1 − U0, jedna pula na minusie). Przyspieszenia nie widać. Opinia Gemini z odpowiedzią:
+  `recenzje/2026-12-17-gemini-wynik-rp05.md`; z niej hipoteza 8 i zlecenie RP11.

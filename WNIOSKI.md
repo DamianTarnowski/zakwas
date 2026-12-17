@@ -125,6 +125,11 @@ Stan na 16.12.2026.
    szablonach znanych we wszystkich ziarnach (+16, +14, +16 zadań z 360), a rozwiązania ulepszonego
    nauczyciela zamiast modelu wyjściowego pomagają na szablonach zarezerwowanych (+5, +34, +26 z 180).
    Dziewięć szablonów zarezerwowanych to wąska próba; do sprawdzenia na nowych danych.
+8. **Przy tych samych zadaniach i tej samej trafności liczy się, jak napisane jest poprawne rozwiązanie.** (z opinii
+   Gemini po RP05, po obejrzeniu wyników) W RP05 dwaj nauczyciele po jednej rundzie, o równej trafności i pokryciu, dali
+   uczniów różniących się średnio o 2,7 punktu (+4,8, +3,0, +0,3). Proste cechy kodu tego nie tłumaczą, a nauczyciele
+   uczyli się na różnych zadaniach. Do sprawdzenia: ten sam nauczyciel i te same zadania, wybór poprawnej próby
+   najbardziej albo najmniej naturalnej dla modelu wyjściowego (`zlecenia/2026-12-17-codex-wybor-rozwiazan.md`).
 
 ## Zasady pracy
 
