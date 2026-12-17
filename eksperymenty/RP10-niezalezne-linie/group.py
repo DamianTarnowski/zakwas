@@ -4,6 +4,7 @@ One active calculation per host. The next GPU job can run while R620 checks a
 different line. No worker survives its phase, no account API or scheduled job.
 """
 import argparse
+import json
 from pathlib import Path
 from archive import check
 from controller import Controller
@@ -12,6 +13,13 @@ from controller import Controller
 def run(numbers,folder,workers):
     assert 2<=len(numbers)<=3 and numbers==list(range(numbers[0],numbers[-1]+1))
     assert min(numbers)>=12 and max(numbers)<=20
+    completed=set()
+    for line in range(11,numbers[-1]+1):
+        trace=folder/f"L{line}-timeline.jsonl"
+        if trace.exists() and any(json.loads(r)["event"]=="line-complete" for r in trace.read_bytes().splitlines()):
+            completed.add(line)
+    assert set(range(11,numbers[0]))<=completed,"preceding lines are not complete"
+    assert not completed.intersection(numbers),"resume only unfinished lines"
     group=[Controller(line,folder,workers) for line in numbers]
     code=group[0].remote("judge","cat /mnt/ssd/zakwas/wyniki/RP10/target.txt")
     assert code=="20"

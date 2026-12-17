@@ -25,6 +25,8 @@ class Controller:
         self.home=run_dir.resolve()
         self.home.mkdir(parents=True,exist_ok=True)
         self.trace=self.home/f"L{line}-timeline.jsonl"
+        if self.trace.exists() and any(json.loads(row)["event"]=="line-complete" for row in self.trace.read_bytes().splitlines()):
+            raise RuntimeError(f"L{line} is already complete")
         conn=self.home.parent/"rp01"
         pod=(conn/"owned-pod.txt").read_text().strip()
         assert pod==os.environ["ZK_POD"] and re.fullmatch(r"[a-z0-9]+",pod)
@@ -173,6 +175,14 @@ mv -f -- rp10/{filename}.part rp10/{filename}""")
     def inputs(self,name):
         file,h=self.fetch("judge",name+".tgz")
         verify_bundle(self.home/file,self.z,name)
+        prior=self.remote("gpu",f"""if test -f rp10/{file} && test -f rp10/L{self.z}/input/{name}.sha256; then
+echo '{h}  rp10/{file}' | sha256sum --quiet -c -
+sha256sum --quiet -c rp10/L{self.z}/input/{name}.sha256
+echo checked
+fi""")
+        if prior=="checked":
+            self.record("reused-input",file=file)
+            return
         self.transfer("gpu",file,True,h)
         self.remote("gpu",f"""echo '{h}  rp10/{file}' | sha256sum -c -
 tar --no-same-owner -xzf rp10/{file}

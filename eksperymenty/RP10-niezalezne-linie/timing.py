@@ -57,21 +57,20 @@ def main(root,last,output):
     assert last in range(11,21)
     values=[measure(root,line) for line in range(11,last+1)]
     total=sum(v["wall_seconds"] for v in values)
-    observed=mean(v["wall_seconds"] for v in values)
-    remaining=observed*(20-last)
     print("line, wall, training, generation, transfer, extra D schedules")
     for v in values:
         print(v["line"],*(round(v[key],2) for key in ("wall_seconds","training_seconds","generating_seconds","transfer_seconds")),
               sum(w["fallback"] for w in v["budgets"]))
-    print("sum measured wall",round(total,1),"sec. Forecast for remaining lines",round(remaining,1),"sec")
     # Controllers for a group start together. Never sum their overlapping wall clocks as spend.
     windows=[]
-    for v in values:
+    for v in sorted(values,key=lambda row:row["started_utc"]):
         begin,finish=(dt.datetime.fromisoformat(v[k]) for k in ("started_utc","ended_utc"))
         if windows and begin<=windows[-1][1]:
             windows[-1]=(windows[-1][0],max(windows[-1][1],finish))
         else:windows.append((begin,finish))
     active=sum((finish-begin).total_seconds() for begin,finish in windows)
+    remaining=active/len(values)*(20-last)
+    print("Remaining projection",round(remaining,1),"sec")
     report=dict(lines=values,active_seconds=active,sum_intervals=total,projected_remaining_seconds=remaining)
     print("Elapsed without double-counting concurrent lines",round(active,1),"sec")
     if output.exists():assert report==json.loads(output.read_bytes())

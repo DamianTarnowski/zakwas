@@ -163,3 +163,8 @@ bliższy E05.
   grupach po zatwierdzeniu liczby linii. Jedna aktywna faza obliczeń na każdej maszynie.
   Kolejna linia może generować na GPU, gdy CPU ocenia poprzednią. Nie zmieniamy składu,
   kolejności wyboru linii, parametrów ani kryteriów.
+
+- 17.12, 02:33–02:37. G1 ukończył trening i generowanie na B (1800 prób, 125 586
+  tokenów wyjściowych w 202,77 s). Recenzja Gemini 4 Neon Extra potwierdziła kolejność
+  pracy grupowej. Po weryfikacji uwag sterownik wymaga zamknięcia wcześniejszych linii,
+  odmawia powtórzenia zakończonych, a czas grup liczy z sumy przedziałów bez nakładania.
