@@ -64,3 +64,11 @@ i `structural_judge.py rp01`. Sprawdzić sumy przed każdym etapem. Po pobraniu
 `evidence/replay-rp01.jsonl` polecenie `recalculate.py rp01` przyjmuje oryginalny katalog
 ocen, plik ponownych ocen i nowy katalog docelowy. Powtórzyć `exams.py` z tym katalogiem
 i inną ścieżką wyjściową. Dane kontrolne w `runs/rp01/value-scores/replay-summary.json`.
+
+## Uzupełnienie o MBPP
+
+W [RP06](../RP06-mbpp-csharp/wyniki.md) reguła dotyczyła 95 z 386 zadań.
+14 z nich nie przechodziło już próby kompilacji oficjalnej sygnatury z asercjami.
+Na 81 sprawdzalnych zadaniach zmieniono warunek dla 1620 odpowiedzi,
+w tym 713 różnych par zadanie–kod. Przybyło 935 zaliczeń, ubyło 0.
+Ponieważ cały zbiór nie był sprawdzalny, wnioski o modelach są opisowe.

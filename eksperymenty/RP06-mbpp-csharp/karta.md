@@ -36,3 +36,8 @@ zadań są inne niż w RP01, zatem porównań obu testów nie łączymy w jedną
   odpowiedzi. Wynik to jeden pomiar przenoszenia umiejętności, bez oceny całkowitego
   kosztu linii. Bez wyboru najlepszego z egzaminów. Wspólny termin i koszty ze zlecenia.
   Wcześniejszy koniec jedynie z powodu czasu, kosztów lub stanu technicznego.
+
+## Wynik
+
+386 poleceń, 360 sprawdzalnych. Po uwzględnieniu porównywania zawartości kolekcji
+U1 − U0 −2,04 p.p. [Wynik tylko opisowy i ograniczenia](wyniki.md).
