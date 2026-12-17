@@ -28,8 +28,8 @@ def reader(arm,line):
     names=["questions","first"]+(["second"] if arm=="U1" else [])
     for name in names:
         subprocess.run(["sha256sum","--quiet","-c",str(folder/(name+".sha256"))],check=True)
-    tests=set((folder/"blocked.txt").read_text().splitlines())
-    hold=set((folder/"reserved.txt").read_text().splitlines())
+    tests=set((folder/"blocked.txt").read_text(encoding="utf-8").splitlines())
+    hold=set((folder/"reserved.txt").read_text(encoding="utf-8").splitlines())
     assert len(tests) in (540,720) and len(hold)==9
     path=folder/f"{arm}.train.jsonl"
     rows=[json.loads(line) for line in path.read_bytes().splitlines()]
@@ -40,7 +40,7 @@ def reader(arm,line):
         for raw in (folder/f"{part}.jsonl").read_bytes().splitlines():
             item=json.loads(raw)
             assert item["id"] not in allowed
-            allowed[item["id"]]=item["skrot"]
+            allowed[item["id"]]=(item["skrot"],item["szablon"])
     tok=Tokenizer.from_file("hf/1.5B/tokenizer.json")
     eos=tok.encode(json.loads(Path("hf/1.5B/tokenizer_config.json").read_bytes())["eos_token"],add_special_tokens=False).ids
     assert eos==[151645]
@@ -48,7 +48,7 @@ def reader(arm,line):
     seen=set()
     for r in rows:
         digest=hashlib.sha256((r["sygnatura"]+"\n"+r["opis"]).encode()).hexdigest()
-        assert digest==allowed[r["id"]] and digest not in seen and digest not in tests
+        assert (digest,r["szablon"])==allowed[r["id"]] and digest not in seen and digest not in tests
         assert r["szablon"] not in hold
         seen.add(digest)
         p=tok.encode(generate.prompt(r["sygnatura"],r["opis"],False),add_special_tokens=False).ids
@@ -80,7 +80,7 @@ def schedule(line,rep,arms,root):
     file=root/"evidence"/f"schedule-{rep}.json"
     if file.exists():
         p=json.loads(file.read_bytes())
-        assert p["z"]==line and set(p["groups"])==set(arms)
+        assert p["z"]==line and p["rep"]==rep and set(p["groups"])==set(arms)
         return file
     seed=line if rep==0 else line*100+rep
     size={a:reader(a,line)[1] for a in arms}
@@ -125,9 +125,18 @@ def fit(line,phase):
     for rep,file in plans.items():
         plan=json.loads(file.read_bytes())
         assert plan["seed"]==(line if not rep else 100*line+rep)
-        order=groups if first else list(np.random.default_rng(20261217+line+rep).permutation(groups))
+        order=groups if first else list(np.random.default_rng(20261217+plan["seed"]).permutation(groups))
         initial=set()
+        if rep:
+            p=plan["groups"]
+            assert p["U0"]["actual"]==p["U1"]["actual"]==p["U0"]["target"]==p["U1"]["target"]
+            assert p["U0"]["pad"]==p["U1"]["pad"]
+            assert p["D"]["target"]==[2*v for v in p["U0"]["actual"]]
+            assert p["D"].get("fallback") or p["D"]["actual"]==p["D"]["target"]
         for a in map(str,order):
+            assert plan["steps"][a]==(16 if not line else 240 if a=="D" else 120)
+            _,length=reader(a,line)
+            train.validate_batches(plan["groups"][a],length,plan["steps"][a])
             label=tag(a,rep)
             name=f"{label}-z{line}"
             status=out/f"{name}.stat.json"

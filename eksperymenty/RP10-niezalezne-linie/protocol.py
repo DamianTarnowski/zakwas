@@ -19,6 +19,7 @@ def seed(line,part,key,attempt):
 
 def runs(line,phase):
     assert line==0 or line in range(11,21)
+    assert not (phase=="mentor" and line==0)
     if phase=="base" and line==0:return [("M0","A",0)]
     if phase in TEACHERS:return [(a,p,0) for a,p in TEACHERS[phase]]
     assert phase=="exam"
@@ -92,7 +93,10 @@ def verify_bundle(path,line,name):
             assert len(raw)==member.size
             if f==root+manifest:
                 assert listed is None
-                listed={v[66:]:v[:64] for v in raw.decode().splitlines()}
+                entries=raw.decode().splitlines()
+                assert all(re.fullmatch(r"[a-f0-9]{64}  [A-Za-z0-9./_-]+",v) for v in entries)
+                listed={v[66:]:v[:64] for v in entries}
+                assert len(listed)==len(entries)
                 continue
             assert f not in seen
             seen[f]=hashlib.sha256(raw).hexdigest()

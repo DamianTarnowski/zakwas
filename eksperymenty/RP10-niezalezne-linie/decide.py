@@ -82,6 +82,7 @@ def analyze(path,end):
         for part in ("all","znane","nowe"):
             diffs=[result[line][a][part]-result[line][b][part] for line in lines]
             details=decision(diffs) if primary else dict(mean=mean(diffs),sd=stdev(diffs),values=diffs)
+            if primary and part!="all":details["scope"]="drugorzędne, dwie części testu"
             if a in ("U1","D") and b in ("U0","D"):
                 reps=[[pct(x)[part]-pct(y)[part] for x,y in zip(repetitions(line,a),repetitions(line,b),strict=True)] for line in lines]
                 details["within_paired"]=math.sqrt(mean(variance(d) for d in reps))
@@ -116,4 +117,4 @@ if __name__=="__main__":
     for pair,domains in res["comparisons"].items():
         for domain,v in domains.items():
             print(pair,domain,round(v["mean"],4),round(v["sd"],4),
-                  [round(x,4) for x in v.get("interval",[])],v.get("ruling","opis"),v.get("note",""))
+                  [round(x,4) for x in v.get("interval",[])],v.get("ruling","opis"),v.get("note",""),v.get("scope",""))

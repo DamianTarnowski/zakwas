@@ -112,3 +112,12 @@ bliższy E05.
   gotowych modeli E05 na GPU. Po zapisaniu projektu, jeszcze podczas pisania skryptów,
   wpłynęły wyniki RP03. Kryteria RP10 pozostają zgodne z zamówieniem. Poniżej będzie
   dziennik techniczny i prognoza po pierwszej linii, przed otwarciem ocen uczniów.
+
+- 17.12, 01:49. Karta i skrypty zapisane w `0585516`. Próba techniczna L0. Odczyt
+  manifestów oraz przygotowanie małej paczki na R620 udane. Błąd SFTP do GPU, brakowało
+  katalogu nadrzędnego rp01 w ścieżce względnej. Żadnej próby modelu w RP10 do tego miejsca.
+  Poprawka transportu oraz silniejsze kontrole manifestu, wznowień, tożsamości szablonu
+  i harmonogramu po recenzji Gemini 4 Neon Extra. W kolejności wariantów różne ziarna
+  między liniami. Ziarna treningu zgodne ze zleceniem. Uwagi sprzeczne z rozstrzygnięciem
+  zlecenia odrzucone (minimum sześć linii, osobne kryteria części testu, dopisek o małym
+  efekcie dodatnim).

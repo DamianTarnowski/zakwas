@@ -129,7 +129,7 @@ else echo missing; fi""",95)
         assert re.fullmatch(r"L[0-9]+-[a-z]+\.(json\.gz|tgz|tar)",filename)
         assert re.fullmatch(r"[0-9a-f]{64}",expected)
         local=self.home/filename
-        rel="rp10/"+filename if which=="gpu" else TMP+"/rp10/"+filename
+        rel="rp01/rp10/"+filename if which=="gpu" else TMP+"/rp10/"+filename
         if not send and local.exists() and file_digest(local)==expected:return
         if send:assert file_digest(local)==expected
         argv=["sftp","-q","-B","131072","-R","128","-b","-",*self.opts[which]]
