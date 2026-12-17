@@ -295,3 +295,27 @@ Plik `runs/e07/forecast.json` został zapisany przed tą decyzją.
   linii i powtórzeń przy liczeniu udziału sortowania w E09. Ujednoliciłem bazę
   ścieżek do RP10. Nie zmieniam rozstrzygnięć E08, którego karta umyślnie
   posługuje się odrębnymi regułami zysku i wykluczenia. Wybór 10 linii pozostaje.
+
+- 18:33:42. Komplet 54 000 prób M0 i G1 na dziesięciu liniach. O 18:34
+  na prośbę Damiana pokazałem stan po 7 pełnych liniach. U1 − U0 na R
+  +1,15 p.p., różnorodny U0 wobec wąskiego na egzaminie +0,17 p.p.
+  To podgląd w ramach ustalonej liczby linii. Nie używam go do podejmowania
+  decyzji. O 18:34:15 na koncie 5,56 USD.
+- 18:45–18:46. Na pytanie Damiana o ciekawe obserwacje sprawdziłem liczebności
+  przecięć w zapisanych ocenach nauczycieli. Trzy próby G1 i cztery M0 dały
+  podobną liczbę przykładów (3888 i 3892), ale tylko 3701 zaliczeń było wspólnych,
+  po 187 i 191 wyłącznych. Dodatkowo, poza rozstrzygnięciami, policzę rachunek
+  dla 1–4 prób z obu źródeł. Sprawdzę przede wszystkim, czy po trzech nieudanych
+  próbach G1 czwarte podejście M0 daje więcej niż G1, oraz czy po pierwszej
+  nieudanej próbie G1 opłaca się spróbować M0. Zachowuję kolejność numerów prób
+  i wspólne ziarna w porównaniach. Dodatkowo średnia po permutacjach kolejności.
+  To analiza opisowa po obejrzeniu danych, bez nowych przebiegów i wydatków.
+  Liczymy zaliczone zadania, nie jakość uczniów po takiej zmianie.
+
+- 18:47. [Dodatkowe zliczenie prób](../eksperymenty/E07-roznorodne-zadania/proby.md).
+  Przy przełączeniu G1 na M0 w czwartej próbie bilans +13 w zapisanej kolejności,
+  dokładnie zero w średniej po kolejnościach. Zatrzymanie G1 po pierwszym sukcesie
+  oszczędziłoby 57,66% tokenów odpowiedzi przy niezmienionym doborze przykładów
+  w tym zapisie. Zweryfikowałem wyniki drugi raz, licząc odrębnie dla każdego
+  zadania pierwszą akceptację zamiast wypełniania zbioru zaliczeń. Bez dodatkowych
+  rozwiązań czy zmian danych uczniów.
