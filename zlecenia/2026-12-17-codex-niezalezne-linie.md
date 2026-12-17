@@ -168,3 +168,24 @@ bliższy E05.
   tokenów wyjściowych w 202,77 s). Recenzja Gemini 4 Neon Extra potwierdziła kolejność
   pracy grupowej. Po weryfikacji uwag sterownik wymaga zamknięcia wcześniejszych linii,
   odmawia powtórzenia zakończonych, a czas grup liczy z sumy przedziałów bez nakładania.
+
+- 17.12, 02:37–02:51. L11 w całości zakończona i sprawdzona, w tym 6480 odpowiedzi
+  testowych (M0 oraz 11 modeli), 11 adapterów i logi. Każdy U0 i U1 otrzymał 119 315
+  tokenów wejścia i 67 707 tokenów odpowiedzi, D dokładnie 238 630 i 135 414 w każdym
+  powtórzeniu. Archiwum L11 ma SHA-256 `08df4ee8f54729e594cc586615dd0ae88ae37972136b6f555ba5ca55615deed4`.
+
+### Prognoza i zamknięcie liczby linii przed odczytem ocen
+
+17.12, 02:51, po pełnej L11, przed rozpoczęciem L12 i przed otwarciem jakiegokolwiek
+werdyktu egzaminacyjnego RP10. **Ustalam docelowo dziesięć linii, od 11 do 20 włącznie.**
+Nie przerywam na podstawie skuteczności. Pierwsza linia zajęła 1886 s (31 min 26 s)
+od 02:19:21 do 02:50:47. Pomiar sterownika w `runs/rp10/forecast.json`.
+Generowanie po załadowaniu 852,76 s, treningi 191,25 s, transfery 214,64 s, osobno m.in.
+ocena i 205 s jednorazowego oczekiwania na RP05. Czas kopiowania częściowo nakłada się
+na końcową pracę sędziego. Prognoza zachowawcza dla dziewięciu pozostałych linii
+16 974 s (4 h 42 min 54 s) i 3,25 USD samego GPU przy odczytanej cenie 0,69 USD/h.
+Przy starcie o 03:03 oznaczałoby to koniec ok. 07:46, bez nieplanowanych powtórek.
+Na podstawie czasu aktywnego GPU oraz możliwości równoległej oceny poprzedniej linii
+w grupach 12–14, 15–17 i 18–20 szacuję 3–4 h po rozpoczęciu grup. Do tego doliczamy
+przygotowanie paczek, rozliczenie dysku oraz pozostałe badania i porządki. Koszt mieści
+się w opłaconym saldzie z zapasem. Nie zwiększamy wpłaty.
