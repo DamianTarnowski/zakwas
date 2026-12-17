@@ -343,6 +343,15 @@ Sprawdzone u źródła 16.12.2026 (wskazane miejsca w tekście, nie całe prace)
 - **Nauczyciel „z tej samej rodziny” bywa lepszy niż silniejszy obcy** (Ma, arXiv 2611.38593, inna metoda
   uczenia). Pasuje do punktu 9 w „Co wiemy”.
 
+Sprawdzone u źródła 18.12.2026 (strony i wersje HTML); wskazał je Codex (`recenzje/2026-12-18-codex-potencjal-publikacyjny.md`).
+
+- **Wynik E10 ma precedens na tym samym modelu.** Verma (arXiv 2607.26117): Qwen2.5-Coder 1,5B, MBPP+, osiem prób. Świeże próby
+  0,749, z pokazanym błędnym kodem 0,688, z kodem i wynikiem testu też 0,688; mechanizm ten sam (model przepisuje własny kod).
+  U nas komunikat pomaga wobec samego kodu, u niego nie.
+- **Sam wynik testu bez błędnego kodu też przegrywa ze świeżymi próbami** (İşcan, arXiv 2606.31511: 15 wobec 26 na 290).
+- **Wynik nauczyciela nie mówi wprost, jak dobrze uczy** (Hu i in., arXiv 2605.26872; praca o doborze odpowiedzi pod ucznia).
+- **Zasada pracy z tego:** przed kartą nowego kierunku szukamy, czy ktoś tego nie zmierzył. E10 kosztował noc na Macu, a wynik był znany.
+
 ## Otwarte pytania
 
 - Pytanie główne projektu ma odpowiedź „trochę tak” (punkt 19): mały efekt na znanych rodzajach zadań, bez wykazanego
