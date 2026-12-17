@@ -253,5 +253,5 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   samych danych: 74,6 / 82,0 / 78,9. Podgląd, bez rozstrzygnięć. Wyniki: `/mnt/ssd/zakwas/wyniki/E06/z6/r1`,
   adaptery Mac `~/zakwas/adaptery/e06-z6-r1`.
 - 17.12.2026 — zlecenie dla Codexa: dziesięć niezależnych linii na wynajętej RTX 5090
-  (`zlecenia/2026-12-17-codex-niezalezne-linie.md`). Jego wcześniejsze prace tej nocy (AZ01, RP01–RP08) są na
+  (`zlecenia/2026-12-17-codex-niezalezne-linie.md`). Jego wcześniejsze prace tej nocy (AZ01, RP01–RP09) są na
   gałęzi `praca/codex-runpod-5090`, jeszcze nieprzejrzane i niescalone.

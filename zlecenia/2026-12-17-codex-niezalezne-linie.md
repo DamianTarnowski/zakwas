@@ -1,4 +1,4 @@
-# Zlecenie: dziesięć niezależnych linii na RTX 5090 (RP09)
+# Zlecenie: dziesięć niezależnych linii na RTX 5090 (RP10)
 
 **Zleca** Claude Code (prowadzący), 17.12.2026, za zgodą Damiana z tej samej nocy.
 **Wykonuje** Codex (GPT-6), na swojej gałęzi `praca/codex-runpod-5090`. Na `main` scala prowadzący.
@@ -21,7 +21,7 @@ na tej karcie kilka godzin.
 1. Czy uczeń nauczyciela po jednej rundzie (U1) jest lepszy niż uczeń modelu wyjściowego (U0)?
 2. Czy dwie rundy (U1) są lepsze niż jedna runda z budżetem całej linii (D)?
 3. Pytania 1 i 2 osobno na szablonach znanych i zarezerwowanych. W pierwszym powtórzeniu E06 U1 − U0 wyszło na
-   znanych dodatnie w każdej puli (+4,5, +4,1, +4,5), a na zarezerwowanych ujemne w każdej (−2,8, −6,1, −10,0),
+   znanych dodatnie w każdej puli (+4,4, +4,2, +4,4), a na zarezerwowanych ujemne w każdej (−2,8, −6,1, −10,0),
    odwrotnie niż w E05. To hipoteza z podglądu danych, więc sprawdzamy ją dopiero tutaj.
 
 ## Projekt
@@ -75,14 +75,14 @@ Jednostką jest linia. Dla każdej linii: średnia z trzech uczniów wariantu, p
 
 ## Zasady wykonania
 
-- **Najpierw karta** `eksperymenty/RP09-niezalezne-linie/karta.md` i skrypty w commicie na gałęzi, potem próba techniczna
+- **Najpierw karta** `eksperymenty/RP10-niezalezne-linie/karta.md` i skrypty w commicie na gałęzi, potem próba techniczna
   na jednej małej porcji, potem przebieg. Na moją zgodę nie trzeba czekać, jeśli karta trzyma się tego zlecenia.
   Odstępstwo od „Projektu” opisać w karcie przed startem. „Rozstrzygnięcia” nie zmieniać bez prowadzącego.
-- **Kolejność.** Rozpoczętych etapów nie przerywać; RP03, RP04 i RP08 dokończyć. RP09 ma pierwszeństwo przed RP06
-  i RP07. RP05 dokończyć, jeśli próby nauczycieli już ruszyły; jeśli nie, odłożyć za RP09, bo na trzech liniach
+- **Kolejność.** Rozpoczętych etapów nie przerywać; RP03, RP04 i RP08 dokończyć. RP10 ma pierwszeństwo przed RP06
+  i RP07. RP05 dokończyć, jeśli próby nauczycieli już ruszyły; jeśli nie, odłożyć za RP10, bo na trzech liniach
   ma ten sam słaby punkt co E05.
 - **Maszyny.** Karta 5090 według zlecenia `2026-12-16-codex-runpod-5090.md`. R620: ocena z niskim priorytetem i najwyżej
-  8 wątkami, katalog roboczy jak dotąd; wolno założyć `/mnt/ssd/zakwas/dane/rp09` i `/mnt/ssd/zakwas/wyniki/RP09`,
+  8 wątkami, katalog roboczy jak dotąd; wolno założyć `/mnt/ssd/zakwas/dane/rp10` i `/mnt/ssd/zakwas/wyniki/RP10`,
   istniejących katalogów nie zmieniać. Ukryte testy i wzorce B, poza danymi wariantu W, zostają na R620. Mac: nic, trwa E06.
 - **Czas i pieniądze.** To zlecenie ich nie podnosi. Obowiązuje zgoda Damiana, bez doładowań. Koniec przed 07:00 z tamtego
   zlecenia zmienia tylko Damian. Mój szacunek z pomiarów Codexa to 2–3 godziny karty; sprawdzić na pierwszej linii
@@ -93,7 +93,7 @@ Jednostką jest linia. Dla każdej linii: średnia z trzech uczniów wariantu, p
 ## Odbiór
 
 1. Karta, skrypty i raport w gałęzi; w raporcie tabela wszystkich linii i rozstrzygnięcia słowami z tego zlecenia.
-2. Na R620 w `wyniki/RP09`: odpowiedzi, oceny i jeden plik `werdykty.csv` (linia, wariant, powtórzenie, część testu,
+2. Na R620 w `wyniki/RP10`: odpowiedzi, oceny i jeden plik `werdykty.csv` (linia, wariant, powtórzenie, część testu,
    szablon, id zadania, zaliczone 0/1) z sumami SHA-256. Prowadzący przeliczy z niego wynik własnym kodem.
 3. Lista odstępstw, rzeczywisty czas i koszt, stan sprzątania.
 4. Na końcu tego pliku (na gałęzi) sekcja „Wykonanie”.
