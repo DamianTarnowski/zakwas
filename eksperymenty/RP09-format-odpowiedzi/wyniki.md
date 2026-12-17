@@ -41,3 +41,10 @@ Po RP08, na tym samym R620, użyć `python3 -B wrapper.py rp01 --workers 6`. Pob
 i sprawdzić `evidence/wrapper-rp01.jsonl`. Na kontrolerze `impact.py rp01` przyjmuje
 katalog ocen z RP08, pobrany plik i nazwę podsumowania. Zweryfikowany wynik w
 `runs/rp01/wrapper-impact.json`. [Karta i zastrzeżenia](karta.md).
+
+## Uzupełnienie o MBPP
+
+Na 360 sprawdzalnych zadaniach drugiego zestawu ta sama reguła objęła 11 odpowiedzi
+modelu 3B i żadnej innej. Wynik zmienił się z 208 do 213 zaliczeń (57,78% do 59,17%),
+zysk 5, straty 0. Tym razem usunięcie klasy daje +1,39 p.p. Wysokiego kosztu formatu
+z pierwszego zestawu nie można przenosić automatycznie na inne zadania.
