@@ -421,33 +421,52 @@ def train_dpo(model, wrappers, dpo_items, steps: int, lr: float, beta: float, nl
         idx_t = torch.as_tensor(b_idx, dtype=torch.long, device=DEVICE)
         opt.zero_grad(set_to_none=True)
 
-        # Jeden wspólny forward dla 8 chosen + 8 rejected
-        all_logp, all_len, _ = seq_logp_batch(model, c_seqs + r_seqs)
-        pi_c = all_logp[:BATCH]
-        pi_r = all_logp[BATCH:]
-        c_len = all_len[:BATCH]
+        # Mikro-akumulacja 2 x 4 pary (matematycznie identyczna ze wsadem 8, o połowę mniejszy szczyt VRAM)
+        half = BATCH // 2
+        step_loss = 0.0
+        step_dpo = 0.0
+        step_nll = 0.0
+        step_margin = 0.0
+        step_acc = 0.0
+        step_cdelta = 0.0
+        for micro in range(2):
+            lo, hi = micro * half, (micro + 1) * half
+            m_c = c_seqs[lo:hi]
+            m_r = r_seqs[lo:hi]
+            m_idx = idx_t[lo:hi]
+            all_logp, all_len, _ = seq_logp_batch(model, m_c + m_r)
+            pi_c = all_logp[:half]
+            pi_r = all_logp[half:]
+            c_len = all_len[:half]
 
-        delta_c = pi_c - ref_c.index_select(0, idx_t)
-        delta_r = pi_r - ref_r.index_select(0, idx_t)
-        margin = delta_c - delta_r
-        loss_dpo = F.softplus(-beta * margin).mean()
-        nll_c = (-pi_c / c_len).mean()
-        loss = loss_dpo + nll_lambda * nll_c if nll_lambda > 0.0 else loss_dpo
+            delta_c = pi_c - ref_c.index_select(0, m_idx)
+            delta_r = pi_r - ref_r.index_select(0, m_idx)
+            margin = delta_c - delta_r
+            loss_dpo = F.softplus(-beta * margin).mean()
+            nll_c = (-pi_c / c_len).mean()
+            loss = (loss_dpo + nll_lambda * nll_c if nll_lambda > 0.0 else loss_dpo) * 0.5
+            loss.backward()
 
-        loss.backward()
+            step_loss += float(loss.detach())
+            step_dpo += 0.5 * float(loss_dpo.detach())
+            step_nll += 0.5 * float(nll_c.detach())
+            step_margin += 0.5 * float(margin.detach().mean())
+            step_acc += 0.5 * float((margin.detach() > 0).float().mean())
+            step_cdelta += 0.5 * float(delta_c.detach().mean())
+            del all_logp, all_len, pi_c, pi_r, delta_c, delta_r, margin, loss_dpo, nll_c, loss
+
         if step in (1, 2, steps):
             assert all(p.grad is not None and torch.isfinite(p.grad).all() for p in params.values())
         torch.nn.utils.clip_grad_norm_(params.values(), 1.0)
         opt.step()
 
-        v_loss = float(loss.detach())
-        assert math.isfinite(v_loss)
-        losses.append(v_loss)
-        dpo_losses.append(float(loss_dpo.detach()))
-        nll_losses.append(float(nll_c.detach()))
-        margins.append(float(margin.detach().mean()))
-        reward_accs.append(float((margin.detach() > 0).float().mean()))
-        chosen_deltas.append(float(delta_c.detach().mean()))
+        assert math.isfinite(step_loss)
+        losses.append(step_loss)
+        dpo_losses.append(step_dpo)
+        nll_losses.append(step_nll)
+        margins.append(step_margin)
+        reward_accs.append(step_acc)
+        chosen_deltas.append(step_cdelta)
 
     torch.cuda.synchronize()
     secs = time.monotonic() - t0
