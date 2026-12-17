@@ -401,3 +401,31 @@ Plik `runs/e07/forecast.json` został zapisany przed tą decyzją.
   ponowny rachunek z tabel dał 158 zgodnych wartości w trzech badaniach.
   Kontrola o 21:45:30 wykazała 3,3081505269 USD salda, po odjęciu późniejszych
   pozycji niż w pierwszym odczycie w chwili zwolnienia GPU.
+
+### Końcowa kontrola na R620 i odbiór
+
+- 21:42:34–21:50:05. Odrębna kontrola wykonania 186 różnych programów
+  z 515 przypadków limitu czasu lub błędu wykonania zewnętrznych odpowiedzi.
+  W 159 przypadkach potwierdzono ponownie limit, w 27 identyczną kategorię
+  błędu wykonania. Osobna kontrola wykonania wewnętrznego potwierdziła
+  32 awarie stosu. Zapisano `runs/e07/exit-proof.json`. Nie zmieniano
+  werdyktów ani procedury obliczania wyniku.
+- 21:50:13. Zgodne archiwum 511 plików sędziego, 253 zapisy zakończonych
+  etapów, w tym zachowany pierwotny nieudany odbiór i poprawne wznowienie.
+  SHA-256 `612e3cee8fb8f52e9ab8af373fc32a408feecd58218b87cce34b4fa717ab14c9`.
+- 21:51:17. Usunięty własny katalog `tmp/codex-e07-20261217-bc92` na R620,
+  1378 plików. Potwierdzono dokładne położenie, znacznik, właściciela, brak
+  obcych plików, dowiązań i aktywnych procesów. Pierwsza kontrola otwartych
+  plików wykryła własne dwie blokady kontrolne. Po zawężeniu wyłączenia
+  do tych deskryptorów kontrola przeszła. Na koniec ponownie sprawdziłem
+  nieobecność katalogu i skróty trzech tabel w katalogach trwałych.
+- 21:52–21:54. Na kontrolerze usunięte kopie skryptów i dane połączenia
+  z usuniętą maszyną. Sprawdziłem zgodność 490 liczb w tabelach raportów
+  z analizą oraz celów odsyłaczy po przygotowaniu podsumowania i rozliczenia.
+  Wszystkie pliki wynikowe poza Git są ujęte w czterech listach sum.
+  Karty, główny dziennik i konstytucja pozostały bez zmian. Na main scala
+  prowadzący po przeliczeniu.
+
+[Podsumowanie](2026-12-17-codex-podsumowanie-e07-e09-e08.md) ·
+[Rachunek](2026-12-17-codex-rozliczenie-e07-e09-e08.md) ·
+[Sumy odbioru](2026-12-17-codex-sumy-e07-e09-e08.txt).
