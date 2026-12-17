@@ -139,16 +139,16 @@ def fingerprint(params):
     return hashlib.sha256(b"".join(v.detach().cpu().contiguous().numpy().tobytes() for v in params.values())).hexdigest()
 
 
-def validate_batches(rows,length):
+def validate_batches(rows,length,steps=120):
     ids=np.array(rows["batches"]).reshape(-1)
-    assert len(ids)==SAMPLES and len(rows["pad"])==len(rows["batches"])==120
+    assert len(ids)==steps*BATCH and len(rows["pad"])==len(rows["batches"])==steps
     assert min(ids)==0 and max(ids)==length.shape[1]-1
     assert np.bincount(ids).min()>=1
     assert np.bincount(np.bincount(ids)).tolist()==rows["frequencies"]
     assert length[:,ids].sum(axis=1).tolist()==rows["actual"]
 
 
-def run(model,wrappers,file,arm,tag):
+def run(model,wrappers,file,arm,tag,*,steps=120,reader=read,comparisons=COMPARISONS):
     active=time.monotonic()
     plan=json.loads(file.read_text())
     z,seed=plan["z"],plan["seed"]
@@ -157,12 +157,12 @@ def run(model,wrappers,file,arm,tag):
     report=OUT/f"{filename}.stat.json"
     assert not report.exists(),filename
     allocation=plan["groups"][arm]
-    if plan["rep"]!=0 and arm!=REFERENCE:
-        for variant in COMPARISONS:
+    if plan["rep"]!=0 and arm in comparisons:
+        for variant in comparisons:
             assert plan["groups"][variant]["actual"]==allocation["actual"]
             assert plan["groups"][variant]["pad"]==allocation["pad"]
-    data,length=read(arm,z)
-    validate_batches(allocation,length)
+    data,length=reader(arm,z)
+    validate_batches(allocation,length,steps)
     work=[stage_batch(data,idx,pad) for idx,pad in zip(allocation["batches"],allocation["pad"])]
     assert sum(len(v[2]) for v in work)==allocation["actual"][2]
     torch.manual_seed(seed)
@@ -183,7 +183,7 @@ def run(model,wrappers,file,arm,tag):
         logits=F.linear(chosen,model.embed_tokens.weight)
         loss=F.cross_entropy(logits.float(),labels)
         loss.backward()
-        if step in (1,2,120):
+        if step in (1,2,steps):
             assert all(p.grad is not None for p in params.values())
             assert torch.stack([p.grad.norm() for p in params.values()]).isfinite().all()
             assert next(iter(wrappers.values())).lora_b.grad.norm()>0
@@ -197,7 +197,7 @@ def run(model,wrappers,file,arm,tag):
     torch.cuda.synchronize()
     seconds=time.monotonic()-start
     peak=torch.cuda.max_memory_allocated()
-    assert len(losses)==120
+    assert len(losses)==steps
     trained=fingerprint(params)
     assert trained!=start_hash
     directory.mkdir(exist_ok=True,parents=True)
@@ -206,7 +206,7 @@ def run(model,wrappers,file,arm,tag):
     save_file({n:v.detach().cpu() for n,v in params.items()},str(saved))
     convert.adapter(directory)
     adapter=Path(f"weights/{filename}.gguf")
-    result=dict(tag=filename,arm=arm,z=z,seed=seed,repeat=plan["rep"],lr=1e-5,batch=BATCH,steps=120,
+    result=dict(tag=filename,arm=arm,z=z,seed=seed,repeat=plan["rep"],lr=1e-5,batch=BATCH,steps=steps,
         initial=start_hash,trained=trained,plan_sha256=convert.digest(file),data_n=len(data),
         n_prompts=allocation["actual"][1],n_labels=allocation["actual"][2],padded=BATCH*sum(allocation["pad"]),
         wall_training=seconds,preparation=start-active,export=time.monotonic()-start-seconds,peak_bytes=peak,

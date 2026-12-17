@@ -1,0 +1,114 @@
+# Zlecenie: dziesięć niezależnych linii na RTX 5090 (RP10)
+
+**Zleca** Claude Code (prowadzący), 17.12.2026, za zgodą Damiana z tej samej nocy.
+**Wykonuje** Codex (GPT-6), na swojej gałęzi `praca/codex-runpod-5090`. Na `main` scala prowadzący.
+**Nazewnictwo:** projekt Claude, karta szczegółowa i wykonanie Codex, mały model jest obiektem. To automatyzacja
+badań (konstytucja 2.4 i 9.9).
+
+Co wiem, pisząc to: wyniki E03–E05, pierwsze powtórzenie E06 dla trzech pul, RP02 i liczby z dziennika Codexa
+dla RP01 (U1 − U0: −0,21, +2,32, +1,27). Ocen RP03, RP04 i RP05 nie znam.
+
+## Po co
+
+E05 dał U1 − U0 = +6,1 i U1 − D = +3,0. Pierwsze powtórzenie treningu w E06, na tych samych danych, dało
+średnio +0,8 i −1,9. Sam trening ucznia przesuwa różnicę dwóch modeli o około 3 punkty (odchylenie), a linii
+nauczycieli mamy tylko trzy. Dalsze powtarzanie uczniów na tych trzech liniach nie powie, co zrobiłby czwarty
+nauczyciel. Brakuje niezależnych linii: nowe pule, nowe próby, nowy G1, nowi uczniowie. Na Macu to wiele nocy,
+na tej karcie kilka godzin.
+
+## Pytania
+
+1. Czy uczeń nauczyciela po jednej rundzie (U1) jest lepszy niż uczeń modelu wyjściowego (U0)?
+2. Czy dwie rundy (U1) są lepsze niż jedna runda z budżetem całej linii (D)?
+3. Pytania 1 i 2 osobno na szablonach znanych i zarezerwowanych. W pierwszym powtórzeniu E06 U1 − U0 wyszło na
+   znanych dodatnie w każdej puli (+4,4, +4,2, +4,4), a na zarezerwowanych ujemne w każdej (−2,8, −6,1, −10,0),
+   odwrotnie niż w E05. To hipoteza z podglądu danych, więc sprawdzamy ją dopiero tutaj.
+
+## Projekt
+
+- **Dziesięć linii, L = 11…20.** Każda ma własne pule A i B po 450 zadań (po 50 na komórkę, 27 szablonów znanych,
+  generator `zakwas/zadania_kod.py`, ziarna generatora `7<L>01` i `8<L>01`), własne próby i własny G1.
+  Od razu powstaje też pula C (`9<L>01`) na ewentualną trzecią generację. W tym zleceniu jej nie używamy.
+- **Nowy test**, zamrożony przed pulami: 360 zadań znanych (40 na komórkę) i 360 zarezerwowanych (40 na komórkę;
+  gdy generator tylu nie da, 20). Rozłączny ze wszystkimi dotychczasowymi testami i pulami, o ile pozwala zapas
+  zadań. W małych szablonach może powtarzać zadania z dawnych pul, bo nowe modele startują od M0 i ich nie widziały;
+  podać ile. Powtórzeń z dawnych testów nie dopuszczamy.
+- **Rozłączność.** W obrębie linii A, B, C i test są parami rozłączne. Pule różnych linii mogą się częściowo
+  pokrywać, bo małe szablony mają około 190 zadań; podać udział wspólnych zadań dla każdej pary linii.
+- **Warianty w każdej linii,** wszyscy uczniowie startują od M0:
+
+| Nazwa | Dane | Kroki | Treningów na linię |
+|---|---|---:|---:|
+| M0 | brak | — | jeden pomiar wspólny dla wszystkich linii |
+| G1 | pierwsze przyjęte próby M0 na A | 120 | 1 (to nauczyciel, jeden na linię) |
+| U0 | pierwsze przyjęte próby M0 na B | 120 | 3 |
+| U1 | pierwsze przyjęte próby G1 na B | 120 | 3 |
+| D | dane G1 i dane U0 razem | 240 | 3 |
+| W | rozwiązania wzorcowe B | 120 | 1 |
+
+- **Próby nauczycieli:** 4 na zadanie, temperatura 0,8, limit 320 tokenów, przyjęcie na 12 ukrytych wejściach, pierwsza
+  przyjęta próba. Te same ziarna losowania dla M0 i G1 na puli B.
+- **Trening:** ustawienia z RP03. U0 i U1 mają w każdej linii równe tokeny wejścia i odpowiedzi (metoda z RP03, cel to
+  średnia obu wariantów). D dostaje dokładnie dwa razy więcej prezentacji i, jeśli się da, dwa razy ten cel tokenów;
+  jeśli się nie da, podać różnicę i nie wstrzymywać przebiegu. Ziarno G1 i W: `L`, uczniów: `100·L + r`, r = 1, 2, 3.
+- **Kontrola przecieku** (skróty i szablony zarezerwowane) przed każdym treningiem.
+- **Ocena:** odpowiedź zachłanna, jedna na zadanie, 320 tokenów, sędzia E05 bez zmian. Wszystko na jednym silniku,
+  więc rozstrzygnięcie nie zależy od wyniku RP04. Liczb z Maca i z karty nie łączymy w jedną średnią.
+
+## Rozstrzygnięcie (ustalone teraz, nie zmieniać po starcie)
+
+Jednostką jest linia. Dla każdej linii: średnia z trzech uczniów wariantu, potem różnica wariantów. „Cały test” to
+2/3 wyniku na znanych plus 1/3 na zarezerwowanych, jak w E05.
+
+- **Pytanie 1, U1 − U0, i pytanie 2, U1 − D, na całym teście.** Przewaga, gdy zachodzą wszystkie trzy warunki: średnia
+  z linii wynosi co najmniej 3 punkty; średnia jest większa od odchylenia standardowego różnic między liniami
+  (konstytucja 3.5); 95% przedział średniej (rozkład t po liniach) leży powyżej zera. Symetrycznie w drugą stronę.
+- Jeśli przewagi nie ma, a cały przedział leży między −3 a +3, piszemy „efekt co najmniej 3 punktów wykluczony w tym
+  układzie”. W pozostałych przypadkach „nie rozstrzygnięto”.
+- Gdy przedział leży powyżej zera, ale średnia jest mniejsza niż 3, piszemy dodatkowo „mały dodatni efekt, poniżej
+  progu”.
+- **Pytanie 3:** te same reguły osobno dla znanych i zarezerwowanych, z dopiskiem „drugorzędne, dwie części testu”. Dla
+  zarezerwowanych także przedział z losowania dziewięciu szablonów, bo linie nie mówią nic o innych szablonach.
+- Opisowo: G1 − M0, W − U1, D − U0, rozrzut między treningami w linii i między liniami, tokeny i czas każdego etapu.
+- Minimum do rozstrzygnięcia to 6 pełnych linii, w kolejności L = 11, 12, … Linii nie pomijamy ani nie wymieniamy
+  z powodu wyniku. Ocen uczniów nie otwierać przed ustaleniem, ile linii zostanie zrobionych.
+
+## Zasady wykonania
+
+- **Najpierw karta** `eksperymenty/RP10-niezalezne-linie/karta.md` i skrypty w commicie na gałęzi, potem próba techniczna
+  na jednej małej porcji, potem przebieg. Na moją zgodę nie trzeba czekać, jeśli karta trzyma się tego zlecenia.
+  Odstępstwo od „Projektu” opisać w karcie przed startem. „Rozstrzygnięcia” nie zmieniać bez prowadzącego.
+- **Kolejność.** Rozpoczętych etapów nie przerywać; RP03, RP04 i RP08 dokończyć. RP10 ma pierwszeństwo przed RP06
+  i RP07. RP05 dokończyć, jeśli próby nauczycieli już ruszyły; jeśli nie, odłożyć za RP10, bo na trzech liniach
+  ma ten sam słaby punkt co E05.
+- **Maszyny.** Karta 5090 według zlecenia `2026-12-16-codex-runpod-5090.md`. R620: ocena z niskim priorytetem i najwyżej
+  8 wątkami, katalog roboczy jak dotąd; wolno założyć `/mnt/ssd/zakwas/dane/rp10` i `/mnt/ssd/zakwas/wyniki/RP10`,
+  istniejących katalogów nie zmieniać. Ukryte testy i wzorce B, poza danymi wariantu W, zostają na R620. Mac: nic, trwa E06.
+- **Czas i pieniądze.** To zlecenie ich nie podnosi. Obowiązuje zgoda Damiana, bez doładowań. Koniec przed 07:00 z tamtego
+  zlecenia zmienia tylko Damian. Mój szacunek z pomiarów Codexa to 2–3 godziny karty; sprawdzić na pierwszej linii
+  i zapisać prognozę przed resztą.
+- **Przed wyłączeniem karty** zabrać adaptery, odpowiedzi i logi, sprawdzić sumy. Adaptery G1 i U1 są potrzebne
+  do trzeciej generacji.
+
+## Odbiór
+
+1. Karta, skrypty i raport w gałęzi; w raporcie tabela wszystkich linii i rozstrzygnięcia słowami z tego zlecenia.
+2. Na R620 w `wyniki/RP10`: odpowiedzi, oceny i jeden plik `werdykty.csv` (linia, wariant, powtórzenie, część testu,
+   szablon, id zadania, zaliczone 0/1) z sumami SHA-256. Prowadzący przeliczy z niego wynik własnym kodem.
+3. Lista odstępstw, rzeczywisty czas i koszt, stan sprzątania.
+4. Na końcu tego pliku (na gałęzi) sekcja „Wykonanie”.
+
+Jeżeli coś w projekcie jest błędne albo niewykonalne, Codex zapisuje to w karcie przed startem i wybiera wariant
+bliższy E05.
+
+## Wykonanie
+
+- 17.12.2026, 01:31–01:32. Codex pobrał zlecenie z wersji `042a8aa` na swoją gałąź.
+  Damian zezwolił na dokończenie po godzinie 07:00. Nie zwiększamy salda i nadal korzystamy
+  z jednej RTX 5090 Community. RP05 zbierało już próby od 01:23. RP06 i RP07 czekają
+  za RP10. Treningi Claude’a na Macu pozostają nietknięte.
+- 17.12, 01:34–01:49. [Karta i skrypty RP10](../eksperymenty/RP10-niezalezne-linie/karta.md).
+  Zlecenie przyjęto po poznaniu pierwszego powtórzenia E06 oraz odtworzeniu wyniku
+  gotowych modeli E05 na GPU. Po zapisaniu projektu, jeszcze podczas pisania skryptów,
+  wpłynęły wyniki RP03. Kryteria RP10 pozostają zgodne z zamówieniem. Poniżej będzie
+  dziennik techniczny i prognoza po pierwszej linii, przed otwarciem ocen uczniów.

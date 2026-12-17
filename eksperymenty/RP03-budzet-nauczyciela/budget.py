@@ -58,15 +58,19 @@ def read(arm,z):
     return data,length
 
 
-def allocation(arm,length,seed,target):
+class AllocationUnavailable(RuntimeError):
+    pass
+
+
+def allocation(arm,length,seed,target,*,samples=SAMPLES,extra=1):
     n=length.shape[1]
     rng=np.random.default_rng(seed)
-    original=np.full(n,SAMPLES//n,dtype=np.int64)
-    original[rng.permutation(n)[:SAMPLES%n]]+=1
+    original=np.full(n,samples//n,dtype=np.int64)
+    original[rng.permutation(n)[:samples%n]]+=1
     counts=original.copy()
     if target is not None:
         # Distances to a uniformly shuffled schedule. A feasible integer allocation suffices.
-        upper=math.ceil(SAMPLES/n)+1
+        upper=math.ceil(samples/n)+extra
         remaining=target-length@original
         constraints=LinearConstraint(np.column_stack((length,-length)), remaining,remaining)
         bounds=Bounds(0,np.r_[upper-original,original-1])
@@ -75,12 +79,13 @@ def allocation(arm,length,seed,target):
         if sol.x is None:
             sol=milp(np.ones(2*n),integrality=1,bounds=bounds,constraints=constraints,
                      options={"time_limit":20.0,"mip_rel_gap":0.10})
-        assert sol.x is not None,(arm,seed,sol.message)
+        if sol.x is None:
+            raise AllocationUnavailable(f"{arm} {seed} {sol.message}")
         delta=np.rint(sol.x).astype(np.int64)
         counts+=delta[:n]-delta[n:]
         assert np.array_equal(length@counts,target)
-    assert int(counts.sum())==SAMPLES
-    assert min(counts)>=1 and max(counts)<=math.ceil(SAMPLES/n)+1
+    assert int(counts.sum())==samples
+    assert min(counts)>=1 and max(counts)<=math.ceil(samples/n)+extra
     # Each sweep uses a distinct subset, then the batches are ordered by length, not quality.
     sizes=length[1]+length[2]
     items=[]
@@ -88,7 +93,7 @@ def allocation(arm,length,seed,target):
         rows=list(map(int,rng.permutation(np.flatnonzero(counts>rep))))
         rows.sort(key=lambda i:sizes[i])
         items.extend(rows)
-    batches=[items[i:i+BATCH] for i in range(0,SAMPLES,BATCH)]
+    batches=[items[i:i+BATCH] for i in range(0,samples,BATCH)]
     assert np.array_equal(np.bincount(items,minlength=n),counts)
     # A short last sweep can place an example twice in a batch spanning two sweeps.
     # Exchange the duplicate with the closest length in a different batch, preserving counts.
