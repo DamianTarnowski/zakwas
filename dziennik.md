@@ -255,3 +255,11 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
 - 17.12.2026 — zlecenie dla Codexa: dziesięć niezależnych linii na wynajętej RTX 5090
   (`zlecenia/2026-12-17-codex-niezalezne-linie.md`). Jego wcześniejsze prace tej nocy (AZ01, RP01–RP09) są na
   gałęzi `praca/codex-runpod-5090`, jeszcze nieprzejrzane i niescalone.
+- 17.12.2026 — przeliczenie RP03 i RP04 Codexa z surowych ocen na R620, własnym kodem prowadzącego (ok. 2:00): liczby
+  się zgadzają. RP04: te same adaptery E05 na 5090 dają U1 − U0 = +5,68 (Mac +6,11), zgodnych 10 133 z 10 260
+  werdyktów; jego sędzia odtworzył moje oceny E05 bez różnic (porównałem 8640, bez UG). RP03 (trzy pule E05, po trzy
+  treningi, równe tokeny): przy dwóch próbach nauczyciela uczeń G1 − uczeń M0 = +5,53 (+1,7, +8,0, +7,0), przy czterech
+  +3,02 (+1,8, +2,1, +5,2); na znanych +7,4 i +5,6, na zarezerwowanych +1,9 i −2,2. Scalenie po przejrzeniu gałęzi.
+- 17.12.2026 — RP10: przeczytana karta i skrypty Codexa przed startem, bez znalezionych błędów; reguły zgodne ze
+  zleceniem. Przed powstaniem wyników napisany niezależny program kontrolny
+  (`eksperymenty/RP10-niezalezne-linie/kontrola-prowadzacego.py`), zgodny z programem Codexa na losowych danych.
