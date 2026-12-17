@@ -131,6 +131,23 @@ Stan na 17.12.2026.
     grupie i 39,6% w drugiej (znalezione po obejrzeniu wyników), czyli zmienił się wygląd kodu, a nie trafność.
     Ograniczenie: wybór był z najwyżej czterech prób jednego nauczyciela, więc różnica między zestawami jest niewielka
     (średni NLL 0,075 i 0,135) i w dużej części dotyczy zapisu. O różnicach między nauczycielami to nie rozstrzyga.
+24. **Zysk z samouczenia nie przenosi się na cudzy egzamin.** (zmierzone, RP01 z poprawionym sędzią z RP08, przeliczone
+    z surowych ocen) Na 158 publicznych zadaniach HumanEval w C# model wyjściowy ma 55,1%, uczeń modelu wyjściowego
+    57,4%, uczeń ulepszonego nauczyciela 56,8%, jedna długa runda 58,0%. Na naszym teście ci sami uczniowie E05 zyskują
+    ponad 18 punktów. Gdy metoda w poleceniu nazywa się `Solve`, tak jak w treningu, uczniowie wypadają nawet słabiej od
+    modelu wyjściowego (53,8% i 56,8% wobec 58,9%). Samouczenie uczy więc głównie naszych rodzajów zadań. Ograniczenia:
+    modele z trzech pul E05, jeden egzamin, który model mógł znać wcześniej, poprawka sędziego zrobiona po wynikach.
+25. **Trening na rozwiązaniach wzorcowych szkodzi poza znanymi rodzajami zadań.** (zmierzone, RP01, RP03, RP05, RP10)
+    Na znanych uczeń z wzorców jest najlepszy (94–97%), na zarezerwowanych ma 39–47% wobec 53% modelu wyjściowego,
+    a na HumanEval 43,0% (modele z E03) wobec 55,1%. Przyczyny szuka GM01 (hipoteza 4).
+26. **Ulepszony nauczyciel daje więcej sprawdzonych przykładów mniejszym kosztem.** (zmierzone, RP02, sześć pul E04 i E05;
+    liczby z raportu Codexa, nieprzeliczone przez prowadzącego) Dwie próby ulepszonego nauczyciela dają w E05 przykład
+    dla 1198 z 1350 zadań, cztery próby modelu wyjściowego dla 1070, przy 45% mniej wygenerowanych tokenów. Koszt
+    wytrenowania nauczyciela nie jest tu wliczony.
+27. **Trzecia generacja: nie wykazano, że pomaga sama liczba rund.** (zmierzone, RP05, trzy linie, po trzy treningi,
+    przeliczone) Uczeń nauczyciela po dwóch rundach wobec ucznia nauczyciela po jednej: +3,62. Z tego +2,70 daje samo
+    użycie innej puli do treningu nauczyciela, a +0,93 druga runda. Wobec nauczyciela po jednej długiej rundzie +1,98,
+    ze zmiennym znakiem.
 
 ## Hipotezy
 
@@ -287,15 +304,17 @@ Sprawdzone u źródła 16.12.2026 (wskazane miejsca w tekście, nie całe prace)
 - Pytanie główne projektu ma odpowiedź „trochę tak” (punkt 19): mały efekt na znanych rodzajach zadań, bez wykazanego
   przeniesienia na nowe. Otwarte: czy przy bardziej różnorodnych zadaniach efekt rośnie i czy się przenosi.
 - Czy dwie rundy są lepsze niż jedna runda z podwojonym budżetem. E05: nie wykazano różnicy (średnio
-  +3,0 dla dwóch rund, odchylenie 4,3), E06 też nie (−1,9, odchylenie 2,8).
+  +3,0 dla dwóch rund, odchylenie 4,3), E06 też nie (−1,9, odchylenie 2,8). RP10 na dziesięciu liniach wykluczył efekt
+  co najmniej 3 punktów (+0,71, punkt 20); mniejszy jest możliwy.
 - Ile z rozrzutu między pulami pochodzi z zadań, ile z losowania prób, a ile z treningu nauczyciela (część
   z treningu ucznia zmierzył E06).
 - Dlaczego na szablonach zarezerwowanych wynik ucznia ulepszonego nauczyciela tak skacze między treningami.
-- Czy przyrost widać na publicznych zadaniach spoza naszego generatora (HumanEval w C# z MultiPL-E,
-  158 zadań). Wszystkie dotychczasowe liczby pochodzą z naszych własnych szablonów.
+- Czy uczeń trenowany na dużo bardziej różnorodnych zadaniach zyska także na cudzym egzaminie. Przy 27 szablonach
+  nie zyskał (punkt 24).
 - Skąd bierze się przewaga ulepszonego nauczyciela: z liczby przykładów, ich składu czy jakości
   (hipotezy 5 i 6). E05 tego nie rozdzielił.
-- Czy przewaga rośnie, stoi czy maleje w trzeciej generacji (przyspieszenie z sekcji 4 konstytucji).
+- Czy przewaga rośnie, stoi czy maleje w trzeciej generacji (przyspieszenie z sekcji 4 konstytucji). RP05 na trzech
+  liniach tego nie wykazał (punkt 27); pule dla dziesięciu linii są gotowe na R620.
 - Czy wyniki E00b i E02 zmienią się przy tempie 1e-5.
 - Dlaczego uczeń na rozwiązaniach wzorcowych przenosi się na nowe szablony gorzej niż uczeń
   z samouczenia (hipoteza 4).

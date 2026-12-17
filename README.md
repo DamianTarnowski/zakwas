@@ -67,9 +67,27 @@ ulepszonego nauczyciela jest lepszy o 2,6 punktu (przedział od 1,3 do 3,9, poni
 zadań o 5,1, a na nowych przewagi nie ma. Dwie rundy wobec jednej z podwojonym budżetem: +0,7, czyli
 wyraźnej przewagi nie ma. Szczegóły: punkty 19–22 w `WNIOSKI.md`.
 
+Prace Codexa z nocy 16/17.12.2026 (Azure i wynajęta RTX 5090), scalone po przejrzeniu:
+
+| Eksperyment | Co sprawdzał | Wynik |
+|---|---|---|
+| AZ01 | Czy opłaca się generować na procesorze w Azure | Nie: 10 razy wolniej niż Mac mini. |
+| RP01, RP01b, RP08, RP09 | Czy uczniowie E05 są lepsi na publicznych zadaniach HumanEval w C# | **Nie:** model wyjściowy 55,1%, uczniowie 57,4% i 56,8%. Po drodze znaleziony błąd w publicznym sędzim (porównywanie list) i wpływ formatu odpowiedzi. |
+| RP02 | Ile prób potrzebuje ulepszony nauczyciel | Dwie jego próby dają więcej sprawdzonych przykładów niż cztery próby modelu wyjściowego. |
+| RP03 | Wynik E05 przy równej liczbie tokenów i różnej liczbie prób | Przy dwóch próbach +5,5 punktu, przy czterech +3,0 (trzy pule). |
+| RP04 | Czy 5090 daje te same wyniki co Mac | Tak: +5,7 wobec +6,1, zgodne 98,8% werdyktów. |
+| RP05 | Trzecia generacja | +3,6 punktu nad drugą, ale sama druga runda daje z tego tylko +0,9. |
+| RP10 | Pytanie główne na dziesięciu niezależnych liniach | Mały dodatni efekt, opisany wyżej. |
+| RP11 | Czy wybierać do nauki kod najbardziej naturalny dla modelu wyjściowego | Nie: +0,55 wobec najmniej naturalnego, −0,23 wobec losowego. |
+
+RP06 i RP07 (kolejne cudze zadania) mają na razie tylko karty. Najważniejszy wniosek z tych prac: samouczenie na 27
+szablonach poprawia model w tych rodzajach zadań, a na cudzym egzaminie prawie nic nie zmienia (punkt 24 w `WNIOSKI.md`).
+Następny krok to dużo bardziej różnorodne zadania, sprawdzane od razu także na cudzym teście.
+
 - Karty: `eksperymenty/E00-rozruch`, `E00b-rozumowanie`, `E00c-krzywa`, `E02-sprawdzalne-kroki`,
   `E03-pisanie-kodu`, `E03a-tempo-uczenia`, `E03b-szersze-testy`, `E04-uczen-nauczyciel-kod`,
-  `E05-powtorka-uczen-nauczyciel`, `E06-powtorzenia-treningu`.
+  `E05-powtorka-uczen-nauczyciel`, `E06-powtorzenia-treningu`, `AZ01-transfer-csharp`, `RP01-5090` do
+  `RP11-wybor-rozwiazan`.
   Zrecenzowany, nieuruchomiony szkic E1 na starych zadaniach: `eksperymenty/E01-uczen-nauczyciel`.
 - Pomysły na dalsze kierunki: `recenzje/2026-12-15-codex-kierunki-po-e1.md` z odpowiedzią prowadzącego.
 

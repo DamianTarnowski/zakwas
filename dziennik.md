@@ -299,3 +299,8 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   NLL dla wszystkich 3573 zadań. N − O: całość +0,55 [−1,46; +2,56], „efekt co najmniej 3 punktów wykluczony”; znane +1,04
   i zarezerwowane −0,43, „nie rozstrzygnięto”. N − L: −0,23 [−1,86; +1,39], „efekt co najmniej 3 punktów wykluczony”.
   Hipoteza 8 niepotwierdzona. Raport Codexa i scalenie gałęzi: po jego zakończeniu.
+- 17.12.2026 — scalone na `main` gałęzie Codexa `praca/codex-azure-sprawdzian` (AZ01) i `praca/codex-runpod-5090` do `771c6e3`
+  (RP01–RP05, RP08–RP11, karty RP06 i RP07). Przejrzane: raporty i karty, brak sekretów i zmian w cudzych plikach, w dwóch
+  zleceniach wzięta wersja Codexa z dopisanym „Wykonaniem”. HumanEval (RP01, RP01b, RP08) przeliczony własnym kodem
+  z surowych ocen, bez różnic; RP03, RP04, RP05, RP10 i RP11 przeliczone wcześniej; RP02 i RP09 tylko przeczytane.
+  Przebiegi Codexa, także nieudane, są w sekcjach „Wykonanie” i „Dziennik” w `zlecenia/`.
