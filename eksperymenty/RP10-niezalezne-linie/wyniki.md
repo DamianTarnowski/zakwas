@@ -166,3 +166,105 @@ Prowadzący niezależnie przeliczył CSV z surowych ocen i potwierdził wyniki w
 Na kontrolerze `runs/rp10` zawiera kopię werdyktów, metadane, komplet archiwów
 `L11-adapters.tar` do `L20-adapters.tar`, `overlap.csv`, logi, `measured.json`
 i `wynik.json`. [Odtworzenie](odtworzenie.md) · [Dziennik](../../zlecenia/2026-12-17-codex-niezalezne-linie.md).
+
+## Jak wynik zależy od udziału znanych zadań
+
+Dodatkowe przeliczenie po obejrzeniu wyników, poza głównym rozstrzygnięciem. Wyliczamy
+w każdej linii różnicę między zyskiem na znanych typach a zyskiem na nowych. Dopiero
+te dziesięć różnic uśredniamy. To porównanie odpowiada na inne pytanie niż sam spadek
+na nowych typach.
+
+Dla U1 względem U0 średnia różnica zysków wynosi **+7,36 p.p.**, z przedziałem t po liniach
+od +4,30 do +10,42. Kierunek jest taki sam we wszystkich dziesięciu liniach, także tam,
+gdzie U1 wygrał na nowych szablonach. Dla U1 względem D analogiczny wynik to +4,48 p.p.,
+od +1,61 do +7,36, dodatni w dziewięciu z dziesięciu. Wynik dotyczy konkretnego testu.
+Nie jest przedziałem dla nieobserwowanych rodzin zadań.
+
+| Udział zadań ze znanych szablonów | U1 − U0 w p.p. | U1 − D w p.p. |
+|---|---:|---:|
+| 0% | −2,30 | −2,28 |
+| Jedna trzecia | +0,16 | −0,78 |
+| Połowa | +1,38 | −0,04 |
+| Dwie trzecie, jak w karcie | +2,61 | +0,71 |
+| 100% | +5,06 | +2,20 |
+
+Wszystkie wiersze mają te same oceny. Zmieniliśmy tylko wagę obydwu części. Przy
+równych udziałach porównanie dwóch rund z jedną długą daje niemal dokładny remis.
+Gdy większość zadań jest innego rodzaju niż materiał treningowy, sama średnia z karty
+może zawyżać przydatność dodatkowej rundy dla konkretnego zastosowania.
+
+### Ile zmienia jeden szablon?
+
+W drugiej kontroli usuwamy po kolei jeden szablon z danej części sprawdzianu i liczymy
+wynik na pozostałych zadaniach. Najpierw uśredniamy zaliczenia każdego zadania dla danego
+modelu, potem każde zadanie ma taki sam głos. Przedziały w ostatniej kolumnie to najmniejszy
+i największy wynik po pominięciu jednego typu. Nie są to przedziały ufności.
+
+| Porównanie | Część | Wynik w p.p. | Po pominięciu jednego szablonu w p.p. |
+|---|---|---:|---:|
+| U1 − U0 | znane | +5,06 | +4,07 do +5,49 |
+| U1 − U0 | nowe | −2,30 | −3,25 do +1,27 |
+| U1 − D | nowe | −2,28 | −2,92 do −0,04 |
+| G1 − M0 | nowe | +7,61 | +4,88 do +9,19 |
+| U0 − M0 | nowe | +9,91 | +7,98 do +11,48 |
+| U1 − W | znane | −6,93 | −7,89 do −5,91 |
+| U1 − W | nowe | +13,78 | +5,17 do +21,02 |
+| W − M0 | nowe | −6,17 | −13,81 do +3,81 |
+
+Potwierdziłem obserwację prowadzącego z punktu 21 wniosków na main. W szablonie
+`tablice-3-drugi` U1 ma 36,50%, a U0 67,33%. Po jego pominięciu średnia różnica na
+pozostałych ośmiu typach zmienia znak. Wliczamy go do wszystkich pierwotnych wyników.
+
+Zadania z tego szablonu występują w dwóch odmianach. Po odfiltrowaniu elementów tablicy
+i usunięciu powtórzeń trzeba znaleźć drugą największą albo drugą najmniejszą wartość.
+Sprawdziłem treść 20 poleceń, korzystając z pliku publicznych pytań na R620. U1 w obu
+odmianach wypada słabiej od U0.
+
+| Odmiana | Liczba pytań | U1, zaliczenia | U0, zaliczenia |
+|---|---:|---:|---:|
+| Druga największa | 11 | 73/330 (22,12%) | 167/330 (50,61%) |
+| Druga najmniejsza | 9 | 146/270 (54,07%) | 237/270 (87,78%) |
+
+W tym podziale połączono po `id` wiersze z `werdykty.csv` z opisami w pliku
+`/mnt/ssd/zakwas/dane/rp10/test-nowe.zadania.jsonl` według fraz `second largest distinct value`
+lub `second smallest distinct value`. Każde pytanie występuje 30 razy na wariant. Podział
+jest opisowy, trudność samych pytań może zależeć od innych warunków.
+
+### Pary odpowiedzi różniące się jedynie sortowaniem
+
+To dodatkowa kontrola na podstawie błędu wskazanego przez prowadzącego, po obejrzeniu
+kodu i wyników. Połączyłem odpowiedzi U0 i U1 według linii, numeru treningu i pytania.
+W metadanych potwierdziłem, że wszystkie 30 par treningów ma wspólne ziarno w obrębie
+pary. Spośród 600 par odpowiedzi na pytania z tego szablonu obie przeszły testy w 161 parach, obie
+zawiodły w 138, tylko U0 przeszedł w 243 i tylko U1 w 58.
+
+Następnie sprawdziłem, w ilu parach po usunięciu z jednego tekstu całego wiersza
+`    Array.Sort(distinctValues);` pozostały dwa dosłownie identyczne teksty. Jedyna
+normalizacja to zamiana CRLF na LF. **W 112 parach U0 miał dodatkowy wiersz i wygrał,
+w 2 parach U1 miał dodatkowy wiersz i wygrał.** Pierwszy przypadek wystąpił w dziewięciu
+liniach, drugi wyłącznie w L16. Pozostałe odpowiedzi mogły sortować w inny sposób,
+używać innych nazw, obliczać wynik bez sortowania lub mieć inne różnice.
+
+Wkład tych konkretnych par w bilans przewagi U0 nad U1 w tym szablonie to 110 z 185
+zaliczeń netto. Dla całego zbioru nowych zadań różnica U0 − U1 wynosi 124 zaliczenia
+na 5400. Nie jest to prognoza wyniku po poprawieniu kodu. Nie zmieniano odpowiedzi
+ani nie oceniano ich ponownie. Nie są to też niezależne próby statystyczne. Ustalenie,
+dlaczego akurat to zachowanie występuje częściej po dwóch rundach, wymaga innego
+eksperymentu.
+
+Przykład pochodzi z L11, powtórzenie 1, `k107002-tablice-3-0002`. Oba programy
+wybierają liczby podzielne przez trzy, usuwają powtórzenia i dla co najmniej dwóch liczb
+zwracają przedostatni element. Tylko U0 przedtem sortuje dane. Odtworzenie z archiwów
+tekstowych bez wykonywania kodu modeli jest możliwe poleceniem
+`python eksperymenty/RP10-niezalezne-linie/sort_pairs.py runs/rp10`.
+
+### Porównanie ze wzorcami
+
+Z kolei przewaga U1 nad uczniem wzorców na nowych typach zachowuje kierunek po każdej
+z dziewięciu pojedynczych zmian. U1 wygrywa tam z W na pięciu typach i przegrywa na
+czterech. Duża średnia nie oznacza, że jedna metoda sprawdza się na każdym zadaniu.
+
+Źródła to `runs/rp10/werdykty.csv` i `runs/rp10/sensitivity.json` poza Git. Aby odtworzyć
+oba przeliczenia z katalogu roboczego, uruchom
+`python eksperymenty/RP10-niezalezne-linie/sensitivity.py runs/rp10`.
+Wartości dla proporcji z karty zweryfikowano z głównym rachunkiem.
