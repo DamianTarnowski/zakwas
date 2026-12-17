@@ -19,3 +19,8 @@ według karty RP01 jest takie samo, a średnia różnica przesuwa się o mniej n
 Podaję też zmiany w każdym wariancie. Brak kompletu oznacza wyłącznie opis. Budżet to 1580
 odpowiedzi po maksymalnie 320 tokenów, na tej samej maszynie w granicach nocnej zgody.
 Źródła odchyleń nie ustalimy z jednego powtórzenia.
+
+## Wynik
+
+W obu przebiegach brak wykazanej przewagi, ale różnica przesunęła się o 1,48 p.p.
+[Próg stabilności nie został spełniony](wyniki.md).

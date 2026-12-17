@@ -47,3 +47,8 @@ Dla wszystkich pozostałych zadań zachowuję pierwotne werdykty.
   usterek kompilacji raportuję jedynie opis na wszystkich technicznie sprawdzalnych
   zadaniach oraz liczebność wyłączeń, te same zadania dla każdego modelu. Żadna wersja
   nie zastępuje niezależnego eksperymentu na świeżym zbiorze. Limity czasu jak w zleceniu.
+
+## Wynik
+
+Potwierdzono błąd praktyczny. W RP01-X, RP01-N oraz RP01b odzyskano 1186 zaliczeń
+bez straty żadnego. [Kontrole i odtworzenie](wyniki.md).

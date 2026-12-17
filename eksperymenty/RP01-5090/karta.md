@@ -61,3 +61,8 @@ lub przy problemach technicznych, nigdy z powodu trafności. Bez oceniania przez
 Wynik w osobnym pliku. Zastrzeżenia: możliwa znajomość publicznych zadań przez bazę,
 różne silniki wobec Maca, trzy powiązane porównania na tych samych zadaniach. Nie jest
 to oficjalny ranking producenta.
+
+## Wynik
+
+W części T oba pomiary przekroczyły próg. W części X nie wykazano przewagi U1
+nad U0. [Pełny wynik i późniejsza kontrola testów](wyniki.md).

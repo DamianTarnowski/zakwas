@@ -26,3 +26,7 @@ wariantów. Bez świeżych odpowiedzi modelu. Dla każdego wariantu raportujemy 
 odpowiedzi, zyski i straty. Dodatkowe wyniki (Solve, MBPP) wyłącznie opisowo. Ta diagnoza
 odróżnia zgodność ze ścisłym poleceniem od pytania, czy algorytm da się uruchomić po prostej
 zmianie opakowania. Nie ocenia pełnego kodu dowolnej klasy ani poprawek dokonanych przez człowieka.
+
+## Wynik
+
+W X dla 3B przybyło 61 zaliczeń wobec progu 16. [Tabela i interpretacja](wyniki.md).

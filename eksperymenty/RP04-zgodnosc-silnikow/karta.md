@@ -38,3 +38,7 @@ formalnej równoważności statystycznej.
   Te porównania nie zmieniają rozstrzygnięć E05.
 - Ten sam limit czasu i kosztów co w zleceniu. Kończymy tylko ze względu na stan techniczny,
   czas albo koszt, bez zaglądania do oceny w celu wyboru wariantu.
+
+## Wynik
+
+Kryterium spełnione dla gotowych adapterów E05. [Pełna tabela i ograniczenia](wyniki.md).

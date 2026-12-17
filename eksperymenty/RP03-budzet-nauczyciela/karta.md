@@ -112,3 +112,8 @@ treningach, nie populację przyszłych nauczycieli.
 
 Ograniczenia czasu i kosztów oraz lokalizacje danych są w zleceniu. Wagi, surowe odpowiedzi
 i oceny pozostają poza Git.
+
+## Wynik
+
+S2 − B2 wyniosło +5,53 p.p. i spełniło kryterium. Dla S2 − S4 nie potwierdzono
+tolerancji dwóch punktów. [Wyniki, czasy i zastrzeżenia](wyniki.md).
