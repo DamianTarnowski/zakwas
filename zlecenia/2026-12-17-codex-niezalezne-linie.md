@@ -230,3 +230,25 @@ się w opłaconym saldzie z zapasem. Nie zwiększamy wpłaty.
   zgadzają się zarówno z niezależnym przeliczeniem głównym, jak i z analizą
   szkieletów kodu prowadzącego. Robocze kopie GGUF usunięto po weryfikacji oryginalnych
   tensorów w archiwach na kontrolerze. Zbiory RP10 i wyniki na R620 pozostają.
+
+### Uzupełnienie interpretacji po wyniku
+
+Po odczytaniu wyników obu głównych prac dopisuję pomocnicze przeliczenie z tych samych
+dziesięciu linii. Pokazuję różnicę między zyskiem na znanych i nowych szablonach
+w każdej linii oraz średnią przy proporcjach 0%, 1/3, 1/2, 2/3 i 100% znanych.
+To arytmetyczna analiza wrażliwości po wyniku. Nie ma nowego testu, treningu ani zmiany
+kryteriów RP10. Nie traktujemy dobranego udziału jako nowego rozstrzygnięcia.
+Sprawdziłem również wrażliwość na pominięcie każdego pojedynczego szablonu. Dwa rachunki,
+po zadaniach i według sum szablonów, dają te same liczby. Potwierdzają obserwację
+prowadzącego o szablonie z drugą wartością w tablicy. Po porównaniu sumy kontrolnej
+publicznych poleceń na R620 rozdzieliłem też ten szablon na 11 pytań o drugą największą
+wartość i 9 o drugą najmniejszą. W obu odmianach kierunek różnicy jest taki sam.
+Po obejrzeniu przykładu z L11 policzyłem dosłownie identyczne pary z wyjątkiem jednej
+instrukcji sortowania. Pierwsza kontrola skryptu zatrzymała się na błędnym założeniu
+o nazwie części testu. Archiwa oznaczają całość jako `test`, podział na części pochodzi
+z werdyktów. Po poprawieniu kontroli w 112 parach dodatkową linię miał U0, w dwóch U1.
+Wyniki w obu kierunkach sprawdziłem przez usunięcie pojedynczej linii oraz wyznaczenie
+różnicy tekstów za pomocą `difflib`. Po recenzji Gemini 4 Neon Extra wzmocniłem kontrolę
+kompletności każdego zestawu powtórzeń i potwierdziłem zgodność wszystkich 30 par
+ziaren w plikach treningu. Bez zmian liczbowych. Analiza opisowa, bez ponownego
+uruchamiania kodu modeli.
