@@ -138,17 +138,24 @@ class LoRALinear(nn.Module):
         return out
 
 
-def load_model_and_tokenizer():
+def load_model_and_tokenizer(model_path: str = MODEL_ID):
     t0 = time.monotonic()
-    tok = AutoTokenizer.from_pretrained(MODEL_ID)
+    tok = AutoTokenizer.from_pretrained(model_path)
     tok.padding_side = "left"
     assert tok.pad_token_id == 151643 and tok.eos_token_id == 151645, (tok.pad_token_id, tok.eos_token_id)
 
-    model = AutoModelForCausalLM.from_pretrained(
-        MODEL_ID,
-        torch_dtype=DTYPE,
-        attn_implementation="sdpa",
-    ).to(DEVICE)
+    try:
+        model = AutoModelForCausalLM.from_pretrained(
+            model_path,
+            dtype=DTYPE,
+            attn_implementation="sdpa",
+        ).to(DEVICE)
+    except TypeError:
+        model = AutoModelForCausalLM.from_pretrained(
+            model_path,
+            torch_dtype=DTYPE,
+            attn_implementation="sdpa",
+        ).to(DEVICE)
     model.requires_grad_(False)
     model.config.use_cache = True
 
@@ -593,7 +600,7 @@ def eval_current_model(model, tok, data_dir: pathlib.Path, out_dir: pathlib.Path
 
 
 def run_smoke(args):
-    model, tok, wrappers = load_model_and_tokenizer()
+    model, tok, wrappers = load_model_and_tokenizer(args.model_path)
     tasks = read_jsonl(args.data_dir / "L31-pula.zadania.jsonl")[:16]
     prompts = [format_prompt(z["sygnatura"], z["opis"], exam=False) for z in tasks[:8]]
 
@@ -631,7 +638,7 @@ def run_smoke(args):
 
 
 def run_gen_teacher(args):
-    model, tok, wrappers = load_model_and_tokenizer()
+    model, tok, wrappers = load_model_and_tokenizer(args.model_path)
     set_lora_enabled(wrappers, False)
     proby_dir = args.out_dir / "proby_m0"
     proby_dir.mkdir(parents=True, exist_ok=True)
@@ -658,13 +665,13 @@ def run_gen_teacher(args):
 
 
 def run_eval_base(args):
-    model, tok, wrappers = load_model_and_tokenizer()
+    model, tok, wrappers = load_model_and_tokenizer(args.model_path)
     set_lora_enabled(wrappers, False)
     eval_current_model(model, tok, args.data_dir, args.out_dir, "M0", batch_size=args.batch_size)
 
 
 def run_train_and_eval(args):
-    model, tok, wrappers = load_model_and_tokenizer()
+    model, tok, wrappers = load_model_and_tokenizer(args.model_path)
     zbiory_dir = args.zbiory_dir
     adapt_dir = args.out_dir / "adaptery"
     stat_dir = args.out_dir / "trening"
@@ -787,6 +794,7 @@ def main():
     ap.add_argument("--data-dir", type=pathlib.Path, required=True)
     ap.add_argument("--zbiory-dir", type=pathlib.Path)
     ap.add_argument("--out-dir", type=pathlib.Path, required=True)
+    ap.add_argument("--model-path", default=MODEL_ID)
     ap.add_argument("--batch-size", type=int, default=64)
     args = ap.parse_args()
 
