@@ -133,3 +133,8 @@ bliższy E05.
   Sprawdziłem zgodność nazw pól CSV z niezależnym skryptem prowadzącego z `5afd9af`.
   Skróty ostatecznych paczek skryptów przed próbą obliczeń (`2147481`) odczytano na
   obu maszynach. Na R620 dane zadaniowe i rozwiązania pozostają w oddzielnym katalogu.
+
+- 17.12, 02:06. Narzędzie `timing.py` mierzy czas od rozpoczęcia sterownika do potwierdzenia
+  pobrania adapterów i zakończenia oceny. Czyta metadane i liczniki, nie sięga do decyzji
+  sędziego. Prognoza po L11 obejmie w ten sposób koszt kopiowania oraz ewentualnego
+  oczekiwania na R620. Ten sam przebieg na każdej linii.
