@@ -1,0 +1,14 @@
+# SHA-256. Paths relative to the worktree root. Evidence outside Git.
+73c199482196fc1952224f4120a1f1a170f3220e54b23bc6070cddd2a089d594  runs/rp03/students.tgz
+258085ac32920f650382aac9790baa7679876696ca6bfa6e2997f157365e1bc9  runs/rp03/students-r1.tar
+95e81e086e3ada7d5a87093e2708829eb995f64bd00fb4387429d067da7fc962  runs/rp03/students-r2.tar
+ee17f4a34ce42d24bebd07e79fc478ffe7eb4f6825ce59a0dc8b0a692d99bfa1  runs/rp03/students-r3.tar
+ca0d42a2a144fa99e2c61f8fb06e5a1164aa48e3389e6200a925608733ed4803  runs/rp01/training-all.tgz
+f829465bc99c8781adc5ac3ffa9ffb044224c844b374cac52968fe846721aa73  runs/rp01/block-all.tgz
+8433e6f7b3decde66b76288f97fa0c801d038034cb9a299b4014942765cb2837  runs/rp01/internal-0.jsonl
+03c656c10778de0cc206e0a671b368f2a487092b45f5780c0312390fefc9a861  runs/rp01/internal-1.jsonl
+26389a05a2a43c8799ba859011f62daceef03ab7a1d1045e7a0b9d64ca5292ac  runs/rp01/internal-2.jsonl
+75a546cfaf89d6580da0e5d4c1749e54afc63ed500caddc0eaf1bd07ad9c27fe  runs/rp01/internal-3.jsonl
+76d0745a58665f9dd1aeb237133ffec588665c3b41f3d694f7973ff30ae87628  runs/rp03/training-summary.json
+9cec7f03092ab0cee653125d528add68cb5d7521a857ef6678a655620375294f  runs/rp03/paired.json
+0daddf77ca7ff506348da0697666ae8859de2f3bd6cdff03bca1ef8caf9cd515  runs/rp03/domains.json

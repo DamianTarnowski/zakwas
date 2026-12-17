@@ -1,0 +1,9 @@
+# SHA-256. Paths relative to the worktree root. Evidence outside Git.
+76761dc23cacc91286c620947402ae33e4517d949904a475f859d9b5c941ad05  runs/rp01/adapters.sha256
+a9378321a13e50b41ef0807a5d503e3bad69dc581b73374a14cd82850bbea53b  runs/rp01/azure-reference/questions.json
+cb293320321af1b58064b4aca71642a2129990d19b31b0bcfe0b2e8bf03f1f99  runs/rp01/azure-reference/checks.json
+11397923720933b381baa2722c4291525b588b6a7714e12a2783e08f709c9c2b  runs/rp01/exam-full.tgz
+eb2f4658163d142358d83054c17a4228d86ec2da1e49050eb2b7f0de080b1512  runs/rp01/exam-scores.tgz
+7efd70bc9c59c4dd3881fc0c4d3bf141ee557909398ae058fee73e616dc16618  runs/rp01/timing1.tgz
+cafeca809976555b5ce3eacf77661a8491504188c6c56a072c1e10989f293d95  runs/rp01/exams.json
+709a0f6dcc173719619bc7796060015b4f8226576f38853a73df62ecf9097b6e  runs/rp01/verification-notes.tgz
