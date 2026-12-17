@@ -19,7 +19,7 @@ tu nie ma. Pliki przygotował `popraw.py`, leżą w `/mnt/ssd/zakwas/wyniki/E10`
 
 | Wariant | Co widzi M0 | SHA-256 pliku |
 |---|---|---|
-| N | samo zadanie, jak w E07 | `fe705403…5909` |
+| N | samo zadanie, jak w E07 | `fe705403…909c` |
 | B | zadanie, swój pierwszy błędny kod i zdanie, że jest błędny | `76bb35eb…8184` |
 | K | jak B oraz komunikat: pierwszy błąd kompilacji albo jeden nieprzechodzący test z poprawnym wynikiem | `90acc13a…ddd7` |
 
