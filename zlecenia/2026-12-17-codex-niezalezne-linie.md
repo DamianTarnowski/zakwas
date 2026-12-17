@@ -208,3 +208,10 @@ się w opłaconym saldzie z zapasem. Nie zwiększamy wpłaty.
   po zapisie liczby 10 w `50c159b`. U1 − U0 na całości +1,30, na znanych +3,87,
   na nowych −3,84. U1 − D −0,29 p.p. na całości. To podgląd, bez rozstrzygnięcia.
   Nie zmienił ani kolejności, ani zakresu, ani parametrów badania.
+
+- 17.12, 04:34:51–05:36:03. Grupa L15–17 ukończona i potwierdzona, 3672 s. 33
+  zachowane adaptery. Wszystkie budżety dokładne, również D. Po weryfikacji archiwów
+  na kontrolerze usunięto z GPU wyłącznie powielone paczki transferowe.
+- 17.12, 05:36. Ostatnia grupa L18–20 rozpoczęta. Damian wyznaczył godzinę 09:00
+  jako koniec prac. Limit automatycznego zatrzymania na koncie przestawiono z 10:00 na
+  08:54 czasu polskiego. RP11 ruszy dopiero po zapisaniu werdyktów RP10.
