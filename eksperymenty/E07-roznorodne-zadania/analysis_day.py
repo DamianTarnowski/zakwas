@@ -85,6 +85,7 @@ def compare(a,b,paired=True,dose=False):
 
 
 def analyze(folder,study):
+    folder = folder.resolve()
     data = defaultdict(dict)
     counts = defaultdict(Counter)
     labels = defaultdict(set)
@@ -186,7 +187,7 @@ def analyze(folder,study):
             pair("W","U0",part)
         for part in ("new","known","rp10"):
             pair("U1","U0",part)
-        old = Path(__file__).resolve().parents[2].parent/"zakwas-runpod/runs/rp10"
+        old = folder.parent.parents[2]/"zakwas-runpod/runs/rp10"
         totals = {}
         for arm,ls in [("U0",main),("D-w",range(11,21))]:
             if arm=="U0":
@@ -208,7 +209,8 @@ def analyze(folder,study):
             assert p=="new" and k in parts["second"][1] and val in (0,1)
             assert k not in flags[z,a,r]
             flags[z,a,r][k] = val
-        assert len(flags)==9*n and all(len(v)==20 for v in flags.values())
+        assert set(flags)=={(z,a,r) for a in ("M","K","U1") for z in labels[a] for r in REP}
+        assert all(set(v)==parts["second"][1] for v in flags.values())
         rates = {a:[100*sum(sum(flags[z,a,r].values()) for r in REP)/60 for z in sorted(labels[a])]
                  for a in ("M","K","U1")}
         deltas = [m-k for m,k in zip(rates["M"],rates["K"],strict=True)]

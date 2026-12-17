@@ -265,3 +265,33 @@ Plik `runs/e07/forecast.json` został zapisany przed tą decyzją.
   tej pracy wypisał zapamiętany wyjątek pierwotnego odbioru `save-gate1`
   z godziny 13:24. Sprawdziłem ponownie aktywne zapisy odbioru pierwszej partii,
   jej oceny, zamrożenia i kontrolę transferów. Wszystkie ukończone z kodem 0.
+
+- 15:44:21–16:05:56. L12–14 z RP10, 22 986 odpowiedzi egzaminacyjnych,
+  razem ze sprawdzonym L11 już 30 648. Zweryfikowane wszystkie oceny w obu
+  grupach po cztery linie. Zwolniono kopie transferowe na GPU.
+- 16:06:19. Uzupełnienie podglądu pierwszych czterech linii o wąskie U0 i D.
+  Tymczasowo na cudzym egzaminie 57,83% różnorodny U0 i 57,19% wąski U0.
+  Prowadzenie kolejnych linii zgodnie z pierwotnym celem, bez podejmowania
+  decyzji na tej podstawie.
+- 16:05:56. Początek linii 25–27. Równolegle sprawdzam książkę kosztów Runpod
+  według identyfikatorów naszych przydziałów, bo szczegóły wpłat i opłat
+  docierają z opóźnieniem.
+
+- 16:05:56–17:34:54. L25–27. Po 5400 prób nauczycieli, 11 treningów
+  i 14 438 nowych odpowiedzi egzaminacyjnych na linię. Zestawy wag
+  po weryfikacji w dwóch miejscach. W 9/9 powtórzeń zgodne budżety U0 i U1,
+  D ma dokładną dwukrotność tokenów. Wszystkie trzy serie bez wznowień.
+  Na B odpowiednio 392/396, 386/399, 384/391 zadań rozwiązanych przez M0/G1.
+  Odczyt salda o 17:19:57 wyniósł 6,38 USD.
+- 17:34:55. Ruszyły egzaminy pozostałych w tej grupie starych uczniów L15–17.
+
+- 17:34:55–17:56:42. L15–17 z RP10, 22 986 odpowiedzi. Oceny gotowe
+  i sprawdzone. Od 17:56:43 grupa L28–30. W chwili odczytu o 17:57:17
+  saldo 5,97 USD.
+- 18:04. Kontrola odtworzenia sposobu wyboru danych i obliczeń. Osobny skrypt
+  kontrolny `control_day.py` odnalazł każdy wybrany przykład pierwszych siedmiu
+  linii w zapisanych odpowiedziach odpowiedniego nauczyciela. Dodatkowa recenzja
+  techniczna Gemini 4 Neon Extra. W analizie wymagam jawnie kompletu kluczy
+  linii i powtórzeń przy liczeniu udziału sortowania w E09. Ujednoliciłem bazę
+  ścieżek do RP10. Nie zmieniam rozstrzygnięć E08, którego karta umyślnie
+  posługuje się odrębnymi regułami zysku i wykluczenia. Wybór 10 linii pozostaje.
