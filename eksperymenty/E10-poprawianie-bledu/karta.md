@@ -47,4 +47,25 @@ Gdy komunikat pomaga, następny krok to karta z nauczycielem, który poprawia b�
 
 ## Wynik
 
-(po przebiegu)
+17/18.12.2026, Mac mini, 4044 odpowiedzi, ocena na R620 (`/mnt/ssd/zakwas/wyniki/E10`).
+
+| Wariant | Zadań z dobrym rozwiązaniem (z 337) | Dobrych prób (z 1348) | Dobra pierwsza próba |
+|---|---:|---:|---:|
+| N, samo zadanie | 115 (34,1%) | 168 | 45 |
+| B, z błędnym kodem | 55 (16,3%) | 83 | 20 |
+| K, z kodem i komunikatem | 87 (25,8%) | 171 | 43 |
+
+1. **Główne, K − N: −8,31 punktu**, przedział [−14,54; −2,37], tylko K 43 zadania, tylko N 71, McNemar p = 0,011. Według reguły:
+   **nie ma efektu wartego dalszej pracy**. Wynik jest istotnie ujemny: ponowne próby bez podpowiedzi rozwiązują więcej zadań.
+2. K − B: +9,50 [+4,45; +14,24], p = 0,0003, czyli treść komunikatu pomaga wobec samego „to jest źle”. B − N: −17,80
+   [−23,44; −12,46], czyli samo pokazanie błędnego kodu szkodzi.
+3. Opisowo. Po błędzie kompilacji (113 zadań): N 38, B 11, K 18. Po złym wyniku (224): N 77, B 44, K 69. Tokeny odpowiedzi:
+   126 tys., 130 tys., 131 tys.; tokeny wejścia N 272 tys., B 421 tys.
+
+Po obejrzeniu wyników: model przepisuje pokazany błędny kod bez zmian w 380 z 1348 odpowiedzi B i 383 z 1348 odpowiedzi K (w N tak
+samo pisze w 53). Gdy komunikat trafia, trafia pewniej: wszystkie cztery próby dobre ma 14 zadań w K i 3 w N, więc dobrych prób
+jest tyle samo (171 i 168), ale rozkładają się na mniej zadań.
+
+**Odstępstwa.** N poszedł z porcją 64 i partią 32, B z porcją 32 i partią 32, K z porcją 16 i partią 16, bo przy dłuższych
+poleceniach większe porcje kończyły się brakiem pamięci GPU (sześć nieudanych podejść: cztery w B przy porcji 64, dwa w K przy
+porcji 32). Zmienia to kolejność losowania, a nie polecenia ani liczbę prób. Próba trwała 78 minut zamiast godziny.

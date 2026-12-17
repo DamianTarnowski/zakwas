@@ -94,7 +94,9 @@ Wieczorem 17.12.2026 Codex wykonał na tej samej karcie trzy eksperymenty na 497
 | E09 | Czy domieszka różnych zadań chroni przed gubieniem sortowania | Nie: 41% odpowiedzi z sortowaniem wobec 48% przy domieszce wąskiej. |
 
 Wniosek: samouczenie czyni model pewniejszym w tym, co już czasem umie, ale prawie nie daje mu nowych umiejętności
-(punkty 29–33 w `WNIOSKI.md`). Przygotowane E10 sprawdzi, czy może je dać komunikat sędziego o błędzie.
+(punkty 29–33 w `WNIOSKI.md`). E10 (noc 17/18.12.2026, Mac mini) sprawdził, czy może je dać komunikat sędziego o błędzie:
+w najprostszej postaci nie. Model, który widzi swój błędny kod z komunikatem, rozwiązuje 25,8% trudnych zadań, a przy zwykłych
+ponownych próbach 34,1% (punkt 34).
 
 - Karty: `eksperymenty/E00-rozruch`, `E00b-rozumowanie`, `E00c-krzywa`, `E02-sprawdzalne-kroki`,
   `E03-pisanie-kodu`, `E03a-tempo-uczenia`, `E03b-szersze-testy`, `E04-uczen-nauczyciel-kod`,

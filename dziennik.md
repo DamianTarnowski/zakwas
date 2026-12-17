@@ -319,3 +319,7 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   poniżej progu (+0,46, +0,46, −0,14), E08 +0,84, E09 −1,13 „nie rozstrzygnięto”, hipoteza zapominania bez poparcia. Prowadzący
   odtworzył średnie i rozstrzygnięcia własnym kodem z surowych ocen R620 (`wyniki/E07`, `E08`, `E09`), bez różnic.
 - 17.12.2026 — E10 przygotowane (karta, 337 zadań, pliki na Macu i R620), nieuruchomione: czeka na zgodę Damiana na zajęcie Maca.
+- 17/18.12.2026 — E10 (Mac mini 23:06–0:24, R620): 4044 odpowiedzi M0 na 337 zadaniach, których wcześniej nie rozwiązał.
+  Sześć podejść padło z brakiem pamięci GPU (B przy porcji 64 cztery razy, K przy porcji 32 dwa razy); porcje po 32 zadania
+  przechodziły osobno, w zapisie pamięci skoki do 16 GB w jednej porcji. Ostatecznie B porcja 32, K porcja 16. Wynik: z komunikatem
+  sędziego 87 zadań, bez podpowiedzi 115, z samym błędnym kodem 55; K − N −8,31 [−14,54; −2,37]. Gemma przywrócona, pliki robocze usunięte.

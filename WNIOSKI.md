@@ -178,6 +178,11 @@ Stan na 17.12.2026.
     decyduje głównie linia, a nie domieszka.
 33. **Nauczyciel może kończyć po pierwszej zaliczonej próbie.** (zmierzone na zapisanych próbach E07, liczby Codexa) Te same
     3962 przykłady przy 57,7% mniej wygenerowanych tokenów. Warto przyjąć w następnych kartach.
+34. **Pokazanie modelowi jego błędnego kodu szkodzi, nawet z komunikatem sędziego.** (zmierzone, E10, 337 zadań trudnych dla
+    modelu wyjściowego, cztery próby) Samo zadanie jeszcze raz: 34,1% zadań rozwiązanych. Z błędnym kodem i komunikatem 25,8%
+    (−8,3 [−14,5; −2,4]), z samym błędnym kodem 16,3%. Po obejrzeniu wyników: w 28% odpowiedzi model przepisuje pokazany kod
+    bez zmian. Komunikat pomaga wobec samego kodu (+9,5), ale nie odrabia straty. Dotyczy modelu wyjściowego bez nauki
+    poprawiania i jednej postaci polecenia.
 
 ## Hipotezy
 
@@ -227,10 +232,14 @@ Stan na 17.12.2026.
    z 17.12.2026, zapisane przed pierwszym przebiegiem. **Niepotwierdzone w obu częściach** (punkty 29 i 32 w „Co wiemy”).
 12. **Samouczenie tylko utrwala to, co model już czasem umie; nowe umiejętności muszą przyjść z zewnątrz.** Pasuje do punktu 30
    i do małego zysku z dawki (punkt 31). Takim źródłem może być większy nauczyciel albo komunikat sędziego o błędzie.
-   Drugie sprawdzi E10: karta zapisana przed przebiegiem.
+   Drugie sprawdził E10 i w najprostszej postaci nie zadziałało (punkt 34). Nie sprawdziliśmy komunikatu bez pokazywania
+   błędnego kodu ani modelu uczonego poprawiania.
 
 ## Zasady pracy
 
+0. **Na Macu długie polecenia wymagają mniejszych porcji generowania.** (E10) Pamięć GPU rośnie z długością poleceń i wielkością
+   porcji; przy poleceniach około 600 tokenów porcja 64 kończy się błędem, 16 przechodzi. Szczyt pamięci w pliku statystyk
+   (2,5–3 GB) tego nie pokazuje. Przed przebiegiem z dłuższymi poleceniami zrobić minutową próbę na najdłuższej porcji.
 1. **Zanim zbadamy samouczenie, sprawdzamy, czy model w ogóle uczy się z dobrych danych.**
    Najpierw górna granica (trening na rozwiązaniach wzorcowych) na zadaniach spoza testu. Jeśli ona
    nie daje wyraźnego przyrostu, wada jest w treningu albo w zadaniach i żaden wynik o samouczeniu
