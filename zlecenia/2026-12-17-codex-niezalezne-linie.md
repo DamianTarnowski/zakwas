@@ -154,3 +154,12 @@ bliższy E05.
   obserwacji w RP05 dodałem kontrolę potwierdzającą na jeszcze jednym odizolowanym procesie.
   Nie zmieniam werdyktu sędziego, przypadek niepowtarzalny wymaga przeglądu.
   Przed oceną w L11 sterownik poczeka, jeśli sędzia będzie zajęty RP05.
+
+- 17.12, 02:16–02:19. Zakończono test i komplet trzech pul L11. Pełny przebieg L11
+  rozpoczęty o 02:19:21. Generowanie M0 na A i B zajęło 370,86 s, 245 838 tokenów wyjścia.
+  Od 02:26:05 do 02:29:30 czekano przy pierwszej linii na sędziego RP05. Weryfikacja A i B
+  zajęła 200,43 s, 369 i 356 przyjętych przykładów. Nadal bez odczytu ocen uczniów.
+  Różnica czasu GPU i oczekiwania na CPU uzasadnia wykonanie kolejnych linii w ustalonych
+  grupach po zatwierdzeniu liczby linii. Jedna aktywna faza obliczeń na każdej maszynie.
+  Kolejna linia może generować na GPU, gdy CPU ocenia poprzednią. Nie zmieniamy składu,
+  kolejności wyboru linii, parametrów ani kryteriów.

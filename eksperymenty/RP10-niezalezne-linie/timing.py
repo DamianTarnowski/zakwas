@@ -64,7 +64,16 @@ def main(root,last,output):
         print(v["line"],*(round(v[key],2) for key in ("wall_seconds","training_seconds","generating_seconds","transfer_seconds")),
               sum(w["fallback"] for w in v["budgets"]))
     print("sum measured wall",round(total,1),"sec. Forecast for remaining lines",round(remaining,1),"sec")
-    report=dict(lines=values,active_seconds=total,projected_remaining_seconds=remaining)
+    # Controllers for a group start together. Never sum their overlapping wall clocks as spend.
+    windows=[]
+    for v in values:
+        begin,finish=(dt.datetime.fromisoformat(v[k]) for k in ("started_utc","ended_utc"))
+        if windows and begin<=windows[-1][1]:
+            windows[-1]=(windows[-1][0],max(windows[-1][1],finish))
+        else:windows.append((begin,finish))
+    active=sum((finish-begin).total_seconds() for begin,finish in windows)
+    report=dict(lines=values,active_seconds=active,sum_intervals=total,projected_remaining_seconds=remaining)
+    print("Elapsed without double-counting concurrent lines",round(active,1),"sec")
     if output.exists():assert report==json.loads(output.read_bytes())
     else:output.write_text(json.dumps(report,indent=2)+"\n")
 

@@ -178,7 +178,7 @@ mv -f -- rp10/{filename}.part rp10/{filename}""")
 tar --no-same-owner -xzf rp10/{file}
 sha256sum --quiet -c rp10/L{self.z}/input/{name}.sha256""")
 
-    def pass_back(self,phase):
+    def pass_back(self,phase,*,background=False):
         file,h=self.fetch("gpu",phase+".json.gz")
         index,stats=read_batch(self.home/file,self.z,phase)
         self.record("answers-checked",phase=phase,n=sum(len(v) for v in index.values()),
@@ -193,11 +193,11 @@ sha256sum --quiet -c rp10/L{self.z}/input/{name}.sha256""")
                 time.sleep(20)
         self.job("judge","check"+phase,
                  f"python3 -B ten/mark.py {self.z} {phase} {h} --workers {self.workers}",
-                 background=phase=="exam")
+                 background=background or phase=="exam")
 
-    def gpu(self,step,cmd):
+    def gpu(self,step,cmd,*,background=False):
         pre="sha256sum --quiet -c ten/manifest.sha256\nsha256sum --quiet -c rp03/evidence/tokenizer.sha256\n"
-        self.job("gpu",step,pre+cmd)
+        self.job("gpu",step,pre+cmd,background=background)
 
     def line(self):
         z=self.z
