@@ -8,6 +8,7 @@ import numpy as np
 from statistics import median
 
 import convert
+from study import TOP, COMPARISONS, REFERENCE, SEED_BASE
 
 
 def check(path,source):
@@ -33,7 +34,7 @@ def check(path,source):
 
 def verify(at):
     times=[]
-    rt=Path("rp03/evidence")
+    rt=TOP/"evidence"
     for folder in Path("adaptery").glob("e*-z*/*"):
         if folder.is_dir():
             tag=folder.name+"-"+folder.parent.name.split("-")[-1]
@@ -41,23 +42,23 @@ def verify(at):
     for rep in range(1,at+1):
         for z in range(4,7):
             entries=[]
-            for arm in ["B2","S2","B4","S4"]+(["W"] if rep==1 else []):
+            for arm in list(COMPARISONS)+([REFERENCE] if rep==1 else []):
                 tag=f"{arm}r{rep}-z{z}"
                 data=json.loads((rt/(tag+".stat.json")).read_text())
                 file=Path(f"weights/{tag}.gguf")
-                source=Path(f"rp03/adaptery/data-z{z}/{arm}r{rep}/adapters.safetensors")
+                source=TOP/f"adaptery/data-z{z}/{arm}r{rep}/adapters.safetensors"
                 assert convert.digest(file)==data["gguf_sha256"]
                 assert convert.digest(source)==data["weights_sha256"]
                 assert convert.digest(rt/f"plan-z{z}-r{rep}.json")==data["plan_sha256"]
                 assert data["steps"]==len(data["loss"])==120 and np.isfinite(data["loss"]).all()
-                assert data["seed"]==7000+10*z+rep and data["trainable"]==9232384
+                assert data["seed"]==SEED_BASE+10*z+rep and data["trainable"]==9232384
                 assert data["arm"]==arm and data["tag"]==tag
                 check(file,source)
                 entries.append(data)
                 times.append(data["wall_training"])
             assert len({v["trained"] for v in entries})==len(entries)
             assert len({v["initial"] for v in entries})==1
-            assert len({(v["n_labels"],v["n_prompts"],v["padded"]) for v in entries[:4]})==1
+            assert len({(v["n_labels"],v["n_prompts"],v["padded"]) for v in entries[:len(COMPARISONS)]})==1
     print("verified",len(times),"students",round(min(times),3),round(median(times),3),round(max(times),3),flush=True)
 
 

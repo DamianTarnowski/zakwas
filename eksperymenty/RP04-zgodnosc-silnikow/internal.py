@@ -9,7 +9,10 @@ OLD=["M0"]+[f"{v}-z{z}" for z in range(4,7) for v in ("U0","U1","D","G1","U1w")]
 TYPES={"znane":360,"nowe":180}
 
 
-def new(rep):
+def new(rep,third=False):
+    if third:
+        return [f"{v}r{rep}-z{z}" for z in range(4,7)
+                for v in ["C0","C1","C2","CD","CB"]+(["CW"] if rep==1 else [])]
     return [f"{v}r{rep}-z{z}" for z in range(4,7)
             for v in ["B2","S2","B4","S4"]+(["W"] if rep==1 else [])]
 
@@ -28,10 +31,11 @@ def extract(root,arm,part,repeat):
     return rows
 
 
-def prepare(root,rep,reference,out):
+def prepare(root,rep,reference,out,third=False):
+    assert not (third and rep==0)
     expected={part:{r["id"]:r["prompt_hash"] for r in extract(reference,"M0",part,False)} for part in TYPES}
-    source=root if rep==0 else root/"rp03"
-    entries=OLD if rep==0 else new(rep)
+    source=root if rep==0 else root/("rp05" if third else "rp03")
+    entries=OLD if rep==0 else new(rep,third)
     n=0
     with gzip.open(out,"xt",encoding="utf-8",newline="\n") as dest:
         for repeat in ([False,True] if rep==0 else [False]):
@@ -57,5 +61,6 @@ if __name__=="__main__":
     ap.add_argument("rep",type=int,choices=(0,1,2,3))
     ap.add_argument("reference",type=Path)
     ap.add_argument("out",type=Path)
+    ap.add_argument("--third",action="store_true")
     opt=ap.parse_args()
-    prepare(opt.root,opt.rep,opt.reference,opt.out)
+    prepare(opt.root,opt.rep,opt.reference,opt.out,opt.third)

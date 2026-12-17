@@ -8,6 +8,7 @@ import subprocess
 import convert
 import generate
 import budget
+from study import REFERENCE, SEED_BASE
 
 
 def predict(arm,pilot=False):
@@ -45,8 +46,9 @@ if __name__=="__main__":
     os.chdir(budget.TOP)
     os.environ["LLAMA_ARG_N_GPU_LAYERS"]="all"
     if opt.rep==0:
+        assert SEED_BASE==7000
         predict("Pilot-z4",True)
     else:
         for z in opt.seed_pools:
-            for a in list(budget.COMPARISONS)+(["W"] if opt.rep==1 else []):
+            for a in list(budget.COMPARISONS)+([REFERENCE] if opt.rep==1 else []):
                 predict(f"{a}r{opt.rep}-z{z}")

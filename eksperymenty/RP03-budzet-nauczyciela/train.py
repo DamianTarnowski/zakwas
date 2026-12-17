@@ -21,6 +21,7 @@ from transformers.modeling_utils import no_init_weights
 from budget import TOP, OUT, read, BATCH, SAMPLES, COMPARISONS
 import convert
 import generate
+from study import REFERENCE, SEED_BASE
 
 DEVICE="cuda"
 DTYPE=torch.bfloat16
@@ -156,7 +157,7 @@ def run(model,wrappers,file,arm,tag):
     report=OUT/f"{filename}.stat.json"
     assert not report.exists(),filename
     allocation=plan["groups"][arm]
-    if plan["rep"]!=0 and arm!="W":
+    if plan["rep"]!=0 and arm!=REFERENCE:
         for variant in COMPARISONS:
             assert plan["groups"][variant]["actual"]==allocation["actual"]
             assert plan["groups"][variant]["pad"]==allocation["pad"]
@@ -226,11 +227,12 @@ def main():
     OUT.mkdir(exist_ok=True,parents=True)
     model,wrappers=load_base()
     if opt.rep==0:
+        assert SEED_BASE==7000
         run(model,wrappers,OUT/"pilot-plan.json","S4","Pilot")
         return
     for z in opt.seed_pools:
         file=OUT/f"plan-z{z}-r{opt.rep}.json"
-        arms=list(COMPARISONS)+(["W"] if opt.rep==1 else [])
+        arms=list(COMPARISONS)+([REFERENCE] if opt.rep==1 else [])
         order=np.random.default_rng(9000+z*10+opt.rep).permutation(arms)
         for arm in order:
             arm=str(arm)

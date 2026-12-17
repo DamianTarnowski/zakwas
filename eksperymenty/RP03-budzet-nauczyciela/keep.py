@@ -4,12 +4,13 @@ import hashlib
 import json
 from pathlib import Path
 import tarfile
+from study import COMPARISONS, REFERENCE
 
 
 def check(archive,root,expected,rep):
     with archive.open("rb") as f:
         assert hashlib.file_digest(f,"sha256").hexdigest()==expected
-    arms=["S2","S4","B2","B4"]+(["W"] if rep==1 else [])
+    arms=list(COMPARISONS)+([REFERENCE] if rep==1 else [])
     files={}
     for z in range(4,7):
         for arm in arms:

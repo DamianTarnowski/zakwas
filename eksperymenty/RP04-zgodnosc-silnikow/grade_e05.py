@@ -65,7 +65,7 @@ def process(mode,workers):
             tasks=read(f"dane/e05/test-{part}.wzorce.jsonl")
             assert len(tasks)==n
             data=historical(part) if mode=="mac" else [row for row in rows if row["part"]==part]
-            expected=list(OLD) if mode in ("mac","0") else new(int(mode))
+            expected=list(OLD) if mode in ("mac","0") else new(int(mode[-1]),mode.startswith("c"))
             if mode=="0":expected+=["again-M0"]+(["again-U1-z4"] if part=="nowe" else [])
             assert {(v["id"],v["arm"]) for v in data}=={(k,a) for k in tasks for a in expected}
             assert len(data)==len(tasks)*len(expected)
@@ -89,7 +89,7 @@ def process(mode,workers):
 
 if __name__=="__main__":
     ap=argparse.ArgumentParser()
-    ap.add_argument("mode",choices=("mac","0","1","2","3"))
+    ap.add_argument("mode",choices=("mac","0","1","2","3","c1","c2","c3"))
     ap.add_argument("--workers",type=int,default=5)
     opt=ap.parse_args()
     process(opt.mode,opt.workers)

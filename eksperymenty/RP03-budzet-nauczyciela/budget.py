@@ -11,10 +11,9 @@ from scipy.optimize import Bounds, LinearConstraint, milp
 from tokenizers import Tokenizer
 import generate
 
-TOP = Path("rp03")
+from study import TOP, COMPARISONS, REFERENCE, SEED_BASE
 DATA, OUT = TOP/"data",TOP/"evidence"
 SAMPLES, BATCH = 960,8
-COMPARISONS = ("B2","S2","B4","S4")
 MAC = {(4,"B4"):(195.2,71.03),(4,"S4"):(201.2,75.28),(5,"B4"):(196.1,72.02),
        (5,"S4"):(201.3,74.91),(6,"B4"):(199.1,73.50),(6,"S4"):(206.5,79.10)}
 
@@ -25,7 +24,7 @@ def digest(raw):
 
 def read(arm,z):
     # Recompute the task digest from text, not from its saved ID. Recheck before every training.
-    assert arm in (*COMPARISONS,"W") and z in (4,5,6)
+    assert arm in (*COMPARISONS,REFERENCE) and z in (4,5,6)
     manifest={name:h for h,name in (r.split("  ") for r in (TOP/"input.sha256").read_text().splitlines())}
     def verified(name):
         path=DATA/name
@@ -109,20 +108,20 @@ def allocation(arm,length,seed,target):
 
 
 def plan(z,rep,pilot=False):
-    arms=["S4"] if pilot else [*COMPARISONS]+(["W"] if rep==1 else [])
-    seed=4 if pilot else 7000+z*10+rep
+    arms=["S4"] if pilot else [*COMPARISONS]+([REFERENCE] if rep==1 else [])
+    seed=4 if pilot else SEED_BASE+z*10+rep
     size={a:read(a,z)[1] for a in arms}
     target=None
     if not pilot:
-        target=np.array([round(sum(Fraction(int(size[a][j].sum())*SAMPLES,4*size[a].shape[1])
+        target=np.array([round(sum(Fraction(int(size[a][j].sum())*SAMPLES,len(COMPARISONS)*size[a].shape[1])
                                    for a in COMPARISONS)) for j in range(3)],dtype=np.int64)
-    result={a:allocation(a,size[a],seed,None if a=="W" else target) for a in arms}
+    result={a:allocation(a,size[a],seed,None if a==REFERENCE else target) for a in arms}
     order=list(map(int,np.random.default_rng(seed+1000).permutation(SAMPLES//BATCH)))
     for a in arms:
         entry=result[a]
         entry["batches"]=[entry["batches"][j] for j in order]
     for a in arms:
-        group=[a] if a=="W" or pilot else COMPARISONS
+        group=[a] if a==REFERENCE or pilot else COMPARISONS
         entry=result[a]
         entry["pad"]=[math.ceil(max(int((size[v][1]+size[v][2])[result[v]["batches"][j]].max())
                                      for v in group)/16)*16 for j in range(SAMPLES//BATCH)]
@@ -136,6 +135,7 @@ def plan(z,rep,pilot=False):
 if __name__=="__main__":
     OUT.mkdir(exist_ok=True,parents=True)
     if sys.argv[1]=="pilot":
+        assert SEED_BASE==7000
         plan(4,0,True)
     else:
         for rep in (1,2,3):
