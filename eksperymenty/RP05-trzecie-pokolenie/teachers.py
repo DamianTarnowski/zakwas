@@ -64,6 +64,8 @@ def candidates(z,teacher,questions):
         start=time.monotonic()
         tasks=[(r["id"],tok.encode(generate.prompt(r["sygnatura"],r["opis"],False),
                 add_special_tokens=False).ids) for r in questions]
+        by_key={k:hashlib.sha256(json.dumps(ids).encode()).hexdigest() for k,ids in tasks}
+        assert all(r["prompt_hash"]==by_key[k] for (k,_),r in previous.items())
         elapsed_init=start-begin
         total=dict(previous)
         with path.open("a",encoding="utf-8") as file,ThreadPoolExecutor(16) as pool:

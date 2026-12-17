@@ -43,7 +43,10 @@ def create_set(pool,arm,z,accepted):
     return file
 
 
-def main(workers):
+def main(workers,expected):
+    assert digest(Path("trials.jsonl.gz"))==expected
+    print("trials sha256",expected,flush=True)
+    assert digest(BASE/"dane/e04/sumy.txt")=="4190d726c515bea2dd325d180c697e1ddaac04d4dccacb56b3072a8bd311c477"
     assert Path(".rp-owner").is_file() and 1<=workers<=6
     assert "--unshare-all" in sprawdz.BWRAP and "--clearenv" in sprawdz.BWRAP
     call=sprawdz.uruchom
@@ -78,7 +81,10 @@ def main(workers):
         assert {(v["arm"],v["id"],v["proba"]) for v in data}=={
             (a,k,j) for a in ARMS.values() for k in ids for j in range(4)}
         scores=sprawdz.ocen_odpowiedzi(checks,data)
-        assert all(r["kategoria"]!="awaria" for r in scores)
+        assert len(scores)==len(data)
+        assert {(r["arm"],r["id"],r["proba"]) for r in scores}=={
+            (a,k,j) for a in ARMS.values() for k in ids for j in range(4)}
+        assert all(r["kategoria"]!="awaria" and r["dobrze"]==(r["kategoria"]=="dobrze") for r in scores)
         save([{k:v[k] for k in ("arm","id","proba","tokeny","dobrze","kategoria")} for v in scores],
              OUT/f"z{z}-trials-graded.jsonl")
         report[z]={}
@@ -110,4 +116,6 @@ def main(workers):
 if __name__=="__main__":
     ap=argparse.ArgumentParser()
     ap.add_argument("--workers",type=int,default=5)
-    main(ap.parse_args().workers)
+    ap.add_argument("expected")
+    args=ap.parse_args()
+    main(args.workers,args.expected)

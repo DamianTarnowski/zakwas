@@ -16,10 +16,10 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def summary(raw,judged,mode,keys):
+def summary(raw,judged,mode,keys,core_only):
     kind="solve" if mode=="solve" else "exam"
     source=raw/("detail/evidence" if mode=="detail" else "evidence")
-    names=CORE if mode=="detail" else ALL
+    names=CORE if mode=="detail" or core_only else ALL
     scores={}
     stats={}
     prompt={}
@@ -61,7 +61,7 @@ def summary(raw,judged,mode,keys):
     return dict(groups=groups,arms=stats,deltas=paired,rule=result),scores,answers,prompt
 
 
-def main(raw,judged,output):
+def main(raw,judged,output,core_only):
     reference=raw.parent/"azure-reference/questions.json"
     assert sha(reference)=="a9378321a13e50b41ef0807a5d503e3bad69dc581b73374a14cd82850bbea53b"
     qs=json.loads(reference.read_bytes())
@@ -71,7 +71,7 @@ def main(raw,judged,output):
     text={}
     prompt={}
     for mode in ("named","solve","detail"):
-        res[mode],ok[mode],text[mode],prompt[mode]=summary(raw,judged,mode,keys)
+        res[mode],ok[mode],text[mode],prompt[mode]=summary(raw,judged,mode,keys,core_only)
     assert prompt["named"]==prompt["detail"]
     assert {q["id"] for q in qs if q["name"]=="Solve"}=={k for k in keys if prompt["named"][k]==prompt["solve"][k]}
     for mode in ("solve","detail"):
@@ -98,5 +98,6 @@ if __name__=="__main__":
     ap.add_argument("raw",type=Path)
     ap.add_argument("judged",type=Path)
     ap.add_argument("output",type=Path)
+    ap.add_argument("--core",action="store_true")
     opt=ap.parse_args()
-    main(opt.raw,opt.judged,opt.output)
+    main(opt.raw,opt.judged,opt.output,opt.core)

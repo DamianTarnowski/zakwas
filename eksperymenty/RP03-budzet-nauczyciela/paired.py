@@ -21,6 +21,7 @@ def read(files):
             if arm.startswith("again-"):continue
             k=(row["part"],row["id"])
             assert k not in data[arm] and row["template"]==meta.setdefault(k,row["template"])
+            assert row["category"]!="awaria"
             assert type(row["ok"]) is bool and row["ok"]==(row["category"]=="dobrze")
             data[arm][k]=int(row["ok"])
             errors[arm][row["category"]]+=1
@@ -99,6 +100,10 @@ def evaluate(data,meta,errors,baseline,arms,reference,pairs,reps):
         out["within_two_points"]=min(shorter["per_pool"])>-2 and shorter["interval"][0]>-2
     if "C2-C1" in comparison:
         out["change_in_gain"]=comparison["C2-C1"]["delta"]["all"]-comparison["C1-C0"]["delta"]["all"]
+        by_pool=[{k:pools["C2"][z][k]-2*pools["C1"][z][k]+pools["C0"][z][k] for k in keys} for z in Z]
+        out["change_by_pool"]=[pct(x)["all"] for x in by_pool]
+        out["change_ci"]=cluster({k:mean(v[k] for v in by_pool) for k in keys},meta)
+        assert abs(mean(out["change_by_pool"])-out["change_in_gain"])<1e-10
     return out
 
 
@@ -109,6 +114,7 @@ if __name__=="__main__":
     ap.add_argument("out",type=Path)
     ap.add_argument("files",type=Path,nargs="+")
     args=ap.parse_args()
+    assert 1<=len(args.files)<=3  # cards allow only complete blocks when time-limited
     base,meta0,_=read([args.baseline])
     data,meta,errors=read(args.files)
     assert meta==meta0

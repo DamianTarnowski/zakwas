@@ -27,6 +27,7 @@ def main(raw,pool,target):
                 replies=[json.loads(line) for line in (raw/f"{stem}.jsonl").read_bytes().splitlines()]
                 assert len(replies)==meta["n"]==n*4 and meta["teacher"]==teacher and meta["z"]==z
                 assert {(v["id"],v["proba"]) for v in replies}=={(k,j) for k in keys for j in range(4)}
+                assert meta["arm"]==("M0" if teacher=="M0" else f"{teacher}-z{z}")
                 assert meta["tokens"]==sum(v["tokeny"] for v in replies)
                 assert meta["prompt_tokens"]==sum(v["input"] for v in replies)
                 for v in replies:

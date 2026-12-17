@@ -28,6 +28,7 @@ def read(path,sha):
 
 def main():
     old=BASE/"dane/e04"
+    assert digest(old/"sumy.txt")=="4190d726c515bea2dd325d180c697e1ddaac04d4dccacb56b3072a8bd311c477"
     original=manifest(old/"sumy.txt")
     used=set()
     locked=manifest(Path("sumy.txt"))
@@ -53,7 +54,7 @@ def main():
             assert len(check[row["id"]]["wejscia"])==12
             chosen.append({k:row[k] for k in ("id","sygnatura","opis","szablon","skrot")}|{"z":z})
         tally.append((z,len(subset),original[rel],original[full]))
-    assert len(chosen)==len(seen)==1140 and not (used & seen)
+    assert len({q["id"] for q in chosen})==len(chosen)==len(seen)==1140 and not (used & seen)
     path=OUT/"pool-c.jsonl"
     content="".join(json.dumps(r,ensure_ascii=False)+"\n" for r in chosen)
     if path.exists():assert path.read_text()==content
