@@ -165,7 +165,7 @@ def verify_input(key, data):
     elif key == "frozen":
         assert set(data) == {"R","pools","blocked"}
         assert len(data["R"]) == 500 == len(set(data["R"]))
-        assert len(data["blocked"]) == 1558 and all(re.fullmatch("[0-9a-f]{64}",v) for v in data["blocked"])
+        assert len(data["blocked"]) == len(set(data["blocked"])) == 1558 and all(re.fullmatch("[0-9a-f]{64}",v) for v in data["blocked"])
         assert set(data["pools"]) == {str(z) for z in range(21,31)}
         for v in data["pools"].values():
             assert set(v) == {"A","B"} and len(v["A"]) == len(v["B"]) in (350,450)
@@ -184,7 +184,9 @@ def verify_input(key, data):
             assert len({q["id"] for q in items}) == len(items)
             for q in items:
                 assert set(q) == PUBLIC | {"odpowiedz"}
-                assert q["skrot"] == signature(q) and 0 < len(q["odpowiedz"]) < 65536
+                assert q["skrot"] == signature(q) and type(q["odpowiedz"]) is str and 0 < len(q["odpowiedz"]) < 65536
+                assert not any(t in q[f] for f in ("sygnatura","opis","odpowiedz")
+                               for t in ("<|im_start|>","<|im_end|>","<|endoftext|>"))
     return data
 
 

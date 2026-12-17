@@ -48,13 +48,13 @@ def sources(which):
         files += [HERE/"bench_day.py", AZ/"judge.py", RP1/"score.py", RP1/"stand.py",
                   RP6/"compiler.py", RP8/"structural.py", RP8/"CollectionChecks.cs", RP10/"confirm.py"]
         if which == "judge":
-            files += [HERE/"data_day.py",HERE/"deliver_day.py"]
+            files += [HERE/"data_day.py",HERE/"deliver_day.py",HERE.parent/"E09-domieszka/sampling_day.py"]
         for name in ("questions.json","checks.json","mbpp-questions.json","mbpp-checks.json","invalid.json"):
             folder = OLD / ("rp01/azure-reference" if name in ("questions.json","checks.json") else "rp06")
             extras[name] = (folder/name).read_bytes()
     else:
         assert which == "gpu"
-        files += [AZ/"convert.py", RP3/"study.py", RP3/"train.py", RP3/"budget.py", RP3/"audit.py",
+        files += [HERE.parent/"E09-domieszka/sampling_day.py", AZ/"convert.py", RP3/"study.py", RP3/"train.py", RP3/"budget.py", RP3/"audit.py",
                   RP10/"learn.py", RP10/"protocol.py", HERE/"gpu_day.py", HERE/"train_day.py",
                   HERE/"archive_day.py", HERE/"start_day.sh",RP3/"environment.sh"]
         extras["generate.py"] = adapt_inference()

@@ -31,6 +31,11 @@ import e07_sedzia as ace
 NEW = sprawdz.BIN
 import confirm
 assert NEW == os.environ["E07_BIN"] and NEW != OLD
+assert sha(Path(NEW)/"Sprawdzacz.dll")=="c04332f052d4df08ae47d1d28b0765e128d78eeca5f6d21573c9c8a79983ed27"
+assert sha(Path(OLD)/"Sprawdzacz.dll")=="b7d8a482eac95df4353e143093385a1756e9f0e478d009b7db337fb97cb15fe3"
+assert sha(RP/"sumy.txt")=="8f0495ebe5b81a8607f2737946cb42f0a1f025275e0619583b6404dfe5a052b0"
+assert sha(PR/"test-nowe.wzorce.jsonl")=="19ab44ca682487d981048f03b77d8f23ae1515883ecfa1705892b039e7a845a9"
+assert sha(PR/"test-znane.wzorce.jsonl")=="3dc7fcefb90970308560229e6df0c98bef69bad8866fa2062efd394bb584be6c"
 assert "--clearenv" in sprawdz.BWRAP and "--unshare-all" in sprawdz.BWRAP
 
 @contextmanager
@@ -102,6 +107,17 @@ def install_sources():
     assert sha("mbpp-questions.json") == "f09e36ff396a45751bca135c49e92b96c7781b2332538e465c29f4c4fb575005"
     assert sha("mbpp-checks.json") == "d98102f1c761f0cfe7a53077711dde2500e7de078cddd4f957c9312dc797a7aa"
     assert sha(RP/"werdykty.csv") == "bf3fc6c28a6e84d3fb9f2a6631b85105cc4063852fe79e83e61803de62f93ae4"
+    totals = {}
+    for q in rows(DATA/"kandydaci.jsonl"):
+        typ = q["zwraca"]
+        assert len(q["wejscia"])==len(q["oczekiwane"])>=8
+        for expected in q["oczekiwane"]:
+            assert not isinstance(expected,dict)
+            serialized = expected if typ=="string" else dump(expected)
+            assert ace.zgodny("="+serialized,expected,typ)
+            totals[typ] = totals.get(typ,0)+1
+    assert len(totals)==12
+    print("verified comparator round trips",len(totals),sum(totals.values()),flush=True)
     out = questions()
     store(OUT/"public.json.gz",out)
     print("verified public fields", {k:len(v) for k,v in out.items()}, sha(OUT/"public.json.gz"))
@@ -131,19 +147,28 @@ def internal(data, answers, ace_mode, workers):
     if not answers:
         return []
     switch(NEW if ace_mode else OLD)
-    if ace_mode:
-        scores = ace.ocen(data,answers,workers)
-        values = [v|dict(dobrze=d,kategoria=k,szczegol=s) for v,(d,k,s) in zip(answers,scores,strict=True)]
-    else:
-        call = sprawdz.uruchom
-        try:
-            def bounded(jobs,robotnikow=None,limit=sprawdz.LIMIT_S):
-                return call(jobs,robotnikow=workers,limit=limit)
-            sprawdz.uruchom = bounded
+    call = sprawdz.uruchom
+    def bounded(jobs,robotnikow=None,limit=sprawdz.LIMIT_S):
+        result = call(jobs,robotnikow=workers,limit=limit)
+        assert len(result)==len(jobs)
+        for job in jobs:
+            w = result[job["klucz"]]
+            assert w["klucz"]==job["klucz"]
+            if w["werdykt"]=="ok":
+                assert len(w["wyniki"])==len(job["wejscia"])>0
+        return result
+    try:
+        sprawdz.uruchom = bounded
+        if ace_mode:
+            scores = ace.ocen(data,answers,workers)
+            values = [v|dict(dobrze=d,kategoria=k,szczegol=s) for v,(d,k,s) in zip(answers,scores,strict=True)]
+        else:
             values = sprawdz.ocen_odpowiedzi(data,[dict(v) for v in answers])
-        finally:
-            sprawdz.uruchom = call
-    confirm.check(sprawdz,data,values,TMP/"worker-review.jsonl")
+        assert all(v["kategoria"] in ("dobrze","kompilacja","niedozwolone","sygnatura","wyjatek",
+                                     "zly-wynik","awaria","czas") for v in values)
+        confirm.check(sprawdz,data,values,TMP/"worker-review.jsonl")
+    finally:
+        sprawdz.uruchom = call
     assert len(values) == len(answers)
     assert all(v["dobrze"] == (v["kategoria"] == "dobrze") for v in values)
     return [(v["dobrze"],v["kategoria"]) for v in values]

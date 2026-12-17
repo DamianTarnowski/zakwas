@@ -106,3 +106,27 @@ gdzie karty nie podają szczegółów.
 - 12:21–12:25. Nowe drzewo i gałąź od main. Suma 4970 kandydatów zgodna.
   Na R620 290 GB wolnego na SSD, dostępny SDK 11.0.101. Zweryfikowałem typy
   w RP10 i definicję sortowania na dawnych odpowiedziach. Odczyt salda, bez wynajmu.
+
+- 12:26–12:35. Kod transportu i sędziów w `0fa9d57`, następnie próba w
+  `/mnt/ssd/zakwas/tmp/codex-e07-20261217-bc92`. Sprawdzono piaskownicę, 12 prób
+  zgodności kolekcji, 5 kontroli ogólnych i kompilację 518 sygnatur z testami.
+  Odtworzone na obu binariach wszystkie 80 dawnych decyzji wraz z kategorią.
+  Żadne ukryte testy nie opuściły serwera. Konta Runpod nie zmieniano.
+- 12:35–12:41. Po pierwszej recenzji Gemini 4 Neon Extra przypięto też skróty
+  binariów, liczbę wyników na zadanie i dopuszczalne kategorie. Powtórzono pełną
+  próbę sędziów, w tym odczyt 95 425 oczekiwanych wartości z 12 typów przez
+  porównywarkę. Uwag o typach słownikowych nie stosuję do E07, bo ich tu nie ma.
+  Zakaz użycia pewnych klas w programach jest regułą sędziego, osobną od 26
+  wadliwych zadań MBPP. Kontrola uruchomienia sterownika wykryła separator
+  ścieżek z Windows w poleceniu dla serwera. Po poprawce transfer i sprawdzenie
+  6028 poleceń bez testów udane.
+- 12:41–12:45. Skrypty obliczeń, archiwizacji i wystawienia wyników przygotowane.
+  Przeliczenie U1 − U0 z RP10 daje zgodne +2,6111 p.p., przedział 1,3091–3,9131.
+  Na rzeczywistym archiwum L11 sprawdzono 9 adapterów. Druga opinia techniczna
+  Gemini 4 Neon Extra wykryła ryzyko zmiany doboru K przy odrzucaniu kolizji.
+  W E09 po wylosowaniu materiału wyłącznie zamieniam pozycje pomiędzy krokami.
+  Na 30 parach danych i ziaren RP10 liczebności pozostały identyczne, wszystkie
+  3600 paczek po 6+2 miały osiem różnych zadań. E08 przed treningiem niezależnie
+  potwierdza liczbę kroków z liczebności U0. Plany G1 oraz W w RP10 miały już
+  odrębne nazwy. Suma SHA-256 paczki GPU `61bf47486fae829d0685d6ad3965b5bea683d0b849a8321ca9fc497416f3bade`.
+  O 12:45 odczytano 0,69 USD/h, dostępność niską i saldo 9,2058879284 USD.
