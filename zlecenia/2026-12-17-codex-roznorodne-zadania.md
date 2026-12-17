@@ -246,3 +246,22 @@ Plik `runs/e07/forecast.json` został zapisany przed tą decyzją.
   306 i 342 akceptacje. Ukończono 11 treningów, 14 438 nowych odpowiedzi
   egzaminacyjnych, 7662 odpowiedzi starych modeli L11 i 1018 M0. Zweryfikowano
   archiwum 11 wag na laptopie i na serwerze. Z GPU usunięto kopie po kontroli.
+
+- 14:15:33. Zapis celu 21–30 na R620 i potwierdzony odczyt. Decyzja
+  w `6e32039` poprzedza otwarcie jakichkolwiek nowych wyników egzaminu.
+- 14:15:34–15:44:21. E07 L22–24. Trzy zestawy prób bazowych kolejno na GPU,
+  równolegle sędzia R620. Trzej G1 i ich próby, potem uczniowie i egzaminy.
+  33 sprawdzone zestawy wag. Zgodne w 9/9 parach budżety U0 i U1, w 9/9 D
+  dokładnie dwa razy tyle tokenów. Uczniowie G1 i modelu wyjściowego otrzymali
+  odpowiednio 392/383, 401/384, 395/392 różne zaakceptowane zadania w puli B.
+  Łącznie 43 314 nowych odpowiedzi egzaminacyjnych. Żadnej zmiany serii.
+- 15:44:21. Rozpoczęto stałą część egzaminów adapterów L12–14 z RP10.
+- 15:49:55. Pierwszy podgląd po czterech ukończonych liniach 21–24, bez starej grupy
+  porównawczej. U1 − U0 na R +1,25 p.p., U1 − D +0,35 p.p. Zapisano dla Damiana jako
+  liczby cząstkowe. Nie służą doborowi linii, kolejności, liczby powtórzeń ani kryteriów.
+- 15:57:28. Zakończył się transfer ostatnich wag L20. Wszystkie 10 paczek, razem
+  3 327 692 800 bajtów i 90 zweryfikowanych adapterów. Łączny czas wysyłania
+  9208 s na tle pozostałych pomiarów. Pierwszy sterownik dopiero po dokończeniu
+  tej pracy wypisał zapamiętany wyjątek pierwotnego odbioru `save-gate1`
+  z godziny 13:24. Sprawdziłem ponownie aktywne zapisy odbioru pierwszej partii,
+  jej oceny, zamrożenia i kontrolę transferów. Wszystkie ukończone z kodem 0.
