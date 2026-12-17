@@ -10,7 +10,7 @@ Każdy wpis ma źródło i siłę:
 - **hipoteza** — pasuje do tego, co widzieliśmy, ale nikt tego nie sprawdził;
 - **zasada pracy** — czego się nauczyliśmy o samym prowadzeniu badań.
 
-Stan na 16.12.2026.
+Stan na 17.12.2026.
 
 ## Co wiemy
 
@@ -80,6 +80,7 @@ Stan na 16.12.2026.
     w E05 +3,0, −5,4, −1,1 (odchylenie 4,2). Pierwszy pomiar zaniżył rozrzut. Różnic rzędu 3–4 punktów
     między dwoma pojedynczymi treningami nie da się w tym układzie odróżnić od szumu przy trzech ziarnach.
 14. **Uczeń po rundzie samouczenia jest lepszym nauczycielem niż model wyjściowy: wynik E04 powtórzony.**
+    **Osłabione przez punkt 17: na nowych treningach tych samych danych przewaga się nie utrzymała.**
     (zmierzone, E05, nowe ziarna, nowy test, nowe pule, nowi nauczyciele) Uczeń ulepszonego nauczyciela
     83,5%, uczeń modelu wyjściowego 77,3%: +5,2, +5,7, +7,4, średnio +6,1 przy progu 3, odchylenie 1,2,
     przedział [+4,2; +8,0]; po pominięciu dowolnego szablonu co najmniej +5,1. Razem z E04 sześć ziaren,
@@ -96,6 +97,14 @@ Stan na 16.12.2026.
     ulepszonego nauczyciela dla zadań, które rozwiązał też model wyjściowy, dają ucznia lepszego średnio
     o 3,8 punktu (−1,3, +6,3, +6,3), a dołożenie zadań rozwiązanych tylko przez ulepszonego nauczyciela
     kolejne 2,3 (+6,5, −0,6, +1,1). Obie liczby zmieniają znak między ziarnami.
+17. **Przewaga ulepszonego nauczyciela z E05 nie utrzymała się na nowych treningach.** (zmierzone, E06, te same
+    dane, po dwa nowe treningi na ziarno puli) Uczeń ulepszonego nauczyciela wobec ucznia modelu wyjściowego: +2,5,
+    +1,0, +0,1, średnio +1,2 przy progu 3; w E05 było +6,1. Na wszystkich trzech treningach razem +2,8. Równa jest
+    przewaga na szablonach znanych (+4,4, +4,0, +4,3), a na zarezerwowanych zmieniła znak: z +10,6 na −4,9
+    (podział opisowy, po obejrzeniu wyników). Wobec jednej rundy z podwojonym budżetem: −1,9, nie wykazano różnicy.
+18. **Sam trening ucznia na tych samych danych daje odchylenie 1,4–2,0 punktu, a pula 1,3–2,0.** (zmierzone, E06)
+    Różnica dwóch pojedynczych uczniów ma z samego treningu odchylenie 2,3–2,8. Oba źródła są podobnej wielkości,
+    więc potrzeba i kilku treningów na wariant, i wielu niezależnych pul.
 
 ## Hipotezy
 
@@ -223,6 +232,10 @@ Stan na 16.12.2026.
     albo napisać w karcie, że pytanie jest poza zasięgiem. Pierwsza wersja tej zasady mówiła „więcej
     ziaren”; poprawiona po opinii Codexa z 16.12.2026.
 
+23. **Zgodne wyniki z trzech ziaren mogą być przypadkiem, gdy każde ziarno to jeden trening.** W E05 trzy różnice
+    +5,2, +5,7, +7,4 miały odchylenie 1,2, mniejsze niż szum samego treningu (2,8, zmierzony dopiero w E06). Rozrzut
+    mniejszy od znanego szumu pomiaru to ostrzeżenie, a nie dowód pewności. Wynik ogłaszamy po powtórzeniu treningów.
+
 ## Na tle literatury
 
 Sprawdzone u źródła 16.12.2026 (wskazane miejsca w tekście, nie całe prace); wskazał je Codex
@@ -242,13 +255,13 @@ Sprawdzone u źródła 16.12.2026 (wskazane miejsca w tekście, nie całe prace)
 
 ## Otwarte pytania
 
-- Pytanie główne projektu ma odpowiedź „tak” w wąskim sensie (E04 i E05: uczeń jest lepszym
-  nauczycielem niż model wyjściowy przy tej samej liczbie prób i kroków). Otwarte zostaje, czy to coś
-  więcej niż efekt budżetu całej linii.
+- Pytanie główne projektu jest znowu otwarte: E04 i E05 mówiły „tak” w wąskim sensie, E06 tego nie utrzymał.
+  Rozstrzygnąć ma RP10 (dziesięć niezależnych linii, po trzy treningi na wariant).
 - Czy dwie rundy są lepsze niż jedna runda z podwojonym budżetem. E05: nie wykazano różnicy (średnio
-  +3,0 dla dwóch rund, odchylenie 4,3). E06 (w toku) porównuje je na średnich z dwóch treningów.
-- Ile z rozrzutu między ziarnami pochodzi z puli, ile z losowania prób, a ile z samego treningu. E06
-  (w toku) mierzy część z treningu ucznia.
+  +3,0 dla dwóch rund, odchylenie 4,3), E06 też nie (−1,9, odchylenie 2,8).
+- Ile z rozrzutu między pulami pochodzi z zadań, ile z losowania prób, a ile z treningu nauczyciela (część
+  z treningu ucznia zmierzył E06).
+- Dlaczego na szablonach zarezerwowanych wynik ucznia ulepszonego nauczyciela tak skacze między treningami.
 - Czy przyrost widać na publicznych zadaniach spoza naszego generatora (HumanEval w C# z MultiPL-E,
   158 zadań). Wszystkie dotychczasowe liczby pochodzą z naszych własnych szablonów.
 - Skąd bierze się przewaga ulepszonego nauczyciela: z liczby przykładów, ich składu czy jakości

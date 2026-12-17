@@ -15,7 +15,7 @@ kwaśnieje, i właśnie to chcemy mierzyć.
 - Wnioski z całego projektu: [WNIOSKI.md](WNIOSKI.md)
 - Recenzje innych modeli: katalog `recenzje/`
 
-## Stan na 16.12.2026
+## Stan na 17.12.2026
 
 Co zrobiliśmy i co wyszło (szczegóły i liczby w kartach, przebiegi w `dziennik.md`):
 
@@ -31,7 +31,7 @@ Co zrobiliśmy i co wyszło (szczegóły i liczby w kartach, przebiegi w `dzienn
 | E03b, szersze testy | Ile błędnych rozwiązań przepuszcza 12 ukrytych testów | 0,8–1,4% przykładów samouczenia (próg 2%). Rozstrzygnięcia E03 bez zmian. |
 | E04, uczeń jako nauczyciel w pisaniu kodu | Pytanie główne projektu: czy uczeń z E03 jest lepszym nauczycielem niż model wyjściowy | Efekt dodatni, mały i kruchy: uczeń ucznia 81,9% wobec 77,9% (+4,0 p.p. przy progu 3, ziarna +0,9 / +3,5 / +7,4). Bez potwierdzonego przeniesienia na nowe szablony. Przesłanka do powtórzenia. |
 | E05, powtórka E04 z kontrolą budżetu | Czy wynik E04 powtarza się na nowych ziarnach i nowym teście; czy dwie rundy dają więcej niż jedna z podwojonym budżetem; czy przewaga bierze się z rozwiązań, czy z zadań | **Wynik E04 powtórzony:** uczeń ulepszonego nauczyciela 83,5% wobec 77,3% (+6,1 p.p. przy progu 3, ziarna +5,2 / +5,7 / +7,4), także na szablonach zarezerwowanych (+10,6). Dwie rundy wobec jednej z podwojonym budżetem: nie wykazano różnicy (+7,2 / −1,3 / +3,1). Skąd przewaga: nie rozstrzygnięte. |
-| E06, powtórzenia treningu | Ile szumu daje sam trening ucznia (te same dane, inne ziarno treningu) i czy U1 wygrywa z D na średnich z dwóch treningów | W toku (karta z 16.12.2026). |
+| E06, powtórzenia treningu | Ile szumu daje sam trening ucznia (te same dane, inne ziarno treningu) i czy U1 wygrywa z D na średnich z dwóch treningów | **Przewaga z E05 się nie utrzymała:** na nowych treningach tych samych danych +1,2 p.p. zamiast +6,1 (ziarna +2,5 / +1,0 / +0,1, próg 3). Dwie rundy wobec jednej z podwojonym budżetem: nie wykazano różnicy (−1,9). |
 
 15.12.2026, po E00b i E00c, Damian zamknął projekt wynikiem negatywnym: w badanym ustawieniu
 (Qwen2.5-Coder-1.5B w 4 bitach, LoRA, zadania „co wypisze program”) jedna runda samouczenia nie
@@ -55,9 +55,13 @@ w wąskim sensie: przy tej samej liczbie prób nauczyciela i kroków treningu uc
 jest lepszy niż uczeń modelu wyjściowego. Nie wykazaliśmy natomiast, że dwie rundy dają więcej niż jedna
 runda z budżetem całej linii (średnio +3,0 punktu dla dwóch rund, ale ze zmiennym znakiem), więc
 o przyspieszeniu nic jeszcze nie wiemy. Rozrzut między pojedynczymi treningami (około 4 punktów) jest
-za duży, żeby to rozstrzygnąć, a samo dokładanie ziaren go nie zmniejsza. Dlatego E06 (karta z 16.12.2026,
-w toku) powtarza treningi uczniów E05 na tych samych danych z innym ziarnem treningu: mierzy szum samego
-treningu i porównuje warianty na średnich z dwóch treningów.
+za duży, żeby to rozstrzygnąć, a samo dokładanie ziaren go nie zmniejsza.
+
+E06 (17.12.2026) powtórzył treningi uczniów E05 na tych samych danych z innym ziarnem treningu. Przewaga
+ucznia ulepszonego nauczyciela spadła z +6,1 do +1,2 punktu, poniżej progu. Wynik E05 był więc w dużej
+części szczęściem w treningu, a odpowiedź „tak” na pytanie główne jest niestabilna. Równa zostaje tylko
+przewaga na szablonach znanych (około +4), na nowych szablonach wynik zmienia znak. Rozstrzygnąć ma RP10:
+dziesięć niezależnych linii na wynajętej karcie (`zlecenia/2026-12-17-codex-niezalezne-linie.md`, w toku).
 
 - Karty: `eksperymenty/E00-rozruch`, `E00b-rozumowanie`, `E00c-krzywa`, `E02-sprawdzalne-kroki`,
   `E03-pisanie-kodu`, `E03a-tempo-uczenia`, `E03b-szersze-testy`, `E04-uczen-nauczyciel-kod`,

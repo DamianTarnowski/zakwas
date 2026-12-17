@@ -274,3 +274,13 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
 - 17.12.2026 — Gemini prowadzi z bezpośredniego zlecenia Damiana GM01 (gałąź `praca/gemini-gm01`, własna karta Runpod):
   czy uczniom na wzorcach szkodzi obcy styl, czy zadania ponad siły modelu (hipoteza 4), oraz pierwsza próba DPO. Karta
   przeczytana, zapisana przed przebiegiem; wyników jeszcze nie ma.
+- 17.12.2026 — E06, ziarno puli 4, powtórzenie 2 (ziarno treningu 402; Mac 0:38–1:55, jedno podejście; ocena kod 0):
+  U0 78,7% (znane 86,1%, zarezerwowane 63,9%), U1 81,7% (90,6 / 63,9), D 83,0% (87,2 / 74,4).
+- 17.12.2026 — E06, ziarno puli 5, powtórzenie 2 (ziarno treningu 502; Mac 1:55–3:16, jedno podejście; ocena kod 0):
+  U0 77,6% (85,0 / 62,8), U1 78,9% (88,9 / 58,9), D 83,7% (88,3 / 74,4).
+- 17.12.2026 — E06, ziarno puli 6, powtórzenie 2 (ziarno treningu 602; Mac 3:16–4:39, jedno podejście; ocena kod 0):
+  U0 79,1% (84,2 / 68,9), U1 79,6% (88,3 / 62,2), D 79,4% (83,3 / 71,7). Wyniki `/mnt/ssd/zakwas/wyniki/E06/z<S>/r2`,
+  adaptery Mac `~/zakwas/adaptery/e06-z<S>-r2`.
+- 17.12.2026 — **E06, rozstrzygnięcia (komplet dla pytań 1 i 2):** U1 − U0 = +1,2 (+2,5 / +1,0 / +0,1, próg 3),
+  „nieutrzymany”; U1 − D = −1,9 (−0,7 / −5,1 / +0,1), „nie wykazano różnicy”. Trafienia przeliczone drugą drogą; 34
+  przekroczenia czasu ocenione ponownie na R620, bez zmiany werdyktu. Trwają etapy U0w (opisowe).

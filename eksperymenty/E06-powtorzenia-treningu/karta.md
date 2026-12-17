@@ -157,4 +157,63 @@ Przebieg nocny na współdzielonym Macu, przez `bez-gemmy.sh` i `z-ponawianiem.s
 
 ## Wynik
 
-(dopisujemy po przebiegach)
+17.12.2026. Pytania 0–2 mają komplet: U0, U1 i D, po dwa nowe treningi dla trzech ziaren puli. Pytanie 3 (U0w)
+dopisujemy po ostatnich trzech etapach; nie wpływa na rozstrzygnięcia. Liczby w punktach procentowych, kolejność
+ziaren puli 4 / 5 / 6.
+
+**Rozstrzygnięcia:**
+
+- **Pytanie 1 (U1 − U0): nieutrzymany.** +2,5 / +1,0 / +0,1, średnio +1,2 przy progu 3, odchylenie 1,2, przedział
+  z losowania zadań [−0,3; +2,8], z losowania szablonów [−2,0; +4,8]. Z pięciu warunków zachodzi jeden (znak). Moja
+  hipoteza (około +5) się nie sprawdziła.
+- **Pytanie 2 (U1 − D): nie wykazano różnicy.** −0,7 / −5,1 / +0,1, średnio −1,9, odchylenie 2,8, przedział z zadań
+  [−3,5; −0,3], z szablonów [−5,4; +1,8].
+
+Trafienia na całym teście (znane / zarezerwowane); r0 to trening z E05:
+
+| Ziarno, uczeń | r0 | r1 | r2 |
+|---|---|---|---|
+| 4 U0 | 81,5 (90,0 / 64,4) | 81,3 (85,8 / 72,2) | 78,7 (86,1 / 63,9) |
+| 4 U1 | 86,7 (91,1 / 77,8) | 83,3 (90,3 / 69,4) | 81,7 (90,6 / 63,9) |
+| 4 D | 79,4 (86,9 / 64,4) | 83,5 (88,3 / 73,9) | 83,0 (87,2 / 74,4) |
+| 5 U0 | 75,9 (86,4 / 55,0) | 78,1 (85,3 / 63,9) | 77,6 (85,0 / 62,8) |
+| 5 U1 | 81,7 (90,3 / 64,4) | 78,9 (89,4 / 57,8) | 78,9 (88,9 / 58,9) |
+| 5 D | 83,0 (90,6 / 67,8) | 84,3 (90,0 / 72,8) | 83,7 (88,3 / 74,4) |
+| 6 U0 | 74,6 (81,9 / 60,0) | 80,2 (84,4 / 71,7) | 79,1 (84,2 / 68,9) |
+| 6 U1 | 82,0 (88,6 / 68,9) | 79,8 (88,9 / 61,7) | 79,6 (88,3 / 62,2) |
+| 6 D | 78,9 (83,6 / 69,4) | 79,8 (85,6 / 68,3) | 79,4 (83,3 / 71,7) |
+
+**Pytanie 0 (szum).** Odchylenie między treningami na tych samych danych: U0 2,0, U1 1,9, D 1,4, czyli na dole albo
+poniżej zapowiadanych 2–3. Między pulami po odjęciu szumu treningu: 1,3, 1,9, 2,0. Z samego treningu różnica dwóch
+pojedynczych uczniów ma odchylenie 2,3–2,8, a średnich z dwóch treningów 1,7–2,0. Dla U1 − D i D − U0 to wyraźnie mniej niż
+4,3–4,6 z E05, więc druga część hipotezy (trening daje większość tego rozrzutu) się nie potwierdziła: liczą się oba
+źródła. Dla U1 − U0 rozrzut w E05 (1,2) był mniejszy, niż wynika z samego szumu treningu (2,8). Trzy
+zgodne wyniki +5,2 / +5,7 / +7,4 wyglądały więc na pewniejsze, niż były.
+
+**Opisowo, zapowiedziane w karcie:**
+
+| Różnica | Nowe treningi (r1, r2) | Wszystkie trzy treningi | Par dodatnich (z 27) |
+|---|---|---|---|
+| U1 − U0 | +2,5 / +1,0 / +0,1, średnio +1,2 | +3,4 / +2,6 / +2,5, średnio +2,8 | 25 |
+| U1 − D | −0,7 / −5,1 / +0,1, średnio −1,9 | +1,9 / −3,8 / +1,1, średnio −0,3 | 13 |
+| D − U0 | +3,2 / +6,1 / 0,0, średnio +3,1 | +1,5 / +6,4 / +1,4, średnio +3,1 | 21 |
+
+Średnia ze wszystkich trzech treningów zawiera r0, które znaliśmy przed kartą i od którego zaczęło się to pytanie, więc jest
+raczej zawyżona.
+
+**Opisowo, po obejrzeniu wyników (podział na szablony nie był rozstrzygnięciem):** U1 − U0 na szablonach znanych jest
+równe, +4,4 / +4,0 / +4,3 (w E05 +3,9). Na zarezerwowanych wychodzi −1,4 / −5,0 / −8,3, a w E05 było
++13,3 / +9,4 / +8,9. Spadek wyniku głównego bierze się więc z dziewięciu szablonów zarezerwowanych. U1 − D na zarezerwowanych:
+−7,5 / −15,3 / −8,1 (w E05 +13,3 / −3,3 / −0,6).
+
+**Co z tego wynika.** Zgodnie z zapisem w karcie: wynik główny E05 (+6,1) zależał od szczęścia w treningu i opisujemy go
+jako niestabilny. Werdykt E05 zostaje w jego karcie. Nie znaczy to, że efektu nie ma: na tych danych mieści się on mniej
+więcej między zerem a +3 na całym teście. Nie ma przesłanki, że pokolenie pośrednie daje więcej niż ten sam budżet
+u stałego nauczyciela. Rozstrzygać ma RP10 (dziesięć niezależnych linii).
+
+**Kontrole.** Trafienia przeliczone drugą drogą, bez `analiza.py`: zgodne. Przekroczenia czasu (34 odpowiedzi w r1 i r2,
+z tego 25 u U1) ocenione ponownie na R620: żaden werdykt się nie zmienił. Surowe oceny:
+`/mnt/ssd/zakwas/wyniki/E06/z<S>/r<R>`.
+
+**Przebieg.** Sześć etapów 16.12 20:41 – 17.12 4:39, każdy w jednym podejściu, 76–83 minuty na etap. Odstępstw od karty nie
+było.
