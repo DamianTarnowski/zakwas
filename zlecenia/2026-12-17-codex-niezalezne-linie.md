@@ -200,3 +200,11 @@ się w opłaconym saldzie z zapasem. Nie zwiększamy wpłaty.
 
 - 17.12, 03:31. Po zakończeniu RP05 właściwy przebieg L12–14, bez dostępu sterownika do
   wyników uczniów. Grupa korzysta z jednego GPU i jednej fazy ocen na R620 naraz.
+
+- 17.12, 04:34:43. L12–14 ukończone. Wszystkie 33 adaptery, decyzje i logi odebrane
+  lub zarejestrowane na R620. 3796 s pracy grupy zamiast sumy nakładających się czasów
+  linii. D uzyskał dokładnie podwójny cel w każdym treningu. Rozpoczęto L15–17.
+- 17.12, 04:35. Na pytanie Damiana o stan pokazałem wyniki pierwszych 4 linii,
+  po zapisie liczby 10 w `50c159b`. U1 − U0 na całości +1,30, na znanych +3,87,
+  na nowych −3,84. U1 − D −0,29 p.p. na całości. To podgląd, bez rozstrzygnięcia.
+  Nie zmienił ani kolejności, ani zakresu, ani parametrów badania.
