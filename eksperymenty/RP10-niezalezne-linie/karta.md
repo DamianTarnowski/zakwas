@@ -112,3 +112,10 @@ tego wykonawcy. Bez zmian w cudzych katalogach. Na R620 zostają dane w `dane/rp
 oraz odpowiedzi, oceny, `werdykty.csv` i sumy w `wyniki/RP10` pod `/mnt/ssd/zakwas`.
 Wagi, surowe odpowiedzi i oceny poza Git. Adaptery i logi pobieramy przed zamknięciem
 maszyny. Nie używamy Maca. Dziennik w pliku zlecenia, na main scala prowadzący.
+
+## Wynik
+
+10 kompletnych linii. U1 − U0 na całości +2,61 p.p., mały dodatni efekt poniżej
+progu. Na znanych +5,06 i przewaga U1. Na nowych −2,30, nie rozstrzygnięto.
+U1 − D na całym teście +0,71, efekt co najmniej 3 punktów wykluczony w tym układzie.
+[Wszystkie linie i przedziały](wyniki.md) · [Sumy dowodów](sumy.txt).

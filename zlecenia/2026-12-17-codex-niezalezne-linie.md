@@ -224,3 +224,9 @@ się w opłaconym saldzie z zapasem. Nie zwiększamy wpłaty.
   Sprawdzono sumy 78 plików danych i 294 plików wyników. Otworzono pełny wynik.
   Niezależny skrypt prowadzącego potwierdził decyzje. Przewaga na znanych szablonach,
   niewielki dodatni wynik U1 − U0 na całości, wykluczenie różnicy co najmniej 3 p.p. wobec D.
+
+- 17.12, 06:49. [Raport](../eksperymenty/RP10-niezalezne-linie/wyniki.md) i
+  [sumy](../eksperymenty/RP10-niezalezne-linie/sumy.txt) na gałęzi wykonawcy. Wyniki
+  zgadzają się zarówno z niezależnym przeliczeniem głównym, jak i z analizą
+  szkieletów kodu prowadzącego. Robocze kopie GGUF usunięto po weryfikacji oryginalnych
+  tensorów w archiwach na kontrolerze. Zbiory RP10 i wyniki na R620 pozostają.

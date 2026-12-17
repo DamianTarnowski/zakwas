@@ -29,7 +29,8 @@ def decision(ds):
         outcome="nie rozstrzygnięto"
     note="mały dodatni efekt, poniżej progu" if lo>0 and avg<3 else ""
     return dict(mean=avg,sd=sd,interval=[lo,hi],ruling=outcome,note=note,
-                positive=sum(x>0 for x in ds),negative=sum(x<0 for x in ds),values=ds)
+                positive=sum(x>1e-12 for x in ds),negative=sum(x< -1e-12 for x in ds),
+                tied=sum(abs(x)<=1e-12 for x in ds),values=ds)
 
 
 def analyze(path,end):
