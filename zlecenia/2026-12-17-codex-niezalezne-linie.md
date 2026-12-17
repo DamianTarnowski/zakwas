@@ -85,7 +85,7 @@ Jednostką jest linia. Dla każdej linii: średnia z trzech uczniów wariantu, p
   8 wątkami, katalog roboczy jak dotąd; wolno założyć `/mnt/ssd/zakwas/dane/rp10` i `/mnt/ssd/zakwas/wyniki/RP10`,
   istniejących katalogów nie zmieniać. Ukryte testy i wzorce B, poza danymi wariantu W, zostają na R620. Mac: nic, trwa E06.
 - **Czas i pieniądze.** To zlecenie ich nie podnosi. Obowiązuje zgoda Damiana, bez doładowań. Koniec przed 07:00 z tamtego
-  zlecenia zmienia tylko Damian. Mój szacunek z pomiarów Codexa to 2–3 godziny karty; sprawdzić na pierwszej linii
+  zlecenia już nie obowiązuje: Damian zniósł go w nocy 17.12.2026, granicą jest wpłacone saldo. Mój szacunek z pomiarów Codexa to 2–3 godziny karty; sprawdzić na pierwszej linii
   i zapisać prognozę przed resztą.
 - **Przed wyłączeniem karty** zabrać adaptery, odpowiedzi i logi, sprawdzić sumy. Adaptery G1 i U1 są potrzebne
   do trzeciej generacji.
@@ -128,3 +128,8 @@ bliższy E05.
   dla wariantu W do czasu zakończenia prób G1 na B. Polecenia testowe trafią na GPU dopiero
   po treningach. Wzmocniono także kontrole ID i bezpieczne wznowienie przygotowania testu.
   Warunki porównań, przypadki, decyzje i budżety są niezmienione.
+
+- 17.12, 02:03. Uwzględniłem doprecyzowanie terminu ze zlecenia w `b16a483`.
+  Sprawdziłem zgodność nazw pól CSV z niezależnym skryptem prowadzącego z `5afd9af`.
+  Skróty ostatecznych paczek skryptów przed próbą obliczeń (`2147481`) odczytano na
+  obu maszynach. Na R620 dane zadaniowe i rozwiązania pozostają w oddzielnym katalogu.
