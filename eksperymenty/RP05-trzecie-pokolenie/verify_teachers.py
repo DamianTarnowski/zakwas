@@ -84,7 +84,9 @@ def main(workers,expected):
         assert len(scores)==len(data)
         assert {(r["arm"],r["id"],r["proba"]) for r in scores}=={
             (a,k,j) for a in ARMS.values() for k in ids for j in range(4)}
-        assert all(r["kategoria"]!="awaria" and r["dobrze"]==(r["kategoria"]=="dobrze") for r in scores)
+        assert all(r["dobrze"]==(r["kategoria"]=="dobrze") for r in scores)
+        import confirm
+        confirm.check(sprawdz,checks,scores,OUT/f"z{z}-worker-review.jsonl")
         save([{k:v[k] for k in ("arm","id","proba","tokeny","dobrze","kategoria")} for v in scores],
              OUT/f"z{z}-trials-graded.jsonl")
         report[z]={}

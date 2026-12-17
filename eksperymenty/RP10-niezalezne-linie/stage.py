@@ -37,4 +37,4 @@ if __name__=="__main__":
     common=[HERE/"protocol.py"]
     bundle(opt.folder,"rp10-gpu",common+[HERE/f for f in ("learn.py","infer.py","archive.py")]+
            [TRAIN/f for f in ("train.py","study.py","audit.py","budget.py")])
-    bundle(opt.folder,"rp10-judge",common+[HERE/f for f in ("corpus.py","mark.py","deliver.py")])
+    bundle(opt.folder,"rp10-judge",common+[HERE/f for f in ("corpus.py","mark.py","deliver.py","confirm.py")])

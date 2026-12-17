@@ -31,7 +31,7 @@ def render(end):
         scores=rows(home/"exam-scores.jsonl")
         assert len(scores)==len(expected) and {(v["arm"],v["rep"],v["id"]) for v in scores}==expected
         for v in sorted(scores,key=lambda a:(a["arm"],a["rep"],a["id"])):
-            assert v["dobrze"]==(v["kategoria"]=="dobrze") and v["kategoria"]!="awaria"
+            assert v["dobrze"]==(v["kategoria"]=="dobrze")
             k=v["id"]
             q=lookup[k]
             table.writerow([0 if v["arm"]=="M0" else line,v["arm"],v["rep"],q["part"],q["szablon"],k,int(v["dobrze"])])

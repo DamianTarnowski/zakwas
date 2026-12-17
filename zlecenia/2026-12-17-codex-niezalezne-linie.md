@@ -142,3 +142,15 @@ bliższy E05.
 - 17.12, 02:11. Recenzja sterownika przez Gemini 4 Neon Extra. Wprowadzono zapisy
   do pliku tymczasowego z kontrolą sum przed podmianą i dodatkową kontrolę wznowienia.
   Pierwszy przesłany zestaw służy wyłącznie próbie technicznej, pełny test nie powstał.
+
+- 17.12, 02:13–02:16. L0 zakończona. M0 odpowiedział 360 razy, próba treningowa
+  G1 miała 65 przykładów i 16 kroków. 32 odpowiedzi M0 i G1 na znane wcześniej
+  16 pytań technicznych ocenione. Zgodne wagi i metadane po pobraniu. 64 sloty działają.
+- 17.12, 02:16–02:18. Zamrożono 360 + 180 pytań w `dane/rp10/frozen.json`. Część
+  zarezerwowana wyczerpała generator przy próbie 40 na komórkę. Wariant 20 z karty
+  powstał w trybie ścisłym. Żadnego powtórzenia z dawnych testów lub pul. Rozpoczęto
+  przygotowanie A, B i C dla L11.
+- E05 oznacza zakończenie procesu przez odpowiedź jako awarię po powtórce. Po takiej
+  obserwacji w RP05 dodałem kontrolę potwierdzającą na jeszcze jednym odizolowanym procesie.
+  Nie zmieniam werdyktu sędziego, przypadek niepowtarzalny wymaga przeglądu.
+  Przed oceną w L11 sterownik poczeka, jeśli sędzia będzie zajęty RP05.

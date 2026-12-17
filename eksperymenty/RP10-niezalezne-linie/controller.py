@@ -184,6 +184,13 @@ sha256sum --quiet -c rp10/L{self.z}/input/{name}.sha256""")
         self.record("answers-checked",phase=phase,n=sum(len(v) for v in index.values()),
                     generated=sum(v["tokens"] for v in stats),seconds=round(sum(v["elapsed"] for v in stats),2))
         self.transfer("judge",file,True,h)
+        prior=os.environ.get("ZK_JUDGE_PRIOR")
+        if phase=="base" and prior:
+            assert re.fullmatch(r"[a-z0-9_-]+",prior)
+            while self.remote("judge",f"if test -s {prior}.code; then echo done; elif test -s {prior}.pid && kill -0 $(cat {prior}.pid) 2>/dev/null; then echo busy; else echo done; fi")=="busy":
+                self.deadline()
+                self.record("waiting-for-judge",prior=prior)
+                time.sleep(20)
         self.job("judge","check"+phase,
                  f"python3 -B ten/mark.py {self.z} {phase} {h} --workers {self.workers}",
                  background=phase=="exam")

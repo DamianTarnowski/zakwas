@@ -114,7 +114,8 @@ def evaluate(tasks,items):
     scores=sprawdz.ocen_odpowiedzi(index,items)
     assert len(scores)==len(items)
     assert all(v["dobrze"]==(v["kategoria"]=="dobrze") for v in scores)
-    assert all(v["kategoria"]!="awaria" for v in scores),"inspect worker before resuming"
+    import confirm
+    confirm.check(sprawdz,index,scores,WORK/"rp10/worker-review.jsonl")
     return scores
 
 
