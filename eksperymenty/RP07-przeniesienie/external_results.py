@@ -3,6 +3,7 @@ from collections import Counter
 import json
 from pathlib import Path
 import random
+import hashlib
 from statistics import mean,stdev
 import argparse
 
@@ -10,7 +11,7 @@ def read(path):
     return [json.loads(row) for row in path.read_bytes().splitlines()]
 
 
-def aggregate(mode,source,baseline):
+def aggregate(mode,source,baseline,questions):
     # The published AZ01 binary helper casts outcomes to int, so for repeated students
     # keep the per-task fractional average until after pooling here.
     if mode=="rp06":
@@ -36,10 +37,23 @@ def aggregate(mode,source,baseline):
         assert baseline is not None
         rows+=[v|{"arm":"M0"} for v in read(baseline)]
     assert len(rows)==len(all_names)*n
-    keys=[v["id"] for v in rows if v["arm"]=="M0"]
-    assert len(keys)==len(set(keys))==n
+    assert all(v["verdict"] in {"pass","compile","wrong","timeout","runtime","exception","excluded","empty","invalid_task"} for v in rows)
+    first=[v["id"] for v in rows if v["arm"]=="M0"]
+    assert len(first)==len(set(first))==n
+    assert {(v["id"],v["arm"]) for v in rows}=={(k,a) for k in first for a in all_names}
+    invalid={v["id"] for v in rows if v["verdict"]=="invalid_task"}
+    assert all((v["id"] in invalid)==(v["verdict"]=="invalid_task") for v in rows)
     if mode=="rp06":
-        keys=[q["id"] for q in json.loads((source.parent/"questions.json").read_bytes())]
+        path=questions if questions is not None else (source.parent/"questions.json")
+        assert hashlib.sha256(path.read_bytes()).hexdigest()=="f09e36ff396a45751bca135c49e92b96c7781b2332538e465c29f4c4fb575005"
+        first=[q["id"] for q in json.loads(path.read_bytes())]
+        assert len(first)==len(set(first))==386
+    else:
+        assert not invalid
+    keys=[k for k in first if k not in invalid]
+    n=len(keys)
+    rows=[v for v in rows if v["id"] not in invalid]
+    assert len(rows)==n*len(all_names)
     assert set((v["id"],v["arm"]) for v in rows)=={(k,a) for k in keys for a in all_names}
     outcomes={a:{} for a in all_names}
     for v in rows:outcomes[v["arm"]][v["id"]]=int(v["verdict"]=="pass")
@@ -69,9 +83,10 @@ def aggregate(mode,source,baseline):
         result="unresolved"
         if min(delta)>0 and avg>=3 and avg>sd and lo>0:result="positive"
         if max(delta)<0 and avg<=-3 and -avg>sd and hi<0:result="negative"
+        if invalid:result="descriptive-only"
         contrasts[left+"-"+right]=dict(by_pool=delta,mean=avg,sd=sd,interval=[lo,hi],rule=result,
                     more_often=[[sum(x>0 for x in v),sum(x<0 for x in v)] for v in diff])
-    return dict(n=n,groups=summary,contrasts=contrasts)
+    return dict(n=n,invalid=sorted(invalid),groups=summary,contrasts=contrasts)
 
 
 if __name__=="__main__":
@@ -80,8 +95,9 @@ if __name__=="__main__":
     ap.add_argument("source",type=Path)
     ap.add_argument("out",type=Path)
     ap.add_argument("--baseline",type=Path)
+    ap.add_argument("--questions",type=Path)
     a=ap.parse_args()
-    res=aggregate(a.mode,a.source,a.baseline)
+    res=aggregate(a.mode,a.source,a.baseline,a.questions)
     a.out.write_text(json.dumps(res,indent=2)+"\n")
     for group,v in res["groups"].items():
         print(group,round(v["mean"],3),v["counts"],v["categories"])

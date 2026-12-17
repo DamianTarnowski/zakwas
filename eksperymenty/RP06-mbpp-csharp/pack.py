@@ -17,7 +17,10 @@ def main(folder,questions,out,names):
             meta=json.loads(path.with_suffix(".stat.json").read_bytes())
             assert set(r["id"] for r in rows)==keys and len(rows)==meta["n"]==386
             assert meta["arm"]==arm and meta["which"]=="mbpp" and not meta["resumed"] and meta["slots"]==16
-            assert bool(meta["adapters"])==(arm not in ("M0","3B"))
+            if arm in ("M0","3B"):assert not meta["adapters"]
+            else:
+                assert len(meta["adapters"])==1 and meta["adapters"][0]["scale"]==1.0
+                assert Path(meta["adapters"][0]["path"]).name==arm+".gguf"
             assert meta["n_generated"]==sum(r["generated"] for r in rows)
             assert meta["n_input"]==sum(r["input"] for r in rows)
             for row in rows:

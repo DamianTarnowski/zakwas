@@ -14,6 +14,8 @@ import score
 
 def main(series,required,workers):
     assert Path(".rp-owner").is_file() and 1<=workers<=6
+    assert hashlib.sha256(Path("score.py").read_bytes()).hexdigest()=="b529836f2d7f72bd7c3b56771754c3be676f68ed2413f67ec6c48ebe624b469f"
+    assert hashlib.sha256(Path("local_judge.py").read_bytes()).hexdigest()=="119bc47fae17eab3eed478680db178faa4ff4bab11c25ea52b21f031e1938849"
     assert Path("exam2.code").read_text().strip()=="0"
     assert hashlib.sha256(Path("questions.json").read_bytes()).hexdigest()=="a9378321a13e50b41ef0807a5d503e3bad69dc581b73374a14cd82850bbea53b"
     assert hashlib.sha256(Path("checks.json").read_bytes()).hexdigest()=="cb293320321af1b58064b4aca71642a2129990d19b31b0bcfe0b2e8bf03f1f99"

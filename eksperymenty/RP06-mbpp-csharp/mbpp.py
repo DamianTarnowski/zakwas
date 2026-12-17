@@ -37,7 +37,8 @@ def main():
         with generate.engine(arm,16,4) as (tok,lora):
             smi=subprocess.check_output(["nvidia-smi","--query-gpu=name,memory.used","--format=csv,noheader,nounits"],text=True)
             assert "RTX 5090" in smi and int(smi.strip().split(",")[-1])>=800
-            assert "offloaded 29/29 layers to GPU" in Path(f"evidence/{arm}.server.log").read_text(errors="replace")
+            layers=37 if arm=="3B" else 29
+            assert f"offloaded {layers}/{layers} layers to GPU" in Path(f"evidence/{arm}.server.log").read_text(errors="replace")
             generate.run(arm,"mbpp",tok,lora,16,4)
 
 

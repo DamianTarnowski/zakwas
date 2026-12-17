@@ -24,7 +24,7 @@ def pack(series,source,baseline,target):
             assert {r["id"]:r["prompt_hash"] for r in rows}==prompts
             assert len(rows)==stat["n"]==158 and not stat["resumed"]
             assert stat["slots"]==16 and stat["which"]=="exam" and stat["arm"]==name
-            assert len(stat["adapters"])==1 and stat["adapters"][0]["path"].endswith(name+".gguf")
+            assert len(stat["adapters"])==1 and Path(stat["adapters"][0]["path"]).name==name+".gguf" and stat["adapters"][0]["scale"]==1.0
             assert stat["n_generated"]==sum(r["generated"] for r in rows)
             for row in rows:
                 assert isinstance(row["text"],str) and len(row["text"])<65536 and 0<row["generated"]<=320

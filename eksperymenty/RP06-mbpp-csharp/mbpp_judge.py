@@ -12,7 +12,9 @@ import local_judge
 import score
 
 
-def main(mode,workers):
+def main(mode,workers,expected):
+    assert hashlib.sha256(Path("score.py").read_bytes()).hexdigest()=="b529836f2d7f72bd7c3b56771754c3be676f68ed2413f67ec6c48ebe624b469f"
+    assert hashlib.sha256(Path("local_judge.py").read_bytes()).hexdigest()=="119bc47fae17eab3eed478680db178faa4ff4bab11c25ea52b21f031e1938849"
     assert 1<=workers<=6 and Path(".rp-owner").is_file()
     root=Path("rp06")
     qs=root/"mbpp-questions.json"
@@ -24,9 +26,20 @@ def main(mode,workers):
     questions={q["id"]:q for q in samples}
     assert len(questions)==len(checks)==len(samples)==386 and set(questions)==set(checks)
     if mode=="preflight":
-        local_judge.validate(samples,checks,workers)
+        local_judge.validate([],checks,workers)
+        def signature(q):
+            return local_judge.evaluate(checks[q["id"]],q["signature"]+" { throw new System.NotSupportedException(); }",dry=True)
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            outcomes=list(pool.map(signature,samples))
+        assert all(v[0] in ("compiled","compile") for v in outcomes)
+        invalid={q["id"]:v[1] for q,v in zip(samples,outcomes) if v[0]!="compiled"}
+        (root/"invalid.json").write_text(json.dumps(invalid,indent=2)+"\n")
+        print("preflight",len(samples)-len(invalid),"compilable, invalid",invalid,flush=True)
         return
     assert Path("mpre.code").read_text().strip()=="0"
+    assert hashlib.sha256(Path("mbpp.jsonl.gz").read_bytes()).hexdigest()==expected
+    invalid=json.loads((root/"invalid.json").read_bytes())
+    assert set(invalid)<set(questions)
     with gzip.open("mbpp.jsonl.gz","rt",encoding="utf-8") as file:
         data=[json.loads(line) for line in file]
     assert len(data)==7720 and set((v["id"],v["arm"]) for v in data)=={(k,arm) for k in questions for arm in ALL}
@@ -41,6 +54,7 @@ def main(mode,workers):
             prev[item["key"]]=item["outcome"]
     for row in data:
         k=row["id"]
+        if k in invalid:continue
         key=score.key("mbpp",k,row["text"])
         keymap[row["arm"],k]=key
         if key not in prev:needed.setdefault(key,(questions[k],checks[k],row["text"]))
@@ -56,7 +70,9 @@ def main(mode,workers):
             out.write(json.dumps(dict(key=key,outcome=result))+"\n")
             out.flush()
             if count%100==0:print(count,"/",len(needed),round(time.monotonic()-start,1),"sec",flush=True)
+    assert all(prev[key]["id"]==k for (_,k),key in keymap.items())
     final=[prev[key]|dict(arm=arm) for (arm,k),key in keymap.items()]
+    final.extend(dict(arm=arm,id=k,verdict="invalid_task",detail=v,rename=None) for k,v in invalid.items() for arm in ALL)
     counts=Counter(r["verdict"] for r in final)
     assert len(final)==len(data)
     target=Path("evidence/mbpp-scores.jsonl")
@@ -69,5 +85,6 @@ if __name__=="__main__":
     ap=argparse.ArgumentParser()
     ap.add_argument("mode",choices=("preflight","run"))
     ap.add_argument("workers",type=int)
+    ap.add_argument("--expected")
     args=ap.parse_args()
-    main(args.mode,args.workers)
+    main(args.mode,args.workers,args.expected)
