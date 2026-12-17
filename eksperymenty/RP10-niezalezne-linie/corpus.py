@@ -37,8 +37,10 @@ import zadania_kod as generator
 def initialize(workers):
     assert (WORK/".rp-owner").read_text().strip()==OWNER
     assert 1<=workers<=8 and "--unshare-all" in sprawdz.BWRAP and "--clearenv" in sprawdz.BWRAP
-    call=sprawdz.uruchom
-    def bounded(jobs,**kwargs):return call(jobs,robotnikow=workers,**kwargs)
+    call=getattr(sprawdz.uruchom,"original",sprawdz.uruchom)
+    def bounded(jobs,robotnikow=None,limit=sprawdz.LIMIT_S):
+        return call(jobs,robotnikow=workers,limit=limit)
+    bounded.original=call
     sprawdz.uruchom=bounded
     for where in (DATA,RESULT,WORK/"rp10"):
         assert not where.is_symlink() and where.resolve()==where
@@ -108,8 +110,9 @@ def choose(prefix,seed,part,n,excluded):
     public=DATA/f"{prefix}.zadania.jsonl"
     if dest.exists():
         selected=rows(dest)
+        if len(selected)!=9*n or hx(selected)&excluded:raise LookupError(prefix)
         hh=validate(selected,n,expected)
-        assert not hh&excluded and hx(rows(public))==hh
+        assert hx(rows(public))==hh
         return selected
     tmp=WORK/"rp10"
     for count in (2*n, n+n//2,n,3*n,4*n):
@@ -211,6 +214,7 @@ def overlaps():
         assert all(digest(DATA/k)==v for k,v in info.items())
         sets=[hx(rows(DATA/f"L{line}-{x}.zadania.jsonl")) for x in "ABC"]
         assert len(set.union(*sets))==1350 and not set.union(*sets)&test
+        assert len({v["id"] for x in "ABC" for v in rows(DATA/f"L{line}-{x}.zadania.jsonl")})==1350
         allsets[line]=(set.union(*sets[:2]),set.union(*sets))
     report=["left,right,shared_AB,pct_AB,shared_ABC,pct_ABC"]
     for a,b in combinations(LINES,2):

@@ -20,7 +20,7 @@ def members(line):
         keep[root/f"evidence/{key}.stat.json"]=("stat",key)
         for f in ("adapters.safetensors","adapter_config.json"):
             keep[root/f"adaptery/data-z{line}/{model}/{f}"]=("weights" if f.endswith("safetensors") else "config",key)
-    for r in ([0,1,2,3] if line else [0]):
+    for r in ([0,"W",1,2,3] if line else [0]):
         keep[root/f"evidence/schedule-{r}.json"]=("data",str(r))
     for phase in (["base","mentor","exam"] if line else ["base","exam"]):
         for arm,part,rep in runs(line,phase):
@@ -82,7 +82,7 @@ def check(line,path,expected,dest):
             if kind=="config":
                 assert json.loads(raw)==dict(fine_tune_type="lora",num_layers=28,lora_parameters=dict(rank=8,scale=20.,dropout=0.))
             elif kind=="stat":stats[key]=json.loads(raw)
-            elif "schedule-" in f.name:plans[int(key)]=(hashlib.sha256(raw).hexdigest(),json.loads(raw))
+            elif "schedule-" in f.name:plans[key]=(hashlib.sha256(raw).hexdigest(),json.loads(raw))
             elif f.name.endswith(".code"):assert raw.strip()==b"0"
             else:info[f.name]=hashlib.sha256(raw).hexdigest()
     assert not keep and set(hashed)==set(stats) and len(stats)==(11 if line else 1)
@@ -91,7 +91,7 @@ def check(line,path,expected,dest):
         if arm=="M0":continue
         key=f"{tag(arm,r)}-z{line}"
         v=stats[key]
-        h,plan=plans[r]
+        h,plan=plans["W" if arm=="W" else str(r)]
         sched=plan["groups"][arm]
         assert v["weights_sha256"]==hashed[key] and v["plan_sha256"]==h
         assert v["seed"]==plan["seed"]==(line if r==0 else line*100+r)
@@ -104,7 +104,7 @@ def check(line,path,expected,dest):
                             target=sched.get("target"),fallback=sched.get("fallback",False))
     if line:
         for r in (1,2,3):
-            g=plans[r][1]["groups"]
+            g=plans[str(r)][1]["groups"]
             assert g["U0"]["actual"]==g["U1"]["actual"]==g["U0"]["target"]==g["U1"]["target"]
             assert g["U0"]["pad"]==g["U1"]["pad"]
             assert g["D"]["target"]==[2*v for v in g["U0"]["actual"]]

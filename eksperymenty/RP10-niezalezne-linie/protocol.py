@@ -75,11 +75,12 @@ def read_batch(path,line,phase):
 
 def verify_bundle(path,line,name):
     allowed={"questions":{"A.jsonl","B.jsonl","test.jsonl","blocked.txt","reserved.txt"},
-             "first":{"G1.train.jsonl","U0.train.jsonl","D.train.jsonl","W.train.jsonl"},
-             "second":{"U1.train.jsonl"}}[name].copy()
+             "first":{"G1.train.jsonl"},
+             "second":{"U0.train.jsonl","U1.train.jsonl","W.train.jsonl","D.train.jsonl"},
+             "examquestions":{"test.jsonl"}}[name].copy()
     if line==0:
         if name=="questions":allowed.remove("B.jsonl")
-        if name=="first":allowed={"G1.train.jsonl"}
+    elif name=="questions":allowed.remove("test.jsonl")
     manifest=name+".sha256"
     root=f"rp10/L{line}/input/"
     seen={}
@@ -103,7 +104,7 @@ def verify_bundle(path,line,name):
             if f.endswith(".jsonl"):
                 for row in map(json.loads,raw.splitlines()):
                     fields={"id","sygnatura","opis","szablon"}
-                    if name=="questions":fields.add("skrot")
+                    if name in ("questions","examquestions"):fields.add("skrot")
                     else:fields.add("odpowiedz")
                     if f.endswith("/test.jsonl"):fields.add("part")
                     assert set(row)==fields

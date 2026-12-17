@@ -99,6 +99,8 @@ def main(line,phase):
     (root/"raw").mkdir(exist_ok=True,parents=True)
     (root/"evidence").mkdir(exist_ok=True)
     subprocess.run(["sha256sum","--quiet","-c",str(root/"input/questions.sha256")],check=True)
+    if line and phase=="exam":
+        subprocess.run(["sha256sum","--quiet","-c",str(root/"input/examquestions.sha256")],check=True)
     stats=[]
     data=[]
     for arm,part,rep in runs(line,phase):

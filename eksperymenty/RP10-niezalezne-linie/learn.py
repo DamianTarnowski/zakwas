@@ -25,7 +25,7 @@ BATCH=8
 
 def reader(arm,line):
     folder=Path(f"rp10/L{line}/input")
-    names=["questions","first"]+(["second"] if arm=="U1" else [])
+    names=["questions","first"]+(["second"] if arm!="G1" else [])
     for name in names:
         subprocess.run(["sha256sum","--quiet","-c",str(folder/(name+".sha256"))],check=True)
     tests=set((folder/"blocked.txt").read_text(encoding="utf-8").splitlines())
@@ -77,7 +77,8 @@ def allocate(arm,size,seed,samples,target):
 
 
 def schedule(line,rep,arms,root):
-    file=root/"evidence"/f"schedule-{rep}.json"
+    label="W" if arms==["W"] else str(rep)
+    file=root/"evidence"/f"schedule-{label}.json"
     if file.exists():
         p=json.loads(file.read_bytes())
         assert p["z"]==line and p["rep"]==rep and set(p["groups"])==set(arms)
@@ -119,10 +120,10 @@ def fit(line,phase):
     out.mkdir(exist_ok=True,parents=True)
     train.TOP,train.OUT=root,out
     first=phase=="first"
-    groups=(["G1","W"] if line else ["G1"]) if first else list(STUDENTS)
-    plans={r:schedule(line,r,groups,root) for r in ([0] if first else ROUNDS)}
+    roster=[(0,["G1"])] if first else [(0,["W"])]+[(r,list(STUDENTS)) for r in ROUNDS]
+    plans=[(rep,groups,schedule(line,rep,groups,root)) for rep,groups in roster]
     model,wrappers=train.load_base()
-    for rep,file in plans.items():
+    for rep,groups,file in plans:
         plan=json.loads(file.read_bytes())
         assert plan["seed"]==(line if not rep else 100*line+rep)
         order=groups if first else list(np.random.default_rng(20261217+plan["seed"]).permutation(groups))

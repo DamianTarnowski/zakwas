@@ -121,3 +121,10 @@ bliższy E05.
   między liniami. Ziarna treningu zgodne ze zleceniem. Uwagi sprzeczne z rozstrzygnięciem
   zlecenia odrzucone (minimum sześć linii, osobne kryteria części testu, dopisek o małym
   efekcie dodatnim).
+
+- 17.12, 01:51. Transfer techniczny powtórzony poprawnie. 90 zadań dymnych E03 oraz
+  16 identyfikatorów i poleceń E05. Sumy zgadzają się na wszystkich trzech maszynach.
+  Po kolejnej kontroli z Gemini 4 Neon Extra oddzieliłem w produkcji przesyłanie materiału
+  dla wariantu W do czasu zakończenia prób G1 na B. Polecenia testowe trafią na GPU dopiero
+  po treningach. Wzmocniono także kontrole ID i bezpieczne wznowienie przygotowania testu.
+  Warunki porównań, przypadki, decyzje i budżety są niezmienione.

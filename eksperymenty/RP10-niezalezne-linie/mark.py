@@ -80,6 +80,7 @@ def prepare(line):
             assert not corpus.hx(public)&hashes
             assert not {v["szablon"] for v in tasks}&set(values["reserved.txt"].splitlines())
         values[part+".jsonl"]=to_json(public)
+    if line:bundle(line,"examquestions",{"test.jsonl":values.pop("test.jsonl")})
     bundle(line,"questions",values)
 
 
@@ -137,6 +138,7 @@ def make_training(tasks,selections):
 
 def verify_train(line,examples):
     root=DATA if line else BASE/"dane/e05"
+    assert len({v["id"] for v in examples})==len(examples)
     assert len(examples)>= (90 if line else 16)
     assert len({dane_kod.skrot_zadania(v["sygnatura"],v["opis"]) for v in examples})==len(examples)
     dane_kod.kontrola_przecieku(examples,root/"test.skroty.txt",root/"test.szablony-nowe.txt")
@@ -162,15 +164,16 @@ def teachers(line,phase,sha):
                 selected.setdefault(v["id"],sprawdz.wytnij_kod(t))
         label="G1" if part=="A" else "U0" if arm=="M0" else "U1"
         pack[label]=make_training(tasks,selected)
-        if part=="B" and arm=="M0":
+        if part=="B" and arm=="G1":
             pack["W"]=make_training(tasks,{q["id"]:q["wzorzec_kod"] for q in tasks})
     if phase=="base" and line:
         pack["D"]=pack["G1"]+pack["U0"]
     for k,v in pack.items():
         verify_train(line,v)
         store(dest/f"{k}.train.jsonl",to_json(v))
+    names=["G1"] if phase=="base" else ["U0","U1","D","W"]
     bundle(line,"first" if phase=="base" else "second",
-           {f"{k}.train.jsonl":to_json(v) for k,v in pack.items()})
+           {f"{k}.train.jsonl":(dest/f"{k}.train.jsonl").read_text() for k in names})
 
 
 def students(line,sha):
