@@ -23,7 +23,7 @@ TEST_ZNANE_NA_KOM = 40   # 360 zadań
 TEST_NOWE_NA_KOM = 20    # 180 zadań
 PULA_NA_KOM = 50         # 450 zadań na linię
 LINIE = [31, 32, 33]
-NADMIAR_PROC = 60
+NADMIAR_PROC = 120
 ROBOTNIKOW = 6
 
 MALE_SZABLONY = {
@@ -126,17 +126,7 @@ def main():
     hist_pliki = zbierz_wzorce_wzorcowe(root)
     print(f"Plików historycznych do wykluczenia przy teście: {len(hist_pliki)}", flush=True)
 
-    # 1. Nowy test wewnętrzny GM01 (rozłączny ze wszystkimi plikami E03, E03a, E04, E05)
-    t_znane_raw = tmp_dir / "test-znane.raw.jsonl"
-    t_nowe_raw = tmp_dir / "test-nowe.raw.jsonl"
-    gen_zadania(kod_dir, TEST_ZNANE_ZIARNO, TEST_ZNANE_NA_KOM, "test-znane", t_znane_raw, hist_pliki)
-    gen_zadania(kod_dir, TEST_NOWE_ZIARNO, TEST_NOWE_NA_KOM, "test-nowe", t_nowe_raw, hist_pliki)
-    policz_wzorce(kod_dir, t_znane_raw, TEST_ZNANE_NA_KOM, work_out / "test-znane.wzorce.jsonl", work_out / "test-znane.zadania.jsonl")
-    policz_wzorce(kod_dir, t_nowe_raw, TEST_NOWE_NA_KOM, work_out / "test-nowe.wzorce.jsonl", work_out / "test-nowe.zadania.jsonl")
-
-    # 2. Lista wykluczeń dla 3 pul treningowych:
-    #    - bezwzględnie wszystkie testy (GM01 raw + E03 + E05)
-    #    - dla szablonów spoza MALE także wszystkie dawne pule E03/E03a/E04/E05
+    # 1. Lista historycznych zadań spoza małych szablonów + wszystkie dawne testy (jak w E05 i RP10)
     dawne_duze = tmp_dir / "dawne-duze.jsonl"
     n_duze = 0
     with open(dawne_duze, "w", encoding="utf-8", newline="\n") as f:
@@ -147,12 +137,30 @@ def main():
                     n_duze += 1
     print(f"Wykluczonych dawnych zadań spoza małych szablonów: {n_duze}", flush=True)
 
+    hist_testy_pliki = [p for p in hist_pliki if "test-" in p.name]
+
+    # 2. Nowy test wewnętrzny GM01:
+    #    - najpierw próbujemy wykluczyć WSZYSTKIE historyczne zadania (włącznie z pulami w małych szablonach);
+    #    - jeśli któryś z 8 małych szablonów jest wyczerpany po E03-E05 (jak w RP10), dopuszczamy powtórzenie
+    #      dawnych pul treningowych wyłącznie w 8 małych szablonach, ZAWSZE wykluczając wszystkie dawne testy!
+    t_znane_raw = tmp_dir / "test-znane.raw.jsonl"
+    t_nowe_raw = tmp_dir / "test-nowe.raw.jsonl"
+    gen_zadania(kod_dir, TEST_NOWE_ZIARNO, TEST_NOWE_NA_KOM, "test-nowe", t_nowe_raw, hist_pliki)
+    policz_wzorce(kod_dir, t_nowe_raw, TEST_NOWE_NA_KOM, work_out / "test-nowe.wzorce.jsonl", work_out / "test-nowe.zadania.jsonl")
+
+    test_uzywa_malych_z_pul = False
+    try:
+        gen_zadania(kod_dir, TEST_ZNANE_ZIARNO, TEST_ZNANE_NA_KOM, "test-znane", t_znane_raw, hist_pliki)
+        policz_wzorce(kod_dir, t_znane_raw, TEST_ZNANE_NA_KOM, work_out / "test-znane.wzorce.jsonl", work_out / "test-znane.zadania.jsonl")
+    except subprocess.CalledProcessError:
+        print("UWAGA: pełne wykluczenie małych szablonów wyczerpało zapas dla test-znane; używam reguły RP10 (wykluczone wszystkie dawne testy + wszystkie duże szablony).", flush=True)
+        test_uzywa_malych_z_pul = True
+        gen_zadania(kod_dir, TEST_ZNANE_ZIARNO, TEST_ZNANE_NA_KOM, "test-znane", t_znane_raw, [dawne_duze] + hist_testy_pliki)
+        policz_wzorce(kod_dir, t_znane_raw, TEST_ZNANE_NA_KOM, work_out / "test-znane.wzorce.jsonl", work_out / "test-znane.zadania.jsonl")
+
     wyklucz_pule = [
         dawne_duze,
-        root / "dane" / "e03" / "test-znane.wzorce.jsonl",
-        root / "dane" / "e03" / "test-nowe.wzorce.jsonl",
-        root / "dane" / "e05" / "test-znane.wzorce.jsonl",
-        root / "dane" / "e05" / "test-nowe.wzorce.jsonl",
+        *hist_testy_pliki,
         t_znane_raw,
         t_nowe_raw,
     ]
@@ -197,13 +205,20 @@ def main():
             if "test-" in p.name:
                 hist_testy.add(z["skrot"])
 
-    assert not (skroty_test & hist_wszystkie), "TEST GM01 pokrywa się z historycznym zadaniem!"
+    assert not (skroty_test & hist_testy), "TEST GM01 pokrywa się z dawnym testem!"
+    for z in znane + nowe:
+        if z["szablon"] not in MALE_SZABLONY:
+            assert z["skrot"] not in hist_wszystkie, f"TEST GM01 powtarza duże zadanie historyczne: {z['id']}"
+    assert not ({z["skrot"] for z in nowe} & hist_wszystkie), "TEST-NOWE GM01 pokrywa się z zadaniem historycznym!"
 
     pule_skroty = {}
     raport = {
         "test_znane": len(znane),
         "test_nowe": len(nowe),
-        "test_vs_historia": len(skroty_test & hist_wszystkie),
+        "test_vs_dawne_testy": len(skroty_test & hist_testy),
+        "test_nowe_vs_historia": len({z["skrot"] for z in nowe} & hist_wszystkie),
+        "test_znane_vs_dawne_pule_w_malych": len({z["skrot"] for z in znane} & hist_wszystkie),
+        "test_regula_rp10_male": test_uzywa_malych_z_pul,
         "linie": {},
         "przeciecia_par_linii": {},
     }
