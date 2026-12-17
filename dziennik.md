@@ -293,3 +293,9 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   [−0,43; +1,85], „efekt co najmniej 3 punktów wykluczony”. Odstępstwo: o 4:35 Codex pokazał Damianowi na jego pytanie wyniki
   pierwszych czterech linii, już po zapisaniu celu dziesięciu. Hipoteza 9 (styl) sprawdzona `styl-prowadzacego.py`: 10 z 10
   linii na znanych i na zarezerwowanych. Raport Codexa i scalenie gałęzi: po jego zakończeniu.
+- 17.12.2026 — **RP11 Codexa (wybór rozwiązań, hipoteza 8), komplet dziesięciu linii, werdykty gotowe 7:51**, przeliczone
+  `eksperymenty/RP11-wybor-rozwiazan/kontrola-prowadzacego.py` (reguły z RP10; program napisany po powstaniu pliku, przed
+  otwarciem). 48 600 werdyktów zgodnych z surowymi ocenami, 133 sumy plików zgodne, wybory N, O, L odtworzone z zapisanych
+  NLL dla wszystkich 3573 zadań. N − O: całość +0,55 [−1,46; +2,56], „efekt co najmniej 3 punktów wykluczony”; znane +1,04
+  i zarezerwowane −0,43, „nie rozstrzygnięto”. N − L: −0,23 [−1,86; +1,39], „efekt co najmniej 3 punktów wykluczony”.
+  Hipoteza 8 niepotwierdzona. Raport Codexa i scalenie gałęzi: po jego zakończeniu.

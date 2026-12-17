@@ -122,6 +122,15 @@ Stan na 17.12.2026.
     Ten sam szkielet kodu co własny nauczyciel G1: 50,9% zadań znanych i 52,4% zarezerwowanych, co nauczyciel z innej
     linii: 33,6% i 41,6%. Różnica dodatnia w 10 z 10 linii w obu częściach. U ucznia modelu wyjściowego, który G1
     nigdy nie widział, różnicy nie ma (+0,2 i −1,7).
+23. **Spośród poprawnych prób tego samego nauczyciela nie opłaca się wybierać tych najbardziej naturalnych dla modelu
+    wyjściowego.** (zmierzone, RP11, dziesięć linii, po trzy treningi; wykonał Codex, przeliczone niezależnie) Uczeń na
+    próbach najłatwiejszych do przewidzenia 79,5%, na najtrudniejszych 78,9%, na losowych 79,7%. Najłatwiejsze wobec
+    najtrudniejszych +0,55 [−1,46; +2,56], wobec losowych −0,23 [−1,86; +1,39]: efekt co najmniej 3 punktów wykluczony
+    w obu porównaniach. Na zarezerwowanych, gdzie efektu spodziewaliśmy się najbardziej, −0,43 [−3,48; +2,62], nie
+    rozstrzygnięto. Uczniowie przejęli przy tym różny zapis: klamrę w wierszu metody stawia 0,5% odpowiedzi w pierwszej
+    grupie i 39,6% w drugiej (znalezione po obejrzeniu wyników), czyli zmienił się wygląd kodu, a nie trafność.
+    Ograniczenie: wybór był z najwyżej czterech prób jednego nauczyciela, więc różnica między zestawami jest niewielka
+    (średni NLL 0,075 i 0,135) i w dużej części dotyczy zapisu. O różnicach między nauczycielami to nie rozstrzyga.
 
 ## Hipotezy
 
@@ -156,6 +165,8 @@ Stan na 17.12.2026.
    uczniów różniących się średnio o 2,7 punktu (+4,8, +3,0, +0,3). Proste cechy kodu tego nie tłumaczą, a nauczyciele
    uczyli się na różnych zadaniach. Do sprawdzenia: ten sam nauczyciel i te same zadania, wybór poprawnej próby
    najbardziej albo najmniej naturalnej dla modelu wyjściowego (`zlecenia/2026-12-17-codex-wybor-rozwiazan.md`).
+   **Sprawdzone w RP11 i niepotwierdzone** dla naturalności mierzonej w ten sposób (punkt 23 w „Co wiemy”). Skąd wzięła
+   się różnica 2,7 punktu w RP05, dalej nie wiemy; przy trzech liniach mógł to być przypadek.
 9. **Nawyki pisania kodu przechodzą z nauczyciela na ucznia przez kolejne pokolenia, choć każdy uczeń zaczyna od
    modelu wyjściowego.** (z opinii Gemini po RP05, przeliczone) W RP05 uczniowie ze wspólnym „dziadkiem” piszą ten sam
    szkielet kodu w 40% zadań znanych i 37% nowych, a bez niego w 25–27%. **Zapisane 17.12.2026 przed otwarciem wyników
