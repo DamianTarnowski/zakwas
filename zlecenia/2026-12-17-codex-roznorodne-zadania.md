@@ -162,3 +162,34 @@ gdzie karty nie podają szczegółów.
 - 13:00:37–13:01:11. Trzeci przydział `pvd05aw7m2lft9`, 24 vCPU.
   Na innym profilu dwa razy brak DNS dla rejestru obrazu. Usunięcie
   potwierdzone przed dalszym szukaniem karty. Brak danych na tym hoście.
+
+- 13:07. Odczyt różnych źródeł dostępności Runpod dał różne informacje
+  dla 13.2. Próba dopasowania odrzucona z powodu wyczerpanej dostępności,
+  żadnej maszyny, brak opłaty. Sprawdzam dalej tylko Community.
+- 13:17:38–13:18:07. Przydział `awpmjqcmrn4y4r`, 28 vCPU i 124 GB.
+  Powtórzył się błąd DNS rejestru obrazu. Usunięcie potwierdzone.
+- 13:20:47. Start `7au6dvy42oszyu`, jedna RTX 5090 32 GB, 28 vCPU, 125 GB,
+  bez trwałych woluminów. 0,69 USD/h, 60 GB tymczasowe. Saldo 9,1603444784 USD
+  po czterech nieudanych startach. Stop przy tworzeniu na 23:30 czasu polskiego.
+  Weryfikacja tożsamości i pamięci, próba obliczeń PyTorch, uruchomienie SSH
+  i sprawdzenie paczki. Po udanej kontroli wysłane same publiczne pytania.
+  Dalsza prognoza tylko na podstawie czasów. Stan źródeł `82ea774`.
+
+- 13:21–13:23. Obraz PyTorch 2.8.0+cu128. Wagi 1,5B oraz 14B,
+  tokenizer i narzędzia zgodne z zadanymi sumami. Zawartość ustawień jak w RP10.
+  Q14 używa 64 równoległych stanowisk z kontekstem 1280, sprawdzonym
+  tokenizerem z GGUF, 49/49 warstw na karcie. M0 i uczniowie mają po 2048.
+  Przed wysłaniem zadań porównałem ze sobą SHA-256 paczki pytań na obu maszynach.
+- 13:23:08. Start pierwszej serii Q14. Wagi 90 uczniów RP10 przesyłam partiami
+  równolegle. Pierwsze 500 odpowiedzi Q14 zajęło 47,64 s po wczytaniu modelu.
+- 13:24:14. Błąd odbioru pierwszej partii na R620. Funkcja zapisująca spakowała
+  drugi raz odebrane bajty gzip. Zatrzymanie na niezgodności sumy, jeszcze przed
+  oceną. Potwierdziłem, że po jednokrotnym rozpakowaniu kopia ma dokładnie
+  zawartość oryginalnego archiwum. Po usunięciu tej kopii poprawiono zapis
+  i wgrano na R620 paczkę o SHA-256
+  `1493fe7a870c979a4002fb5f8e262cc1d3b631812f4bc964393cb7222bb7f80a`.
+- 13:24:46–13:25:56. Wznowienie odbioru z oryginalnego pliku i ponowne
+  sprawdzenie hashy. Bez powtórki generowania. Na 500 odpowiedzi zaakceptowano
+  446. Kontroler transferu starych wag pozostał przy tym zadaniu, a odbiór
+  kontynuuje sesja sterująca od partii 2. Skrypty pracują w rozdzielnych
+  katalogach wejścia i wyjścia. Kolejność bramek i kryteria bez zmian.

@@ -47,7 +47,12 @@ def ingest(job,checksum):
     obj = load(src)
     verify_answers(job,obj,expected(job))
     dest = home / "answers.json.gz"
-    store(dest,src.read_bytes())
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    if not dest.exists():
+        part = dest.with_suffix(".transfer")
+        shutil.copyfile(src,part)
+        assert sha(part)==checksum
+        part.replace(dest)
     assert sha(dest) == checksum
     store(home/"generated.json",dict(stats=obj["stats"],sha256=checksum))
     print("checked",job,len(obj["answers"]),checksum,flush=True)
