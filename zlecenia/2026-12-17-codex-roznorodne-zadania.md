@@ -319,3 +319,27 @@ Plik `runs/e07/forecast.json` został zapisany przed tą decyzją.
   w tym zapisie. Zweryfikowałem wyniki drugi raz, licząc odrębnie dla każdego
   zadania pierwszą akceptację zamiast wypełniania zbioru zaliczeń. Bez dodatkowych
   rozwiązań czy zmian danych uczniów.
+
+- 17:56:43–19:24:07. L28–30 ukończone. Na B liczby przyjętych przykładów
+  odpowiednio 395/398, 386/381 i 390/402 dla M0/G1. Potwierdzono ponownie
+  pochodzenie materiału każdej z 10 linii. Odebrano 33 nowe adaptery i 43 314
+  odpowiedzi uczniów. W komplecie 110 treningów E07. Wszystkie 30 par z równą
+  liczbą tokenów i wszystkie dłuższe treningi z dokładnie dwukrotnym budżetem.
+- 19:24:07–19:45:40. Ukończono ostatnie egzaminy L18–20 z RP10, 22 986
+  odpowiedzi. E07 i egzaminy starszych modeli gotowe. Rozpoczynam E09
+  po odbiorze wszystkich wyników generowania E07. Ostatnie oceny starszych
+  uczniów ukończone o 19:45:45.
+- 19:45:40. Start E09 na tej samej karcie. M i K w każdym kroku dostają
+  te same 6 przykładów pochodzących od G1 i po 2 przykłady od M0.
+  W L11 oba warianty i trzy powtórzenia zakończyły trening bez błędu.
+- 19:46–19:54. [Wynik E07](../eksperymenty/E07-roznorodne-zadania/wyniki.md)
+  i [sumy wykonawcy](../eksperymenty/E07-roznorodne-zadania/sumy.txt).
+  Z 207 018 decyzji odtworzyłem wyniki najpierw z bezpośrednio pogrupowanych
+  ocen pytań głównych, potem pełną tabelę z surowych danych i 88 niezależnych
+  sprawdzeń wartości liczbowych. Trzy główne efekty wielkości co najmniej
+  3 p.p. wykluczone w badanym układzie. Oddzielny rachunek potwierdził
+  ten wniosek także przy niekorzystnym rozstrzygnięciu limitów wykonania.
+  Pierwszy zapis sum katalogów jest roboczy w katalogu tymczasowym do porównania
+  na koniec z wersją trwałą. Nazwa pliku z dużą literą nie przeszła kontroli
+  nazwy po stronie sterownika. Kopię pobrano z odrębną nazwą po sprawdzeniu
+  hashy, żeby na Windows nie pomylić list `E07` i `e07`. Bez zmian w danych.

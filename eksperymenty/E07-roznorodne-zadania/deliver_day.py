@@ -142,18 +142,20 @@ def mixture(lines):
     store(NINE/"material.json",output)
 
 
-def manifest(root):
+def manifest(root,preview=False):
     listing = []
     for p in sorted(root.rglob("*")):
         if p.name.startswith(".") or p==root/"sumy.txt" or not p.is_file():
             continue
         assert p.resolve()==p and not p.name.endswith(".part")
         listing.append(f"{sha(p)}  {p.relative_to(root).as_posix()}\n")
-    store(root/"sumy.txt","".join(listing))
-    print("verified",root.name,len(listing),sha(root/"sumy.txt"),flush=True)
+    # The final manifest closes an output to further writes. A working snapshot is kept in tmp.
+    path = OUT/(root.name+"-preview.txt") if preview else root/"sumy.txt"
+    store(path,"".join(listing))
+    print("verified",root.name,len(listing),sha(path),flush=True)
 
 
-def deliver(experiment,mode):
+def deliver(experiment,mode,preview=False):
     lines = target()
     base = {7:SEVEN,9:NINE,8:EIGHT}[experiment]
     assert (base/".owner").read_text().strip()==OWNER
@@ -242,14 +244,15 @@ def deliver(experiment,mode):
     if sorting:
         store(base/"sorting.json",sorted(sorting))
     print("sealed verdicts",experiment,total,sha(base/"werdykty.csv"),flush=True)
-    manifest(base)
+    manifest(base,preview)
     if experiment==7:
-        manifest(DATA)
+        manifest(DATA,preview)
 
 
 if __name__=="__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("experiment",type=int,choices=(7,9,8))
     ap.add_argument("--mode",choices=("full","four","none"),default="full")
+    ap.add_argument("--preview",action="store_true",help="Save the checksum manifest separately until all GPU stages finish")
     args = ap.parse_args()
-    deliver(args.experiment,args.mode)
+    deliver(args.experiment,args.mode,args.preview)
