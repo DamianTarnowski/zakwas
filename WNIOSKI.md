@@ -134,7 +134,7 @@ Stan na 17.12.2026.
 24. **Zysk z samouczenia nie przenosi się na cudzy egzamin.** (zmierzone, RP01 z poprawionym sędzią z RP08, przeliczone
     z surowych ocen) Na 158 publicznych zadaniach HumanEval w C# model wyjściowy ma 55,1%, uczeń modelu wyjściowego
     57,4%, uczeń ulepszonego nauczyciela 56,8%, jedna długa runda 58,0%. Na naszym teście ci sami uczniowie E05 zyskują
-    ponad 18 punktów. Gdy metoda w poleceniu nazywa się `Solve`, tak jak w treningu, uczniowie wypadają nawet słabiej od
+    od 17 do 23 punktów. Gdy metoda w poleceniu nazywa się `Solve`, tak jak w treningu, uczniowie wypadają nawet słabiej od
     modelu wyjściowego (53,8% i 56,8% wobec 58,9%). Samouczenie uczy więc głównie naszych rodzajów zadań. Ograniczenia:
     modele z trzech pul E05, jeden egzamin, który model mógł znać wcześniej, poprawka sędziego zrobiona po wynikach.
 25. **Trening na rozwiązaniach wzorcowych szkodzi poza znanymi rodzajami zadań.** (zmierzone, RP01, RP03, RP05, RP10)
