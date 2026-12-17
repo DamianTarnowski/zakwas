@@ -237,9 +237,6 @@ Stan na 17.12.2026.
 
 ## Zasady pracy
 
-0. **Na Macu długie polecenia wymagają mniejszych porcji generowania.** (E10) Pamięć GPU rośnie z długością poleceń i wielkością
-   porcji; przy poleceniach około 600 tokenów porcja 64 kończy się błędem, 16 przechodzi. Szczyt pamięci w pliku statystyk
-   (2,5–3 GB) tego nie pokazuje. Przed przebiegiem z dłuższymi poleceniami zrobić minutową próbę na najdłuższej porcji.
 1. **Zanim zbadamy samouczenie, sprawdzamy, czy model w ogóle uczy się z dobrych danych.**
    Najpierw górna granica (trening na rozwiązaniach wzorcowych) na zadaniach spoza testu. Jeśli ona
    nie daje wyraźnego przyrostu, wada jest w treningu albo w zadaniach i żaden wynik o samouczeniu
@@ -325,6 +322,9 @@ Stan na 17.12.2026.
 23. **Zgodne wyniki z trzech ziaren mogą być przypadkiem, gdy każde ziarno to jeden trening.** W E05 trzy różnice
     +5,2, +5,7, +7,4 miały odchylenie 1,2, mniejsze niż szum samego treningu (2,8, zmierzony dopiero w E06). Rozrzut
     mniejszy od znanego szumu pomiaru to ostrzeżenie, a nie dowód pewności. Wynik ogłaszamy po powtórzeniu treningów.
+24. **Na Macu długie polecenia wymagają mniejszych porcji generowania.** (E10) Pamięć GPU rośnie z długością poleceń i wielkością
+    porcji; przy poleceniach kilkuset tokenów porcja 64 kończy się błędem, 16 przechodzi. Szczyt pamięci w pliku statystyk
+    (2,5–3 GB) tego nie pokazuje. Przed przebiegiem z dłuższymi poleceniami zrobić minutową próbę na najdłuższej porcji.
 
 ## Na tle literatury
 
