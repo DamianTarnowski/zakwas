@@ -61,6 +61,9 @@ static class Sedzia
     static readonly Dictionary<string, Type> Typy = new()
     {
         ["int"] = typeof(int), ["long"] = typeof(long), ["bool"] = typeof(bool), ["string"] = typeof(string), ["int[]"] = typeof(int[]),
+        // Od E07. Wyniki tych typów zapisujemy jako JSON; zapis pięciu typów wyżej się nie zmienił.
+        ["double"] = typeof(double), ["long[]"] = typeof(long[]), ["double[]"] = typeof(double[]), ["bool[]"] = typeof(bool[]),
+        ["string[]"] = typeof(string[]), ["int[][]"] = typeof(int[][]), ["string[][]"] = typeof(string[][]),
     };
 
     static readonly HashSet<string> TypySystem =
@@ -81,6 +84,12 @@ static class Sedzia
         "System.Collections.Generic", "System.Collections", "System.Text", "System.Globalization",
         "System.Text.RegularExpressions", "System.Numerics",
     ];
+
+    static readonly JsonSerializerOptions Zapis = new()
+    {
+        Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+        NumberHandling = System.Text.Json.Serialization.JsonNumberHandling.AllowNamedFloatingPointLiterals,
+    };
 
     static int licznik;
 
@@ -158,6 +167,13 @@ static class Sedzia
         "bool" => e.GetBoolean(),
         "string" => e.GetString(),
         "int[]" => e.EnumerateArray().Select(x => x.GetInt32()).ToArray(),
+        "double" => e.GetDouble(),
+        "long[]" => e.EnumerateArray().Select(x => x.GetInt64()).ToArray(),
+        "double[]" => e.EnumerateArray().Select(x => x.GetDouble()).ToArray(),
+        "bool[]" => e.EnumerateArray().Select(x => x.GetBoolean()).ToArray(),
+        "string[]" => e.EnumerateArray().Select(x => x.GetString()).ToArray(),
+        "int[][]" => e.EnumerateArray().Select(w => w.EnumerateArray().Select(x => x.GetInt32()).ToArray()).ToArray(),
+        "string[][]" => e.EnumerateArray().Select(w => w.EnumerateArray().Select(x => x.GetString()).ToArray()).ToArray(),
         _ => throw new ArgumentException("nieznany typ parametru: " + typ),
     };
 
@@ -170,6 +186,8 @@ static class Sedzia
             string t => "=" + t,
             bool b => b ? "=true" : "=false",
             int[] t => "=[" + string.Join(",", t.Select(x => x.ToString(CultureInfo.InvariantCulture))) + "]",
+            double d => "=" + d.ToString("R", CultureInfo.InvariantCulture),
+            long[] or double[] or bool[] or string[] or int[][] or string[][] => "=" + JsonSerializer.Serialize(o, o.GetType(), Zapis),
             IFormattable f => "=" + f.ToString(null, CultureInfo.InvariantCulture),
             _ => "=" + o,
         };

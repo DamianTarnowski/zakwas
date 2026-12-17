@@ -84,7 +84,8 @@ Prace Codexa z nocy 16/17.12.2026 (Azure i wynajęta RTX 5090), scalone po przej
 
 Najważniejszy wniosek z tych prac: samouczenie na 27 szablonach poprawia model głównie w tych rodzajach zadań (17–23
 punkty u uczniów E05), a na cudzych egzaminach zostaje z tego od zera do kilku punktów (punkt 24 w `WNIOSKI.md`).
-Następny krok to dużo bardziej różnorodne zadania, sprawdzane od razu także na cudzym teście.
+Następny krok to dużo bardziej różnorodne zadania, sprawdzane od razu także na cudzym teście: karty E07, E08 i E09
+czekają na przebieg (`zlecenia/2026-12-17-codex-roznorodne-zadania.md`).
 
 - Karty: `eksperymenty/E00-rozruch`, `E00b-rozumowanie`, `E00c-krzywa`, `E02-sprawdzalne-kroki`,
   `E03-pisanie-kodu`, `E03a-tempo-uczenia`, `E03b-szersze-testy`, `E04-uczen-nauczyciel-kod`,

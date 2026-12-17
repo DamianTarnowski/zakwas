@@ -151,6 +151,11 @@ Stan na 17.12.2026.
     przeliczone) Uczeń nauczyciela po dwóch rundach wobec ucznia nauczyciela po jednej: +3,62. Z tego +2,70 daje samo
     użycie innej puli do treningu nauczyciela, a +0,93 druga runda. Wobec nauczyciela po jednej długiej rundzie +1,98,
     ze zmiennym znakiem.
+28. **Zgubione sortowanie nie było skopiowane z danych.** (zmierzone, RP10, po obejrzeniu wyników) Uczniowie po dwóch rundach
+    częściej pomijają `Array.Sort` (punkt 21; Codex znalazł 112 par odpowiedzi różniących się tylko tą linią, w drugą stronę
+    2). W rozwiązaniach zadań z tablicami, na których się uczyli, sortowania nie ma ani razu: 0 z 1289 u U0 i 0 z 1344 u U1.
+    Takiego błędu nie było więc skąd przepisać. Pasuje to do zapominania umiejętności nieobecnej w wąskim materiale, ale
+    nie tłumaczy, czemu U1 zapomina częściej niż U0. Sprawdza to E09.
 
 ## Hipotezy
 
@@ -196,6 +201,8 @@ Stan na 17.12.2026.
 10. **Kolejne rundy zmniejszają różnorodność prób nauczyciela, mocniej niż jedna długa runda.** (z opinii Gemini,
    przeliczone) Cztery identyczne odpowiedzi na zadanie: M0 0,2%, D 2,2%, U1 6,1%. Trzy linie. Jeśli tak jest, następne
    rundy odkrywają coraz mniej nowych zadań. Do sprawdzenia na nowych liniach, z próbami U1 i D.
+11. **Zadania dużo bardziej różnorodne zwiększą zysk na cudzych egzaminach i ochronią przed zapominaniem.** Karty E07, E08 i E09
+   z 17.12.2026, zapisane przed pierwszym przebiegiem.
 
 ## Zasady pracy
 

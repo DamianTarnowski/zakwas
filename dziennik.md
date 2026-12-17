@@ -308,3 +308,9 @@ Jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane. Nieud
   (360 zadań): model wyjściowy 57,8%, U0 57,2%, U1 55,2%. HumanEval, uczniowie RP03 i RP05: od +3,0 do +6,7 wobec modelu
   wyjściowego, S2 − B2 +1,13 i C2 − C1 +1,69, „nie rozstrzygnięto”. Punkt 24 wniosków, napisany godzinę wcześniej
   („zysk nie przenosi się”), był za mocny i został poprawiony. Codex usunął swoją kartę o 8:18 i potwierdził to odczytem.
+- 17.12.2026 — E07, przygotowanie bez modelu (R620): z AceCode-87K (87 149 zadań, MIT) 4970 kandydatów w C#, w
+  `/mnt/ssd/zakwas/dane/e07`, SHA-256 `ba32dc6a…bfa5`. Sprawdzacz z siedmioma nowymi typami (`kod/sprawdzacz-bin-e07`): 2340 starych
+  odpowiedzi RP10, 0 różnic w werdyktach. Próba toru na wcześniejszej wersji listy: Gemini 4 Neon rozwiązał 41 z 45 zadań.
+  Pierwsza wersja odsiewu łączyła powtórki łańcuszkiem i skleiła 3770 zadań w jedną grupę; poprawiona. Karty E07, E08, E09
+  i zlecenie dla Codexa zapisane przed pierwszym przebiegiem, recenzja w `recenzje/2026-12-17-gemini-karty-e07-e09.md`.
+  Scalony końcowy raport Codexa z nocy (`52e303b`); pary z sortowaniem (112 i 2) odtworzone jego skryptem.
