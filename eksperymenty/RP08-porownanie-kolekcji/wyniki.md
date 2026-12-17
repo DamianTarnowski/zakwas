@@ -72,3 +72,18 @@ W [RP06](../RP06-mbpp-csharp/wyniki.md) reguła dotyczyła 95 z 386 zadań.
 Na 81 sprawdzalnych zadaniach zmieniono warunek dla 1620 odpowiedzi,
 w tym 713 różnych par zadanie–kod. Przybyło 935 zaliczeń, ubyło 0.
 Ponieważ cały zbiór nie był sprawdzalny, wnioski o modelach są opisowe.
+
+## Uzupełnienie o RP07 i sprawdzenie awarii
+
+Dla wszystkich uczniów po wyrównaniu tokenów ponowiono ocenę 1755 odpowiedzi RP03
+i 2160 odpowiedzi RP05 na 45 zadaniach z kolekcjami. Odzyskano odpowiednio 1014
+i 1251 zaliczeń. Żadna odpowiedź pierwotnie przyjęta nie została odrzucona.
+[Wyniki RP07](../RP07-przeniesienie/wyniki.md).
+
+Na koniec `verify_exits.py` powtórzył nietypowe zakończenia programów z publicznych
+egzaminów na oryginalnym, osobnym kompilatorze. W RP01, RP06 i grupie RP03 to
+65 odrębnych przypadków i 85 odwołań do ocen. W grupie RP05 kolejne 8 i 13.
+W każdym przypadku zachowała się kategoria. 71 odwołań dotyczyło przekroczenia
+czasu, a 27 przerwania działania programu. Wyniki w `runs/rp01/abnormal-exits.jsonl`
+i `runs/rp05/abnormal-exits.jsonl`. Te same odpowiedzi mogą występować w obu
+regułach oceny. Liczby odwołań nie są liczbami niezależnych zadań.

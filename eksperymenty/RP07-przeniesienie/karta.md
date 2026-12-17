@@ -37,3 +37,9 @@ Ten sam zbiór co w RP01 nie daje niezależnej próby statystycznej.
   z RP01-X. Przy rozbieżności lub awarii sprawdzamy przyczynę, nie zaliczamy jej jako
   błędu modelu. Różnice względem wyników wewnętrznych omawiamy opisowo. Nadal obowiązują
   ograniczenia RP01 i RP05, w tym możliwa znajomość testu przez model wyjściowy.
+
+## Wynik
+
+Wykonano obie pełne serie dla 87 modeli. Dodatkowa przewaga ulepszonego nauczyciela
+nad wcześniejszym nauczycielem w obu głównych porównaniach pozostaje nierozstrzygnięta.
+[Raport](wyniki.md).
