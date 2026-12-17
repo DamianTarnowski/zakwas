@@ -215,3 +215,12 @@ się w opłaconym saldzie z zapasem. Nie zwiększamy wpłaty.
 - 17.12, 05:36. Ostatnia grupa L18–20 rozpoczęta. Damian wyznaczył godzinę 09:00
   jako koniec prac. Limit automatycznego zatrzymania na koncie przestawiono z 10:00 na
   08:54 czasu polskiego. RP11 ruszy dopiero po zapisaniu werdyktów RP10.
+
+- 17.12, 05:36:10–06:36:44. L18–20 ukończone. Potwierdzono sumy 110 archiwizowanych
+  adapterów z dziesięciu linii. D w każdym z 30 przypadków dostał dokładnie dwukrotny
+  budżet tokenów U0/U1. Pełne `wyniki/RP10/werdykty.csv` zapisane na R620 i pobrane
+  na kontroler. 59 940 unikatowych decyzji, SHA-256
+  `bf3fc6c28a6e84d3fb9f2a6631b85105cc4063852fe79e83e61803de62f93ae4`.
+  Sprawdzono sumy 78 plików danych i 294 plików wyników. Otworzono pełny wynik.
+  Niezależny skrypt prowadzącego potwierdził decyzje. Przewaga na znanych szablonach,
+  niewielki dodatni wynik U1 − U0 na całości, wykluczenie różnicy co najmniej 3 p.p. wobec D.
