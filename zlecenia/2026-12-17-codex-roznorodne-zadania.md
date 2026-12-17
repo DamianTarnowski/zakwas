@@ -429,3 +429,9 @@ Plik `runs/e07/forecast.json` został zapisany przed tą decyzją.
 [Podsumowanie](2026-12-17-codex-podsumowanie-e07-e09-e08.md) ·
 [Rachunek](2026-12-17-codex-rozliczenie-e07-e09-e08.md) ·
 [Sumy odbioru](2026-12-17-codex-sumy-e07-e09-e08.txt).
+
+- 22:43:02. Końcowe rozliczenie Runpod według pięciu identyfikatorów.
+  Działający pod 5,852194 USD, cztery nieudane starty 0,045543 USD.
+  Łącznie 5,897737 USD. Przed zleceniem 9,205888 USD, po nim 3,308151 USD.
+  Suma szczegółowych obciążeń zgadza się ze zmianą salda. Oba ograniczenia
+  finansowe zachowane. Brak podów wykonawcy. Nie było doładowań.

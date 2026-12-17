@@ -1,7 +1,7 @@
 # Runpod. Rozliczenie E07, E09 i E08
 
 17 grudnia 2026 r., strefa Europe/Warsaw. **Koszt zlecenia wyniósł około 5,90 USD.
-Po rozliczeniu salda zostało 3,31 USD.** Nie doładowywałem konta.
+Na koncie zostało 3,31 USD.** Nie doładowywałem konta.
 
 | Pozycja | USD |
 |---|---:|
@@ -13,7 +13,7 @@ Po rozliczeniu salda zostało 3,31 USD.** Nie doładowywałem konta.
 
 ## Szczegóły opłat
 
-Dane z Runpod MCP. Odczyt 21:51:37, przedziały godzinne od 12:00 czasu polskiego.
+Dane z Runpod MCP. Odczyt końcowy o 22:43:02, przedziały godzinne od 12:00 czasu polskiego.
 Do tabeli wchodzą tylko identyfikatory przydziałów tego zlecenia. Każdy po 0,69 USD
 za godzinę, jedna karta Community, 60 GB tymczasowego dysku kontenera,
 bez trwałych woluminów. Każdy nieudany przydział został usunięty i sprawdzony
@@ -25,10 +25,10 @@ przed kolejnym. Nie opłacano dwóch kart jednocześnie.
 | 47fd82s5tu63ph | CUDA nie rozpoczęła pracy | 141,5 | 0,02711 | 0,00000 | 0,02711 |
 | pvd05aw7m2lft9 | Brak DNS rejestru | 32,3 | 0,00619 | 0,00000 | 0,00619 |
 | awpmjqcmrn4y4r | Brak DNS rejestru | 28,1 | 0,00538 | 0,00000 | 0,00538 |
-| 7au6dvy42oszyu | Obliczenia i odbiór | 27242,7 | 5,22152 | 0,06319 | 5,28471 |
-| **Razem** | | **27480,3** | **5,26706** | **0,06319** | **5,33025** |
+| 7au6dvy42oszyu | Obliczenia i odbiór | 30170,9 | 5,78275 | 0,06944 | 5,85219 |
+| **Razem** | | **30408,5** | **5,82829** | **0,06944** | **5,89774** |
 
-Rozbicie na pozycje jest opóźnione względem salda. W tej tabeli nie ma jeszcze całej końcówki pracy.
+Suma pozycji zgadza się z różnicą sald z dokładnością do 0,00001 USD.
 Cztery nieudane przydziały kosztowały łącznie 0,04554 USD.
 Nie dodajemy tabeli ponownie do różnicy sald.
 
