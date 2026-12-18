@@ -150,6 +150,6 @@ Nad projektem pracuje kilka modeli (Claude, Codex, Gemini i kolejne). Żeby nie 
 - 15.12.2026 — wersja 2, na polecenie Damiana: sekcja 9 o recenzjach i pracy innych modeli oraz
   katalogi `recenzje/` i `zlecenia/` w sekcji 7. Powód: opinie Gemini i Codexa trafiły do repozytorium
   bez ustalonego miejsca, kształtu i trybu odpowiedzi.
-- 18.12.2026 — wersja 3, na polecenie Damiana („konstytucję można zmienić, że publikujemy”): w sekcji 1
+- 18.12.2026 — wersja 3, na polecenie Damiana: w sekcji 1
   wypada „nie publikacja” i wchodzi zdanie o jawnym repozytorium; w sekcji 7 warstwa angielska. Powód: Damian
   zdecydował o upublicznieniu repozytorium, żeby wyniki nie leżały na dysku.
