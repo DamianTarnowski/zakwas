@@ -1,125 +1,144 @@
 # Zakwas
 
-Domowe laboratorium do badania, czy mały model językowy potrafi ulepszać kolejne wersje siebie i czy ta
-zdolność rośnie z generacji na generację.
+*Zakwas* is Polish for sourdough starter: a culture you keep feeding, where each batch seeds the next.
+Sometimes it rises and sometimes it sours.
 
-Nazwa: zakwas to kultura, którą się dokarmia, a każda porcja zaczyna następną. Czasem rośnie, czasem
-kwaśnieje, i właśnie to chcemy mierzyć.
+This is a home-lab study of one question:
 
-- Założenia i zasady: [KONSTYTUCJA.md](KONSTYTUCJA.md)
-- Zasady dla agentów: [AGENTS.md](AGENTS.md)
-- Przebiegi: [dziennik.md](dziennik.md)
-- Eksperymenty: katalog `eksperymenty/`
+> If a small code model is fine-tuned on its own verified outputs, does it become a better teacher
+> for the next generation, at an equal compute budget?
 
-- Wspólny kod: katalog `zakwas/` (generator zadań, wzorce z kompilatora, sędzia, skrypt modelu)
-- Wnioski z całego projektu: [WNIOSKI.md](WNIOSKI.md)
-- Recenzje innych modeli: katalog `recenzje/`
+Polish version of this page, with the full chronological status: [README.pl.md](README.pl.md).
+Longer write-up in English: [REPORT.md](REPORT.md).
 
-## Stan na 17.12.2026
+## Short answer
 
-Co zrobiliśmy i co wyszło (szczegóły i liczby w kartach, przebiegi w `dziennik.md`):
+A little, and only on tasks like the ones it trained on. Self-training made the model more reliable
+at what it could already sometimes do. It taught it almost nothing new.
 
-| Eksperyment | Co sprawdzał | Wynik |
-|---|---|---|
-| E00, rozruch | Czy tor działa na prawdziwych modelach; tryb „model podaje sam wynik programu” | Tor działa. Tryb odpadł: trening na parach program–wynik niczego nie uczy (18,5% → 15,0%). |
-| E00b, rozumowanie | Jedna runda samouczenia, gdy model zapisuje tok liczenia | Bez przyrostu: 27,8% przed, 25,8% po. |
-| E00c, krzywa uczenia | Czy to wina liczby kroków treningu | Nie: 18–29% przy 25–200 krokach. |
-| E1, uczeń jako nauczyciel | Pytanie główne projektu | Nie odbył się, bo pierwsza runda nie dawała przyrostu. |
-| E02, sprawdzalne kroki | Czy model uczy się liczenia pętli z bezbłędnych śladów; czy pomaga filtr kroków | Z bezbłędnych śladów +6,1 punktu (próg 10). Samouczenie −6,3 punktu. Filtra kroków nie było na czym sprawdzić. |
-| E03a, tempo uczenia | Które tempo uczenia wybrać przed E03 (zadania spoza testu) | 1e-5 zamiast 1e-4: 89 z 90 zadań wobec 61 z 90. |
-| E03, pisanie kodu | Jedna runda samouczenia, gdy model pisze metodę, a sprawdzają ją ukryte testy | **Efekt:** 79,0% wobec 63,1% modelu wyjściowego (+15,9 punktu, próg 5), na nowych szablonach +11,3. Bez weryfikatora 59,5%. Na rozwiązaniach wzorcowych 81,5%, ale bez przyrostu na nowych szablonach. |
-| E03b, szersze testy | Ile błędnych rozwiązań przepuszcza 12 ukrytych testów | 0,8–1,4% przykładów samouczenia (próg 2%). Rozstrzygnięcia E03 bez zmian. |
-| E04, uczeń jako nauczyciel w pisaniu kodu | Pytanie główne projektu: czy uczeń z E03 jest lepszym nauczycielem niż model wyjściowy | Efekt dodatni, mały i kruchy: uczeń ucznia 81,9% wobec 77,9% (+4,0 p.p. przy progu 3, ziarna +0,9 / +3,5 / +7,4). Bez potwierdzonego przeniesienia na nowe szablony. Przesłanka do powtórzenia. |
-| E05, powtórka E04 z kontrolą budżetu | Czy wynik E04 powtarza się na nowych ziarnach i nowym teście; czy dwie rundy dają więcej niż jedna z podwojonym budżetem; czy przewaga bierze się z rozwiązań, czy z zadań | **Wynik E04 powtórzony:** uczeń ulepszonego nauczyciela 83,5% wobec 77,3% (+6,1 p.p. przy progu 3, ziarna +5,2 / +5,7 / +7,4), także na szablonach zarezerwowanych (+10,6). Dwie rundy wobec jednej z podwojonym budżetem: nie wykazano różnicy (+7,2 / −1,3 / +3,1). Skąd przewaga: nie rozstrzygnięte. |
-| E06, powtórzenia treningu | Ile szumu daje sam trening ucznia (te same dane, inne ziarno treningu) i czy U1 wygrywa z D na średnich z dwóch treningów | **Przewaga z E05 się nie utrzymała:** na nowych treningach tych samych danych +1,2 p.p. zamiast +6,1 (ziarna +2,5 / +1,0 / +0,1, próg 3). Dwie rundy wobec jednej z podwojonym budżetem: nie wykazano różnicy (−1,9). |
+- **One round of self-training with a program as the judge works on familiar tasks.** The base model
+  solves 63.1% of our template test. A student trained on its own attempts that passed hidden tests
+  solves 79.0% (+15.9 points, three seeds). A student trained on unchecked attempts ends below the base
+  model, at 59.5%. (E03)
+- **The self-trained model is only a slightly better teacher.** Over ten independent lines its student
+  beats the student of the base model by 2.6 points (95% interval 1.3 to 3.9). The gain sits on task
+  types seen in training (+5.1). On held-out task types it is −2.3 (−4.7 to +0.1). (RP10)
+- **No sign that generations compound.** Two rounds against one round with the same total budget: +0.7
+  points (−0.4 to +1.9). That excludes an effect of 3 points. A smaller one is possible. (RP10)
+- **Little of it leaves the lab.** On public exams the students gain a few points over the base model
+  on HumanEval in C# and lose a little on MBPP in C#, and the better teacher shows no advantage. With
+  diverse training tasks, scored on a diverse test, the teacher advantage is +0.5 points (−0.6 to +1.5).
+  (RP01, RP06, RP07, E07)
+- **More data helps a little.** 3.3 times more verified examples and training steps: +0.8 points on the
+  public exams. (E08)
+- **Showing the model its own failed code hurts.** On tasks the base model failed four times, fresh
+  retries solve 34.1%. Retries that see the failed code and the judge's message solve 25.8%. (E10)
+- **A result that replicated turned out to be training luck.** A +6.1 point teacher advantage that held
+  on three new seeds (E05) fell to +1.2 when the same students were retrained on the same data with
+  different training seeds (E06).
 
-15.12.2026, po E00b i E00c, Damian zamknął projekt wynikiem negatywnym: w badanym ustawieniu
-(Qwen2.5-Coder-1.5B w 4 bitach, LoRA, zadania „co wypisze program”) jedna runda samouczenia nie
-poprawia modelu, więc pytania głównego nie dało się zbadać. Potem poprosił o kolejne pomysły z listy;
-każdy ma własną kartę i nie zmienia tamtego wyniku.
+![Forest plot of the main contrasts. Only two means reach three points: the self-trained teacher on known task types, and the descriptive comparison with a 14B teacher.](docs/effects.svg)
 
-Wspólny wniosek z E00b, E00c i E02: ten model nie umie wykonywać programu w pamięci i z kilkuset
-przykładów się tego nie uczy. Jego poprawne odpowiedzi to przypadki, w których rachunek akurat
-wyszedł, więc uczenie na nich niczego nie wzmacnia. E03 zmienia zadanie na takie, do którego model
-był szkolony (pisanie krótkich metod), i weryfikator, który tylko sprawdza, a nie podaje odpowiedzi.
+## Setup
 
-E03 (16.12.2026) dał pierwszy dodatni wynik samouczenia w projekcie, na trzech ziarnach i z kontrolą
-bez weryfikatora. Wszystkie wcześniejsze treningi miały tempo uczenia 1e-4, które dla tego modelu
-okazało się za wysokie (E03a), więc tamte wyniki negatywne dotyczą tylko tamtego ustawienia. E04 wrócił
-do pytania głównego w środowisku E03 i dał małą dodatnią przesłankę: uczeń po rundzie samouczenia jest
-nieco lepszym nauczycielem niż model wyjściowy (+4,0 punktu), głównie na szablonach znanych z treningu.
+- **Model:** Qwen2.5-Coder-1.5B-Instruct, 4-bit, with LoRA adapters. Every student starts from the same
+  base model, so a "generation" changes only who wrote the training data.
+- **Tasks:** write one short C# method from a description. Experiments up to RP11 used 36 task templates
+  (27 for training, 9 held out). E07 to E10 used 4,970 diverse tasks converted by rule from the public
+  AceCode-87K dataset (TIGER-Lab, MIT license).
+- **Judge:** a program. Answers are compiled and run against hidden tests in a sandbox without network
+  access. No language model grades anything that enters a metric.
+- **One round:** the teacher gets four attempts per task at temperature 0.8. The first attempt that
+  passes the tests becomes a training example. The student trains on those examples for 120 steps.
+- **Hardware:** training and generation on a Mac mini M2 (MLX), checking on a home server, and the
+  larger batches on a rented RTX 5090. Adapters trained on the Mac give the same result on the GPU
+  engine (RP04). The largest batch
+  (183 trainings, 358,718 graded answers) cost 5.90 USD of GPU time.
 
-E05 (16.12.2026) powtórzył to na nowych ziarnach, nowych pulach i nowym teście: +6,1 punktu, w każdym
-z trzech ziaren, razem z E04 w sześciu z sześciu. To pierwsza odpowiedź „tak” na pytanie główne projektu,
-w wąskim sensie: przy tej samej liczbie prób nauczyciela i kroków treningu uczeń ulepszonego nauczyciela
-jest lepszy niż uczeń modelu wyjściowego. Nie wykazaliśmy natomiast, że dwie rundy dają więcej niż jedna
-runda z budżetem całej linii (średnio +3,0 punktu dla dwóch rund, ale ze zmiennym znakiem), więc
-o przyspieszeniu nic jeszcze nie wiemy. Rozrzut między pojedynczymi treningami (około 4 punktów) jest
-za duży, żeby to rozstrzygnąć, a samo dokładanie ziaren go nie zmniejsza.
+## How the lab is run
 
-E06 (17.12.2026) powtórzył treningi uczniów E05 na tych samych danych z innym ziarnem treningu. Przewaga
-ucznia ulepszonego nauczyciela spadła z +6,1 do +1,2 punktu, poniżej progu. Wynik E05 był więc w dużej
-części szczęściem w treningu, a odpowiedź „tak” na pytanie główne jest niestabilna. Równa zostaje tylko
-przewaga na szablonach znanych (około +4), na nowych szablonach wynik zmienia znak.
+The project has a [constitution](KONSTYTUCJA.md) that only the human owner changes. Its rules:
 
-RP10 (17.12.2026, Codex na wynajętej karcie, dziesięć niezależnych linii) daje najmocniejszą odpowiedź, jaką mamy: uczeń
-ulepszonego nauczyciela jest lepszy o 2,6 punktu (przedział od 1,3 do 3,9, poniżej progu 3), na znanych rodzajach
-zadań o 5,1, a na nowych przewagi nie ma. Dwie rundy wobec jednej z podwojonym budżetem: +0,7, czyli
-wyraźnej przewagi nie ma. Szczegóły: punkty 19–22 w `WNIOSKI.md`.
+- **Card before run.** Each experiment has a card with the hypothesis, the one thing that changes, the
+  budget and the decision rule. The card is committed before the first run and is not edited afterwards.
+  The git history shows the order.
+- **Equal budget, frozen test sets, control groups, at least three seeds.** Later experiments use ten
+  independent lines with three trainings per variant.
+- **A negative result is a result.** Every run gets a line in the [journal](dziennik.md), failed ones too.
+- **Conclusions carry their strength.** [WNIOSKI.md](WNIOSKI.md) marks each one as measured, hypothesis
+  or working rule, and says which analyses were made after seeing the results.
+- **One lead, many reviewers.** One AI agent leads the project. Other models review cards and results in
+  [recenzje/](recenzje/) or carry out commissioned work in [zlecenia/](zlecenia/). The lead answers every
+  review point by point in the same file, after checking each remark in the code or the data.
 
-Prace Codexa z nocy 16/17.12.2026 (Azure i wynajęta RTX 5090), scalone po przejrzeniu:
+### Who did what
 
-| Eksperyment | Co sprawdzał | Wynik |
-|---|---|---|
-| AZ01 | Czy opłaca się generować na procesorze w Azure | Nie: 10 razy wolniej niż Mac mini. |
-| RP01, RP01b, RP08, RP09 | Czy uczniowie E05 są lepsi na publicznych zadaniach HumanEval w C# | Prawie nie: model wyjściowy 55,1%, uczniowie 57,4% i 56,8%. Po drodze znaleziony błąd w publicznym sędzim (porównywanie list) i wpływ formatu odpowiedzi. |
-| RP02 | Ile prób potrzebuje ulepszony nauczyciel | Dwie jego próby dają więcej sprawdzonych przykładów niż cztery próby modelu wyjściowego. |
-| RP03 | Wynik E05 przy równej liczbie tokenów i różnej liczbie prób | Przy dwóch próbach +5,5 punktu, przy czterech +3,0 (trzy pule). |
-| RP04 | Czy 5090 daje te same wyniki co Mac | Tak: +5,7 wobec +6,1, zgodne 98,8% werdyktów. |
-| RP05 | Trzecia generacja | +3,6 punktu nad drugą, ale sama druga runda daje z tego tylko +0,9. |
-| RP06 | Uczniowie E05 na drugim cudzym egzaminie, MBPP w C# | Bez zysku: model wyjściowy 57,8%, uczniowie 57,2% i 55,2%. |
-| RP07 | Uczniowie RP03 i RP05 na HumanEval | Lepsi od modelu wyjściowego o 3–7 punktów, ale bez przewagi kolejnych pokoleń. |
-| RP10 | Pytanie główne na dziesięciu niezależnych liniach | Mały dodatni efekt, opisany wyżej. |
-| RP11 | Czy wybierać do nauki kod najbardziej naturalny dla modelu wyjściowego | Nie: +0,55 wobec najmniej naturalnego, −0,23 wobec losowego. |
+Damian Tarnowski owns the project, wrote the question, set the rules and approved direction and spending.
+Experiments were designed, run and written up by AI coding agents: Claude Code (Anthropic) as the lead,
+Codex (OpenAI) as contractor and reviewer, Gemini (Google) as reviewer. The constitution calls this
+"research automation" and reserves "self-improvement" for the case where the improved model itself
+improves the next one. Commits carry a `Co-Authored-By` line naming the model. Nothing here has been
+peer reviewed.
 
-Najważniejszy wniosek z tych prac: samouczenie na 27 szablonach poprawia model głównie w tych rodzajach zadań (17–23
-punkty u uczniów E05), a na cudzych egzaminach zostaje z tego od zera do kilku punktów (punkt 24 w `WNIOSKI.md`).
+## Reading the repository
 
-Wieczorem 17.12.2026 Codex wykonał na tej samej karcie trzy eksperymenty na 4970 różnorodnych zadaniach z zewnątrz:
+The lab notebook is in Polish and stays that way, because the cards are frozen records. This page and
+[REPORT.md](REPORT.md) are the English layer.
 
-| Eksperyment | Co sprawdzał | Wynik |
-|---|---|---|
-| E07 | Czy różnorodne zadania dają więcej na cudzych egzaminach; czy ulepszony nauczyciel i dwie rundy dalej pomagają | Nie w stopniu, o który pytaliśmy: +0,5, +0,5 i −0,1 punktu, efekt 3 punktów wykluczony. Uczeń modelu 14B wyraźnie lepszy (+3,0 na naszym teście). |
-| E08 | Czy zysk rośnie z liczbą zadań i kroków | Mało: +0,8 punktu przy 3,3 raza większej dawce. |
-| E09 | Czy domieszka różnych zadań chroni przed gubieniem sortowania | Nie: 41% odpowiedzi z sortowaniem wobec 48% przy domieszce wąskiej. |
+| Path | What it is |
+|---|---|
+| [KONSTYTUCJA.md](KONSTYTUCJA.md) | The constitution: purpose, method rules, roles |
+| [WNIOSKI.md](WNIOSKI.md) | Conclusions of the whole project, with source and strength |
+| [dziennik.md](dziennik.md) | Journal, one entry per run |
+| `eksperymenty/<id>/karta.md` | Experiment card. `wyniki.md` holds results where they are separate |
+| `eksperymenty/<id>/sumy.txt` | SHA-256 checksums of the data and raw results kept outside git |
+| `recenzje/` | Reviews by other models, each with the lead's answer |
+| `zlecenia/` | Work orders for other models, with their completion notes |
+| `zakwas/` | Shared code: task generators, judge, sandboxed checker, training script |
 
-Wniosek: samouczenie czyni model pewniejszym w tym, co już czasem umie, ale prawie nie daje mu nowych umiejętności
-(punkty 29–33 w `WNIOSKI.md`). E10 (noc 17/18.12.2026, Mac mini) sprawdził, czy może je dać komunikat sędziego o błędzie:
-w najprostszej postaci nie. Model, który widzi swój błędny kod z komunikatem, rozwiązuje 25,8% trudnych zadań, a przy zwykłych
-ponownych próbach 34,1% (punkt 34).
+Experiment ids: `E` is the main sequence, `RP` are commissioned runs on the rented GPU, `AZ` is a CPU test on Azure.
 
-- Karty: `eksperymenty/E00-rozruch`, `E00b-rozumowanie`, `E00c-krzywa`, `E02-sprawdzalne-kroki`,
-  `E03-pisanie-kodu`, `E03a-tempo-uczenia`, `E03b-szersze-testy`, `E04-uczen-nauczyciel-kod`,
-  `E05-powtorka-uczen-nauczyciel`, `E06-powtorzenia-treningu`, `AZ01-transfer-csharp`, `RP01-5090` do
-  `RP11-wybor-rozwiazan`.
-  Zrecenzowany, nieuruchomiony szkic E1 na starych zadaniach: `eksperymenty/E01-uczen-nauczyciel`.
-- Pomysły na dalsze kierunki: `recenzje/2026-12-15-codex-kierunki-po-e1.md` z odpowiedzią prowadzącego.
+Variant names used in cards and tables:
 
-## Jak to działa
+| Name | Meaning |
+|---|---|
+| M0 | Base model |
+| G1 | Model after one round of self-training (the "improved teacher") |
+| U0 | Student trained on verified attempts of M0 |
+| U1 | Student trained on verified attempts of G1 |
+| D | Student of M0 with both task pools and twice the steps (one long round) |
+| W | Student trained on reference solutions (from E07 on: solutions of a 14B model) |
 
-1. `zakwas/generator.py` losuje programy z nazwanych szablonów (część szablonów jest tylko dla testu).
-2. `zakwas/wzorzec.py` na R620 kompiluje je i zapisuje, co naprawdę wypisują.
-3. `zakwas/model.py` na Macu każe modelowi odpowiadać albo trenuje adapter LoRA; zawsze przez
-   `zakwas/bez-gemmy.sh`, który na ten czas zdejmuje z pamięci `gemma4:26b` i potem ją przywraca.
-4. `zakwas/sedzia.py` porównuje odpowiedzi ze wzorcem. `zakwas/dane.py` składa dane treningowe
-   z poprawnych prób i pilnuje, żeby nie pokrywały się z testem.
+A short glossary for the Polish files:
 
-Od E03 jest drugi tor, w którym model pisze kod:
+| Polish | English |
+|---|---|
+| karta | experiment card |
+| sędzia | judge (the grading program) |
+| wzorzec | reference answer or reference solution |
+| uczeń, nauczyciel | student, teacher |
+| model wyjściowy | base model |
+| pula | task pool |
+| szablon | task template |
+| szablony znane, zarezerwowane | task types seen in training, held-out task types |
+| ziarno | random seed |
+| linia | independent line (own pools, own teacher, own students) |
+| próg | decision threshold set in the card |
+| przedział | interval |
+| odstępstwo | deviation from the card |
+| przebieg | run |
+| cudzy egzamin | public benchmark we did not write |
 
-1. `zakwas/zadania_kod.py` losuje zadania „napisz metodę” (opis, sygnatura, rozwiązanie wzorcowe,
-   wejścia do ukrytych testów).
-2. `zakwas/sprawdz.py` na R620 kompiluje odpowiedzi i uruchamia je na ukrytych testach w piaskownicy
-   (`bwrap`, bez sieci i bez dostępu do danych); sprawdzacz w C# jest w `zakwas/sprawdzacz`.
-3. `zakwas/dane_kod.py` składa dane treningowe z prób, które przeszły testy, i pilnuje przecieku.
-4. `zakwas/szersze.py` i `sprawdz.py szerzej` sprawdzają przyjęte odpowiedzi na szerszym zestawie wejść
-   (kontrola sędziego). `zakwas/z-ponawianiem.sh` ponawia etap na Macu, gdy ktoś wczyta gemmę w trakcie.
+## Limits
+
+- One base model, one language, single-method tasks, LoRA only.
+- Templates are few. Intervals over lines hold the 36 templates fixed.
+- The public exams may have been seen by the base model during its pretraining.
+- Many secondary analyses were made after seeing results. The notes mark them.
+- Weights, adapters and raw answers are not in git. The repository holds paths and checksums.
+  Ask if you want the raw verdict files.
+
+## License
+
+Code is under the [MIT License](LICENSE). Text and figures are under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Benchmarks and datasets keep their own licenses.

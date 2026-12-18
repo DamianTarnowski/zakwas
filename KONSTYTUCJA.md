@@ -1,6 +1,6 @@
 # Konstytucja projektu Zakwas
 
-Wersja 2 z 15.12.2026. Zmiany tylko za zgodą Damiana, z datą i powodem w sekcji „Historia zmian”.
+Wersja 3 z 18.12.2026. Zmiany tylko za zgodą Damiana, z datą i powodem w sekcji „Historia zmian”.
 
 ## 1. Po co to jest
 
@@ -10,8 +10,10 @@ i czy ta zdolność rośnie z generacji na generację.
 Pytanie badawcze: **czy przy stałym, równym budżecie obliczeniowym model po jednej rundzie samouczenia jest
 lepszym nauczycielem dla następnej generacji niż model wyjściowy?**
 
-To hobby badawcze. Nie produkt, nie publikacja i nie plan zarobku. Jeśli coś z tego kiedyś wyrośnie, dobrze,
+To hobby badawcze. Nie produkt i nie plan zarobku. Jeśli coś z tego kiedyś wyrośnie, dobrze,
 ale żadna decyzja w projekcie nie zakłada, że wyrośnie.
+
+Wyniki publikujemy: repozytorium jest jawne, razem z wynikami negatywnymi, recenzjami i historią.
 
 ## 2. Założenia trzeźwości
 
@@ -91,6 +93,9 @@ na dysku, uczenie w czasie wykonywania zadania.
 - `dziennik.md` — jedna linia na przebieg: data, eksperyment, co wyszło, gdzie leżą dane.
 - `recenzje/` — oceny od innych modeli razem z odpowiedzią prowadzącego (sekcja 9).
 - `zlecenia/` — zakres i odbiór pracy zleconej innemu modelowi (sekcja 9).
+- `README.md`, `REPORT.md`, `docs/` — warstwa angielska dla czytelnika z zewnątrz. Streszcza zapis polski
+  i niczego do niego nie dodaje. Przy rozbieżności obowiązuje zapis polski (karty, `WNIOSKI.md`). Dotychczasowy
+  polski opis stanu jest w `README.pl.md`.
 - Wagi, adaptery i surowe wyniki nie trafiają do gita. Leżą na Macu i R620, a w repozytorium zostaje
   ścieżka i suma kontrolna.
 
@@ -145,3 +150,6 @@ Nad projektem pracuje kilka modeli (Claude, Codex, Gemini i kolejne). Żeby nie 
 - 15.12.2026 — wersja 2, na polecenie Damiana: sekcja 9 o recenzjach i pracy innych modeli oraz
   katalogi `recenzje/` i `zlecenia/` w sekcji 7. Powód: opinie Gemini i Codexa trafiły do repozytorium
   bez ustalonego miejsca, kształtu i trybu odpowiedzi.
+- 18.12.2026 — wersja 3, na polecenie Damiana („konstytucję można zmienić, że publikujemy”): w sekcji 1
+  wypada „nie publikacja” i wchodzi zdanie o jawnym repozytorium; w sekcji 7 warstwa angielska. Powód: Damian
+  zdecydował o upublicznieniu repozytorium, żeby wyniki nie leżały na dysku.

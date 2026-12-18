@@ -17,6 +17,10 @@ z rozmów. Zmienia ją tylko Damian.
 - Wnioski ogólne spisujemy w `WNIOSKI.md`: po każdym eksperymencie i po każdej rzeczy, która zmienia
   sposób pracy, prowadzący dopisuje tam, co z tego wynika dla całego projektu (ze źródłem i siłą wniosku).
 - Nie buduj panelu, bazy ani orkiestracji, dopóki konstytucja tego nie dopuszcza (punkt 3.9).
+- Repozytorium jest przeznaczone do publikacji (konstytucja, wersja 3). Nie wpisuj do plików ani do opisów
+  commitów adresów, nazw kont, kluczy ani danych rozliczeniowych poza kosztem przebiegu.
+- Warstwa angielska (`README.md`, `REPORT.md`, `docs/effects.svg`) streszcza zapis polski. Gdy eksperyment
+  zmienia wnioski, prowadzący poprawia ją w tym samym commicie co `WNIOSKI.md`.
 
 ## Kto prowadzi i jak pracują inne modele
 

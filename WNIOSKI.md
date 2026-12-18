@@ -351,6 +351,9 @@ Sprawdzone u źródła 18.12.2026 (strony i wersje HTML); wskazał je Codex (`re
 - **Sam wynik testu bez błędnego kodu też przegrywa ze świeżymi próbami** (İşcan, arXiv 2606.31511: 15 wobec 26 na 290).
 - **Wynik nauczyciela nie mówi wprost, jak dobrze uczy** (Hu i in., arXiv 2605.26872; praca o doborze odpowiedzi pod ucznia).
 - **Zasada pracy z tego:** przed kartą nowego kierunku szukamy, czy ktoś tego nie zmierzył. E10 kosztował noc na Macu, a wynik był znany.
+- **Błąd porównywania kolekcji z RP08 był zgłoszony u autorów zbioru.** Otwarte 18.12.2026: zgłoszenie nr 71 w repozytorium
+  MultiPL-E („C# test sequence equality”, 18.05.2023, zamknięte jako wykonane 5.01.2026). Opisuje to samo: `Equals` na listach
+  i słownikach porównuje referencje. Rewizja zbioru, której używaliśmy, wciąż miała ten błąd. Nasz wkład to pomiar skutków.
 
 ## Otwarte pytania
 
