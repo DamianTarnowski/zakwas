@@ -1,21 +1,53 @@
 # Zakwas
 
-English: [README.md](README.md) (summary) and [REPORT.md](REPORT.md) (write-up).
+[English](README.md) · [Przewodnik po wynikach (EN)](docs/reader-guide.md) · [Wnioski](WNIOSKI.md) · [Dziennik](dziennik.md)
 
-Domowe laboratorium do badania, czy mały model językowy potrafi ulepszać kolejne wersje siebie i czy ta
-zdolność rośnie z generacji na generację.
+**Czy lepszy uczeń staje się lepszym nauczycielem?** Mały model pisze krótkie metody w C#.
+Program kompiluje odpowiedzi i uruchamia ukryte testy. Poprawne rozwiązania trafiają do zbioru,
+na którym uczy się kolejna kopia modelu wyjściowego.
 
-Nazwa: zakwas to kultura, którą się dokarmia, a każda porcja zaczyna następną. Czasem rośnie, czasem
-kwaśnieje, i właśnie to chcemy mierzyć.
+Nazwa pochodzi od zakwasu. Z jednej porcji zaczyna się następną. Tutaj między pokoleniami
+przechodzą przykłady, a każdy uczeń startuje z tych samych wag.
 
-- Założenia i zasady: [KONSTYTUCJA.md](KONSTYTUCJA.md)
-- Zasady dla agentów: [AGENTS.md](AGENTS.md)
-- Przebiegi: [dziennik.md](dziennik.md)
-- Eksperymenty: katalog `eksperymenty/`
+## Jak odczytać trzy wyniki
 
-- Wspólny kod: katalog `zakwas/` (generator zadań, wzorce z kompilatora, sędzia, skrypt modelu)
-- Wnioski z całego projektu: [WNIOSKI.md](WNIOSKI.md)
-- Recenzje innych modeli: katalog `recenzje/`
+### Ile zyskał uczeń po jednej rundzie?
+
+W E03 model wyjściowy rozwiązał 63,1% z 540 zadań. Uczniowie trenowani na sprawdzonych odpowiedziach
+uzyskali średnio 79,0% w trzech powtórzeniach. To **+15,9 punktu procentowego**. Przy uczeniu na
+niesprawdzonych odpowiedziach średnia wyniosła 59,5%. Filtr wybierał równocześnie poprawne rozwiązania
+i zadania, które model potrafił rozwiązać.
+
+[Karta E03](eksperymenty/E03-pisanie-kodu/karta.md) · [Tabela i rozstrzygnięcie](eksperymenty/E03-pisanie-kodu/karta.md#rozstrzygnięcie)
+
+### Ile daje zmiana nauczyciela?
+
+W RP10 na innym sprawdzianie porównano dwa warianty treningu. U0 dostał rozwiązania modelu wyjściowego,
+a U1 rozwiązania modelu po pierwszej rundzie. Dla każdej z dziesięciu linii najpierw uśredniono po
+trzy treningi uczniów każdego wariantu. Dopiero potem porównano warianty.
+
+U1 wygrał w dziewięciu liniach. Średnia przewaga to **+2,61 p.p.** Przedział 95% po liniach
+od +1,31 do +3,91 p.p. obejmuje przyjęty z góry próg trzech punktów. Główne pytanie pozostaje
+nierozstrzygnięte. Na świeżych zadaniach ze znanych szablonów przewaga wyniosła +5,06 p.p.
+Na dziewięciu zarezerwowanych szablonach wynik to −2,30 p.p., z przedziałem od −4,66 do +0,07 p.p.
+
+[Karta RP10](eksperymenty/RP10-niezalezne-linie/karta.md) · [Wszystkie linie](eksperymenty/RP10-niezalezne-linie/wyniki.md#wszystkie-linie) · [Wyniki według typu zadania](eksperymenty/RP10-niezalezne-linie/wyniki.md#rozstrzygnięcia-według-zlecenia)
+
+### Co daje podział tego samego budżetu na dwie rundy?
+
+W drugim porównaniu RP10 punktem odniesienia jest D, czyli uczeń po jednym długim treningu.
+Przy takim samym nominalnym budżecie linii U1 uzyskał średnio **+0,71 p.p.** względem D.
+Przedział 95% od −0,43 do +1,85 p.p. wyklucza różnicę co najmniej trzech punktów w tym układzie.
+Mniejsze różnice są możliwe.
+
+[Budżet RP10](eksperymenty/RP10-niezalezne-linie/karta.md#trening-generowanie-i-pomiar) · [Wynik porównania](eksperymenty/RP10-niezalezne-linie/wyniki.md) · [Inne zadania w E07](eksperymenty/E07-roznorodne-zadania/wyniki.md)
+
+## Materiały do sprawdzenia
+
+- [Jak zaplanowano badania](KONSTYTUCJA.md) i [jak pracują agenci](AGENTS.md)
+- [Karty i wyniki](eksperymenty/), [przebiegi](dziennik.md) i [wnioski z całego projektu](WNIOSKI.md)
+- [Kod generatorów, sędziego i treningu](zakwas/) oraz [recenzje i odpowiedzi prowadzącego](recenzje/)
+- [Pełny opis po angielsku](REPORT.md)
 
 ## Stan na 17.12.2026
 

@@ -1,43 +1,51 @@
 # Zakwas
 
-*Zakwas* is Polish for sourdough starter: a culture you keep feeding, where each batch seeds the next.
-Sometimes it rises and sometimes it sours.
+[Po polsku](README.pl.md) · [Reader’s guide](docs/reader-guide.md) · [Full report](REPORT.md) · [Experiment cards](eksperymenty/) · [Limits](#limits)
 
-This is a home-lab study of one question:
+**Does a better student make a better teacher?** We asked a small model to write short C# methods.
+A program compiled its answers and ran hidden tests. The answers that passed became training examples
+for another copy of the base model.
 
-> If a small code model is fine-tuned on its own verified outputs, does it become a better teacher
-> for the next generation, at an equal compute budget?
-
-Polish version of this page, with the full chronological status: [README.pl.md](README.pl.md).
-Longer write-up in English: [REPORT.md](REPORT.md).
+*Zakwas* is Polish for sourdough starter. Each batch helps start the next. Here the teacher passes on
+examples, and each student starts from the same base weights.
 
 ## Short answer
 
-A little, and only on tasks like the ones it trained on. Self-training made the model more reliable
-at what it could already sometimes do. It taught it almost nothing new.
+**The student improved. Its advantage as a teacher depended on the task.** Across ten independent
+training lines in RP10, the share of tasks solved was **2.61 percentage points** higher on average
+for students of the improved model than for students of the base model. The 95% interval across lines
+was +1.31 to +3.91. It includes the three-point threshold set before the run. The main question
+remains open at that threshold.
 
-- **One round of self-training with a program as the judge works on familiar tasks.** The base model
-  solves 63.1% of our template test. A student trained on its own attempts that passed hidden tests
-  solves 79.0% (+15.9 points, three seeds). A student trained on unchecked attempts ends below the base
-  model, at 59.5%. (E03)
-- **The self-trained model is only a slightly better teacher.** Over ten independent lines its student
-  beats the student of the base model by 2.6 points (95% interval 1.3 to 3.9). The gain sits on task
-  types seen in training (+5.1). On held-out task types it is −2.3 (−4.7 to +0.1). (RP10)
-- **No sign that generations compound.** Two rounds against one round with the same total budget: +0.7
-  points (−0.4 to +1.9). That excludes an effect of 3 points. A smaller one is possible. (RP10)
-- **Little of it leaves the lab.** On public exams the students gain a few points over the base model
-  on HumanEval in C# and lose a little on MBPP in C#, and the better teacher shows no advantage. With
-  diverse training tasks, scored on a diverse test, the teacher advantage is +0.5 points (−0.6 to +1.5).
-  (RP01, RP06, RP07, E07)
-- **More data helps a little.** 3.3 times more verified examples and training steps: +0.8 points on the
-  public exams. (E08)
-- **Showing the model its own failed code hurts.** On tasks the base model failed four times, fresh
-  retries solve 34.1%. Retries that see the failed code and the judge's message solve 25.8%. (E10)
-- **A result that replicated turned out to be training luck.** A +6.1 point teacher advantage that held
-  on three new seeds (E05) fell to +1.2 when the same students were retrained on the same data with
-  different training seeds (E06).
+[Read the decision rule](eksperymenty/RP10-niezalezne-linie/karta.md) · [Check all ten lines](eksperymenty/RP10-niezalezne-linie/wyniki.md#wszystkie-linie)
+
+- **What did one round buy?** In the earlier E03 test, the base model solved 63.1% of the tasks.
+  Students trained on verified answers averaged 79.0% over three seeds.
+  Students trained on unchecked attempts averaged 59.5%.
+  [Read E03](docs/reader-guide.md#one-round)
+- **Which tasks benefited?** In RP10 the teacher advantage was +5.06 points on fresh questions from
+  familiar templates. On held-out templates it was −2.30 points, with an interval that includes zero.
+  [Compare the two groups](docs/reader-guide.md#changing-the-teacher)
+- **Are two rounds worth the cost?** At the same nominal budget, two rounds beat one long round by
+  0.71 points on average. The 95% interval of −0.43 to +1.85 rules out a three-point difference in this setup.
+  [Check the budget](docs/reader-guide.md#splitting-the-budget)
 
 ![Forest plot of the main contrasts. Only two means reach three points: the self-trained teacher on known task types, and the descriptive comparison with a 14B teacher.](docs/effects.svg)
+
+### Beyond the template test
+
+- On the public C# exams, students gained a few points over the base model on HumanEval and lost a
+  little on MBPP. [Read the benchmark comparisons](REPORT.md#3-what-happened-in-order)
+- With diverse training tasks and a diverse test, the teacher advantage was +0.46 points.
+  [E07 results](eksperymenty/E07-roznorodne-zadania/wyniki.md#rozstrzygnięcia)
+- More verified examples and more training steps together added 0.84 points on the combined
+  HumanEval and MBPP exam.
+  [E08 results](eksperymenty/E08-ile-zadan/wyniki.md)
+- After four failures per task, fresh attempts solved 115 of 337 tasks. With the failed code and
+  the judge’s message, the model solved 87. [How E10 counts a success](docs/reader-guide.md#counting-tasks)
+
+The difference between E05 and E06 shows why the choice of training seed matters.
+[Follow the replication](docs/reader-guide.md#why-repeat-training)
 
 ## Setup
 
@@ -60,8 +68,8 @@ at what it could already sometimes do. It taught it almost nothing new.
 The project has a [constitution](KONSTYTUCJA.md) that only the human owner changes. Its rules:
 
 - **Card before run.** Each experiment has a card with the hypothesis, the one thing that changes, the
-  budget and the decision rule. The card is committed before the first run and is not edited afterwards.
-  The git history shows the order.
+  budget and the decision rule. The plan is committed before the first run. Results may follow below it
+  or in a separate file. The git history shows the order.
 - **Equal budget, frozen test sets, control groups, at least three seeds.** Later experiments use ten
   independent lines with three trainings per variant.
 - **A negative result is a result.** Every run gets a line in the [journal](dziennik.md), failed ones too.
@@ -82,8 +90,8 @@ peer reviewed.
 
 ## Reading the repository
 
-The lab notebook is in Polish and stays that way, because the cards are frozen records. This page and
-[REPORT.md](REPORT.md) are the English layer.
+The Polish cards and [conclusions](WNIOSKI.md) are the primary record. This page, the
+[reader’s guide](docs/reader-guide.md) and the [report](REPORT.md) summarise them in English.
 
 | Path | What it is |
 |---|---|
