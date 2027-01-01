@@ -81,8 +81,8 @@ The project has a [constitution](KONSTYTUCJA.md) that only the human owner chang
 
 ### Who did what
 
-Damian Tarnowski owns the project, wrote the question, set the rules and approved direction and spending.
-Experiments were designed, run and written up by AI coding agents: Claude Code (Anthropic) as the lead,
+Damian Tarnowski designed the research, wrote its constitution and approved direction and spending. AI agents
+planned the individual experiments under it, ran them and wrote them up: Claude Code (Anthropic) as the lead,
 Codex (OpenAI) as contractor and reviewer, Gemini (Google) as reviewer. The constitution calls this
 "research automation" and reserves "self-improvement" for the case where the improved model itself
 improves the next one. Commits carry a `Co-Authored-By` line naming the model. Nothing here has been
